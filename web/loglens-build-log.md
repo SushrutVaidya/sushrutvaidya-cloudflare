@@ -57,3 +57,12 @@
 - Created `web/public/loglens/robots.txt` and `web/public/loglens/sitemap.xml`. The sitemap lists the canonical `https://loglens.sushrutvaidya.in/`; the robots file points to the file's served path `https://loglens.sushrutvaidya.in/loglens/sitemap.xml`.
 - Rendered `web/public/loglens/og.png` (1200x630 PNG, 92,847 bytes) with Playwright from a local HTML file using the real `hero-stats.txt`, the page fonts, light tokens and dark pane style. The pane fits without clipping.
 - Built and verified the built `dist/loglens.html`: description equals the hero sub text, canonical/OG/Twitter links are present, JSON-LD parses, and `dist/loglens/og.png`, robots and sitemap are emitted.
+
+## Phase 6: quality checks
+
+- Ran `npm ci && npm run build` in `web/`; both exited 0. Reinstalled Playwright with `--no-save` for the browser checks; `package.json` and the lockfile stayed unchanged.
+- Lighthouse (mobile, headless system Chrome, `npx --yes lighthouse`) on the preview at `http://127.0.0.1:4173/loglens.html`: performance 100, accessibility 100, SEO 100. FCP 0.7s, LCP 0.7s, TBT 0ms, CLS 0, Speed Index 0.8s.
+- `dist/loglens.html` is 56,078 bytes raw, 10,697 bytes gzip -9 and 10,745 bytes gzip -6 (limit 40KB).
+- `dist/loglens` without `fonts/` is 110,615 bytes (110.61KB decimal, 108.02KiB; limit 150KB), including `og.png` at 92,847 bytes and the sample files. Fonts are 55,264 bytes.
+- At 360px width, page `scrollWidth` is 360 with no horizontal page scroll, with and without JavaScript. Panes keep `overflow-x: auto` and scroll internally (hero 596px content in 318px client width; step panes up to 1,797px in 318px).
+- With JavaScript disabled at 360px and 1280px: all five format pairs are visible, the hero stats text matches `hero-stats.txt`, `Run again` is not displayed, the error bar has no transform, the sticky install bar stays hidden, and the footer shows the static `2026-08-15 10:25:05 INFO page served` fallback. No page errors with JavaScript enabled.
