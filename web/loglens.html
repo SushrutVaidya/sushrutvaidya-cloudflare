@@ -1376,6 +1376,7 @@
         }
       } catch (e) {}
     </script>
+    <script src="/loglens/lenis.min.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -2491,6 +2492,27 @@ errors peaked at 10:22 (21 in that minute)
       storySection.style.removeProperty("--p");
     }
   }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    if (reduceMotion.matches || !window.Lenis) return;
+    document.querySelectorAll(".pane, .command-code, .install-bar-code").forEach((el) => {
+      el.setAttribute("data-lenis-prevent", "");
+    });
+    const lenis = new window.Lenis({ autoRaf: true });
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      if (!hash || hash.length < 2) return;
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      lenis.scrollTo(target.getBoundingClientRect().top + window.scrollY);
+      history.pushState(null, "", hash);
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    });
+  });
 
   const footerLog = document.getElementById("footer-log");
   if (footerLog) {
