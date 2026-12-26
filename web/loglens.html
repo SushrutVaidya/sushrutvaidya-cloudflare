@@ -86,10 +86,11 @@
         --accent: #0b6e75;
         --pane: #14202a;
         --pane-text: #dce3e8;
-        --err: #ff7a6b;
-        --warn: #e8b04a;
-        --info: #6cb6d9;
-        --dim: #8796a1;
+        --surface: #E6EEF2;
+        --err: #FF7A6B;
+        --warn: #E8B04A;
+        --info: #6CB6D9;
+        --dim: #8796A1;
         --font-sans: "Instrument Sans", system-ui, sans-serif;
         --font-mono: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
         --step-0: 16px;
@@ -109,6 +110,7 @@
           --rule: #2a353d;
           --accent: #5cc2cb;
           --pane: #0b1217;
+          --surface: #16212A;
         }
       }
 
@@ -119,6 +121,7 @@
         --rule: #cbd3d8;
         --accent: #0b6e75;
         --pane: #14202a;
+        --surface: #E6EEF2;
       }
 
       :root[data-theme="dark"] {
@@ -128,6 +131,7 @@
         --rule: #2a353d;
         --accent: #5cc2cb;
         --pane: #0b1217;
+        --surface: #16212A;
       }
 
       ::view-transition-old(root),
@@ -395,6 +399,29 @@
       .roll-word {
         display: block;
         white-space: nowrap;
+        color: var(--text);
+        transition: color 300ms ease;
+      }
+
+      .roll-word--warn {
+        color: var(--warn);
+        background: var(--pane);
+        border-radius: 2px;
+        box-shadow: 0 0 0 0.12em var(--pane);
+      }
+
+      .roll-word--info {
+        color: var(--info);
+        background: var(--pane);
+        border-radius: 2px;
+        box-shadow: 0 0 0 0.12em var(--pane);
+      }
+
+      .roll-word--err {
+        color: var(--err);
+        background: var(--pane);
+        border-radius: 2px;
+        box-shadow: 0 0 0 0.12em var(--pane);
       }
 
       .roll.is-live .roll-word {
@@ -592,6 +619,37 @@
 
       .hero-pane .pane {
         position: relative;
+        --muted: #9aa9b3;
+      }
+
+      .hero-prompt {
+        color: var(--muted);
+      }
+
+      .hero-caret {
+        display: inline-block;
+        width: 0.62em;
+        height: 1.08em;
+        margin-left: 2px;
+        vertical-align: -0.16em;
+        background: currentColor;
+        animation: hero-caret-blink 1s steps(2, jump-none) 5;
+      }
+
+      @keyframes hero-caret-blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-caret {
+          animation: none;
+        }
       }
 
       .hero-raw {
@@ -729,6 +787,11 @@
         border-top: 1px solid var(--rule);
       }
 
+      #line,
+      #install {
+        background: var(--surface);
+      }
+
       .section-head {
         display: flex;
         flex-direction: column;
@@ -862,11 +925,35 @@
       }
 
       .step-num {
-        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        background: var(--pane);
         font-family: var(--font-mono);
         font-size: var(--step-1);
         font-weight: 500;
-        line-height: 1.3;
+        line-height: 1;
+      }
+
+      .step:nth-child(1) .step-num {
+        color: var(--info);
+      }
+
+      .step:nth-child(2) .step-num {
+        color: var(--warn);
+      }
+
+      .step:nth-child(3) .step-num {
+        color: var(--err);
+      }
+
+      .step:nth-child(4) .step-num {
+        color: var(--accent);
+        background: var(--surface);
+        border: 1px solid var(--rule);
       }
 
       .step-body {
@@ -1104,6 +1191,48 @@
         }
       }
 
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 110;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        height: 3px;
+        background: var(--pane);
+        pointer-events: none;
+      }
+
+      .scroll-progress-seg {
+        position: relative;
+        display: block;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .scroll-progress-fill {
+        display: block;
+        width: 0;
+        height: 100%;
+      }
+
+      .scroll-progress-seg.seg-dim .scroll-progress-fill {
+        background: var(--dim);
+      }
+
+      .scroll-progress-seg.seg-info .scroll-progress-fill {
+        background: var(--info);
+      }
+
+      .scroll-progress-seg.seg-warn .scroll-progress-fill {
+        background: var(--warn);
+      }
+
+      .scroll-progress-seg.seg-err .scroll-progress-fill {
+        background: var(--err);
+      }
+
       .visually-hidden {
         position: absolute;
         width: 1px;
@@ -1142,7 +1271,7 @@
         }
 
         .step {
-          grid-template-columns: 28px minmax(0, 1fr);
+          grid-template-columns: 32px minmax(0, 1fr);
           gap: 8px;
         }
 
@@ -1171,15 +1300,19 @@
       }
 
       .story {
-        padding-block: 96px;
-        border-top: 1px solid var(--rule);
+        padding-block: 0;
+        border-top: 0;
+        background: var(--pane);
       }
 
       .story-stage {
         width: 100%;
-        max-width: 1320px;
-        margin-inline: auto;
+        max-width: none;
+        margin: 0;
         padding-inline: clamp(20px, 4vw, 48px);
+        padding-block: clamp(56px, 8vw, 96px);
+        background: var(--pane);
+        color: var(--pane-text);
       }
 
       .story-captions {
@@ -1191,9 +1324,9 @@
 
       .story-caption {
         margin: 0;
-        font-size: var(--step-2);
-        line-height: 1.2;
-        letter-spacing: -0.01em;
+        font-size: clamp(1.9375rem, 1.4rem + 1.7vw, 2.4375rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
       }
 
       .story-lines {
@@ -1204,7 +1337,7 @@
         flex-direction: column;
         gap: 6px;
         font-family: var(--font-mono);
-        font-size: 12px;
+        font-size: 13px;
         line-height: 1.5;
       }
 
@@ -1219,6 +1352,7 @@
 
       .story-out {
         display: block;
+        color: var(--pane-text);
         white-space: pre-wrap;
         overflow-wrap: anywhere;
       }
@@ -1251,7 +1385,8 @@
           top: 0;
           height: 100vh;
           display: grid;
-          grid-template-columns: minmax(200px, 3fr) minmax(0, 9fr);
+          grid-template-columns: minmax(200px, 3fr) minmax(0, 760px);
+          justify-content: space-between;
           gap: clamp(24px, 4vw, 56px);
           align-items: center;
           padding-block: clamp(20px, 4vh, 48px);
@@ -1278,34 +1413,28 @@
           left: 0;
           right: 0;
           margin: 0;
-          font-size: clamp(24px, 2.4vw, 36px);
-          line-height: 1.12;
-          letter-spacing: -0.015em;
           opacity: var(--o, 0);
           transform: translateY(calc(-50% + (1 - var(--o, 0)) * 10px));
+        }
+
+        .story.is-live.is-on-screen .story-caption {
           will-change: opacity, transform;
         }
 
         .story.is-live .story-caption-1 {
-          --o: clamp(0, calc((0.23 - var(--p, 0)) * 33.333), 1);
+          --o: var(--o1, 0);
         }
 
         .story.is-live .story-caption-2 {
-          --o: min(
-            clamp(0, calc((var(--p, 0) - 0.20) * 33.333), 1),
-            clamp(0, calc((0.48 - var(--p, 0)) * 33.333), 1)
-          );
+          --o: var(--o2, 0);
         }
 
         .story.is-live .story-caption-3 {
-          --o: min(
-            clamp(0, calc((var(--p, 0) - 0.45) * 33.333), 1),
-            clamp(0, calc((0.78 - var(--p, 0)) * 33.333), 1)
-          );
+          --o: var(--o3, 0);
         }
 
         .story.is-live .story-caption-4 {
-          --o: clamp(0, calc((var(--p, 0) - 0.75) * 33.333), 1);
+          --o: var(--o4, 0);
         }
 
         .story.is-live .story-right {
@@ -1314,7 +1443,9 @@
           grid-template-columns: minmax(0, 1fr);
           align-items: center;
           align-self: stretch;
+          justify-self: end;
           width: 100%;
+          max-width: 760px;
           min-width: 0;
           min-height: 0;
           height: 100%;
@@ -1329,27 +1460,26 @@
           margin: 0;
           padding: 0;
           gap: clamp(2px, 0.55vh, 5px);
-          font-size: clamp(8px, 0.78vw, 11px);
+          font-size: 13px;
           line-height: 1.45;
           --tagw: 5.4em;
           z-index: 1;
         }
 
         .story.is-live .story-line {
-          --tag: clamp(0, calc((var(--p, 0) - 0.20 - var(--i) * 0.007) * 30), 1);
-          --x: clamp(0, calc((var(--p, 0) - 0.45 - var(--i) * 0.005) * 14), 1);
-          --c: clamp(0, calc((var(--p, 0) - 0.75) * 4), 1);
-          --fade4: clamp(0, calc(1 - (var(--p, 0) - 0.75) * 7), 1);
           position: relative;
           display: grid;
           grid-template-columns: minmax(0, 1fr);
           min-width: 0;
           transform-origin: center center;
           transform: translateY(
-              calc(var(--c) * (11.5 - var(--i)) * clamp(6px, 1.7vh, 15px))
+              calc(var(--c, 0) * (11.5 - var(--i)) * clamp(6px, 1.7vh, 15px))
             )
-            scaleY(calc(1 - var(--c) * 0.85));
-          will-change: transform;
+            scaleY(calc(1 - var(--c, 0) * 0.85));
+        }
+
+        .story.is-live.is-on-screen .story-line {
+          will-change: transform, opacity;
         }
 
         .story.is-live .story-tag {
@@ -1358,14 +1488,14 @@
           left: 0;
           display: inline-block;
           padding: 0 0.35em;
-          border: 1px solid var(--rule);
+          border: 1px solid currentColor;
           border-radius: 2px;
-          color: var(--accent);
+          color: var(--pane-text);
           font-size: 0.9em;
           line-height: 1.35;
           white-space: nowrap;
-          opacity: calc(var(--tag) * var(--fade4));
-          transform: translateX(calc((1 - var(--tag)) * -6px));
+          opacity: calc(var(--tag, 0) * var(--fade4, 1));
+          transform: translateX(calc((1 - var(--tag, 0)) * -6px));
         }
 
         .story.is-live .story-raw,
@@ -1375,19 +1505,20 @@
           display: block;
           min-width: 0;
           padding-left: var(--tagw);
+          font-size: 13px;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
 
         .story.is-live .story-raw {
-          color: var(--muted);
-          opacity: calc(1 - var(--x));
+          color: var(--pane-text);
+          opacity: calc(var(--raw, 1) * 0.7);
         }
 
         .story.is-live .story-out {
-          color: var(--text);
-          opacity: calc(var(--x) * var(--keep, 1) * var(--fade4));
+          color: var(--pane-text);
+          opacity: calc(var(--x, 0) * var(--keep, 1) * var(--fade4, 1));
         }
 
         .story.is-live.is-final .story-stats {
@@ -1405,10 +1536,8 @@
           overflow: auto;
           font-size: clamp(10px, 0.9vw, 13px);
           line-height: 1.55;
-          opacity: clamp(0, calc((var(--p, 0) - 0.78) * 10), 1);
-          transform: translateY(
-            calc((1 - clamp(0, calc((var(--p, 0) - 0.78) * 10), 1)) * 14px)
-          );
+          opacity: var(--stats, 0);
+          transform: translateY(calc((1 - var(--stats, 0)) * 14px));
           pointer-events: none;
           z-index: 2;
         }
@@ -1436,13 +1565,8 @@
           align-items: center;
         }
 
-        .story.is-live .story-caption {
-          font-size: clamp(22px, 6.4vw, 32px);
-        }
-
         .story.is-live .story-lines {
           --tagw: 4.2em;
-          font-size: clamp(7px, 1.9vw, 9px);
           gap: 2px;
         }
 
@@ -1469,6 +1593,12 @@
     <script src="/loglens/lenis.min.js" defer></script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true">
+      <span class="scroll-progress-seg seg-dim"><span class="scroll-progress-fill"></span></span>
+      <span class="scroll-progress-seg seg-info"><span class="scroll-progress-fill"></span></span>
+      <span class="scroll-progress-seg seg-warn"><span class="scroll-progress-fill"></span></span>
+      <span class="scroll-progress-seg seg-err"><span class="scroll-progress-fill"></span></span>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -1501,7 +1631,8 @@
             <p class="hero-sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
           </div>
           <figure class="hero-pane" aria-label="loglens stats output">
-            <pre class="pane"><code tabindex="0">────────────────────────────────────────────────────────────────
+            <pre class="pane"><code tabindex="0"><span class="hero-prompt">$ loglens incident.log --stats --quiet<span class="hero-caret" aria-hidden="true"></span></span>
+────────────────────────────────────────────────────────────────
 45 lines  ·  10:20:02 → 10:25:05
 <span class="err">ERROR</span> 23   <span class="warn">WARN</span> 8   <span class="info">INFO</span> 13   <span class="dim">DEBUG</span> 1   
 
@@ -2074,10 +2205,16 @@ errors peaked at 10:22 (21 in that minute)
 
     const roll = h1.querySelector(".roll");
     if (roll && !reduceMotion.matches) {
-      const sequence = ["log file.", "grep.", "tail -f.", "wall of JSON.", "log file."];
-      const spans = sequence.map((text) => {
+      const sequence = [
+        { text: "log file.", tone: "text" },
+        { text: "grep.", tone: "warn" },
+        { text: "tail -f.", tone: "info" },
+        { text: "wall of JSON.", tone: "err" },
+        { text: "log file.", tone: "text" },
+      ];
+      const spans = sequence.map(({ text, tone }) => {
         const span = document.createElement("span");
-        span.className = "roll-word";
+        span.className = tone === "text" ? "roll-word" : "roll-word roll-word--" + tone;
         span.textContent = text;
         return span;
       });
@@ -2678,31 +2815,124 @@ errors peaked at 10:22 (21 in that minute)
     updateFooter();
   }
 
+  const progressBar = document.querySelector(".scroll-progress");
+  const progressFills = progressBar ? [...progressBar.querySelectorAll(".scroll-progress-fill")] : [];
+  if (progressFills.length) {
+    let progressTicking = false;
+    const updateProgress = () => {
+      progressTicking = false;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const fraction = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressFills.forEach((fill, index) => {
+        const local = Math.min(1, Math.max(0, fraction * progressFills.length - index));
+        fill.style.width = (local * 100).toFixed(3) + "%";
+      });
+    };
+    const queueProgress = () => {
+      if (!progressTicking) {
+        progressTicking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    };
+    updateProgress();
+    window.addEventListener("scroll", queueProgress, { passive: true });
+    window.addEventListener("resize", queueProgress, { passive: true });
+    window.addEventListener("load", queueProgress);
+  }
+
   const storySection = document.querySelector(".story");
   if (storySection && !reduceMotion.matches) {
+    const storyLines = [...storySection.querySelectorAll(".story-line")];
+    const clearStoryStyles = () => {
+      storySection.removeAttribute("style");
+      storyLines.forEach((line) => {
+        ["--tag", "--raw", "--x", "--fade4", "--c"].forEach((name) => line.style.removeProperty(name));
+      });
+    };
     try {
-      let storyTicking = false;
-      const updateStory = () => {
-        storyTicking = false;
-        const maxScroll = storySection.offsetHeight - window.innerHeight;
-        const raw = maxScroll > 0 ? (window.scrollY - storySection.offsetTop) / maxScroll : 0;
-        const p = Math.min(1, Math.max(0, raw));
+      const smooth = (value) => {
+        const t = Math.min(1, Math.max(0, value));
+        return t * t * (3 - 2 * t);
+      };
+      const renderStory = (p) => {
         storySection.style.setProperty("--p", p.toFixed(4));
+        storySection.style.setProperty("--o1", smooth((0.23 - p) / 0.03).toFixed(4));
+        storySection.style.setProperty(
+          "--o2",
+          Math.min(smooth((p - 0.20) / 0.03), smooth((0.48 - p) / 0.03)).toFixed(4)
+        );
+        storySection.style.setProperty(
+          "--o3",
+          Math.min(smooth((p - 0.45) / 0.03), smooth((0.78 - p) / 0.03)).toFixed(4)
+        );
+        storySection.style.setProperty("--o4", smooth((p - 0.75) / 0.03).toFixed(4));
+        storySection.style.setProperty("--stats", smooth((p - 0.78) * 10).toFixed(4));
+        storyLines.forEach((line, index) => {
+          const tag = smooth((p - (0.20 + index * 0.007)) * 30);
+          const raw = 1 - smooth((p - (0.30 + index * 0.002)) / 0.12);
+          const x = smooth((p - (0.48 + index * 0.002)) / 0.14);
+          const fade4 = smooth(1 - (p - 0.75) * 7);
+          const c = smooth((p - 0.75) * 4);
+          line.style.setProperty("--tag", tag.toFixed(4));
+          line.style.setProperty("--raw", raw.toFixed(4));
+          line.style.setProperty("--x", x.toFixed(4));
+          line.style.setProperty("--fade4", fade4.toFixed(4));
+          line.style.setProperty("--c", c.toFixed(4));
+        });
         storySection.classList.toggle("is-final", p >= 0.78);
       };
-      const queueStory = () => {
-        if (!storyTicking) {
-          storyTicking = true;
-          requestAnimationFrame(updateStory);
-        }
+      const storyTarget = () => {
+        const maxScroll = storySection.offsetHeight - window.innerHeight;
+        const raw = maxScroll > 0 ? (window.scrollY - storySection.offsetTop) / maxScroll : 0;
+        return Math.min(1, Math.max(0, raw));
       };
-      updateStory();
+      let target = storyTarget();
+      let current = target;
+      let storyFrame = null;
+      let settleTimer = null;
+      const tickStory = () => {
+        storyFrame = null;
+        if (Math.abs(target - current) < 0.0005) {
+          current = target;
+          renderStory(current);
+          return;
+        }
+        current += (target - current) * 0.14;
+        renderStory(current);
+        storyFrame = requestAnimationFrame(tickStory);
+      };
+      const queueStory = () => {
+        target = storyTarget();
+        if (storyFrame === null) storyFrame = requestAnimationFrame(tickStory);
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          if (Math.abs(target - current) > 0.0005) {
+            current = target;
+            renderStory(current);
+          }
+        }, 420);
+      };
+      renderStory(current);
       storySection.classList.add("is-live");
+      const storyStage = storySection.querySelector(".story-stage");
+      if ("IntersectionObserver" in window) {
+        const visibility = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              storySection.classList.toggle("is-on-screen", entry.isIntersecting);
+            });
+          },
+          { threshold: 0 }
+        );
+        visibility.observe(storyStage || storySection);
+      } else {
+        storySection.classList.add("is-on-screen");
+      }
       window.addEventListener("scroll", queueStory, { passive: true });
       window.addEventListener("resize", queueStory, { passive: true });
     } catch (error) {
-      storySection.classList.remove("is-live");
-      storySection.style.removeProperty("--p");
+      storySection.classList.remove("is-live", "is-on-screen", "is-final");
+      clearStoryStyles();
     }
   }
 
