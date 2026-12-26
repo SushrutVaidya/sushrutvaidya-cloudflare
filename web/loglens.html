@@ -296,6 +296,22 @@
         line-height: 1.55;
       }
 
+      .hw {
+        display: inline-block;
+      }
+
+      .roll {
+        display: inline-grid;
+        vertical-align: baseline;
+        white-space: nowrap;
+        clip-path: inset(0 -0.25em);
+      }
+
+      .roll-word {
+        grid-area: 1 / 1;
+        display: block;
+      }
+
       .hero-sub code,
       .inline-code {
         padding: 0.08em 0.28em;
@@ -445,6 +461,17 @@
         border-radius: 2px;
       }
 
+      .flight-clone {
+        position: fixed;
+        z-index: 200;
+        margin: 0;
+        background: var(--pane);
+        border-radius: 2px;
+        transform-origin: top left;
+        pointer-events: none;
+        will-change: transform;
+      }
+
       .pane [data-k]:focus-visible {
         outline: 2px solid var(--pane-text);
         outline-offset: 2px;
@@ -562,12 +589,14 @@
 
         .copy-btn,
         .format-btn,
+        .flight-btn,
         .replay-btn {
           transition: transform 120ms var(--ease), opacity 120ms var(--ease);
         }
 
         .copy-btn:active,
         .format-btn:active,
+        .flight-btn:active,
         .replay-btn:active {
           transform: translateY(1px);
         }
@@ -577,6 +606,7 @@
         .install-bar,
         .copy-btn,
         .format-btn,
+        .flight-btn,
         .replay-btn,
         .pane .ln {
           transition: none !important;
@@ -637,6 +667,24 @@
       .format-btn[aria-pressed="true"] {
         border-color: var(--accent);
         color: var(--accent);
+      }
+
+      .flight-btn {
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--accent);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--accent);
+        font-family: var(--font-sans);
+        font-size: var(--step-0);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .flight-btn:hover {
+        border-color: var(--text);
+        color: var(--text);
       }
 
       .pairs {
@@ -937,7 +985,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <h1 id="hero-title">Read the incident, not the log file.</h1>
+            <h1 id="hero-title" aria-label="Read the incident, not the log file."><span class="hw">Read</span> <span class="hw">the</span> <span class="hw">incident,</span> <span class="hw">not</span> <span class="hw">the</span> <span class="hw roll" aria-hidden="true"><span class="roll-word">log file</span></span>.</h1>
             <p class="hero-sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
           </div>
           <figure class="hero-pane" aria-label="loglens stats output">
@@ -995,6 +1043,7 @@ errors peaked at 10:22 (21 in that minute)
             <button type="button" class="format-btn" data-format="syslog" aria-pressed="false">syslog</button>
             <button type="button" class="format-btn" data-format="klog" aria-pressed="false">klog</button>
             <button type="button" class="format-btn" data-format="airflow" aria-pressed="false">Airflow</button>
+            <button type="button" class="flight-btn" id="field-flight" hidden>Show where each field went</button>
           </div>
           <p class="picker-note">Also reads Python and log4j style logs and journald output. Anything else is handled best effort.</p>
 
@@ -1288,6 +1337,55 @@ errors peaked at 10:22 (21 in that minute)
 
   console.log("loglens\nInstall: curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh");
 
+  const h1 = document.getElementById("hero-title");
+  if (h1) {
+    const words = [...h1.querySelectorAll(".hw")];
+    if (!reduceMotion.matches && words.length) {
+      const ease = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+      words.forEach((word, index) => {
+        word.animate(
+          [
+            { opacity: 0, transform: "translateY(24px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 280, delay: index * 60, easing: ease, fill: "both" }
+        );
+      });
+      [document.querySelector(".hero-sub"), document.querySelector(".install-block")].forEach((el) => {
+        if (el) {
+          el.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 120, delay: 580, easing: ease, fill: "both" }
+          );
+        }
+      });
+    }
+
+    const roll = h1.querySelector(".roll");
+    if (roll && !reduceMotion.matches) {
+      const sequence = ["log file", "grep", "tail -f", "wall of JSON", "log file"];
+      const spans = sequence.map((text) => {
+        const span = document.createElement("span");
+        span.className = "roll-word";
+        span.textContent = text;
+        return span;
+      });
+      spans.forEach((span, index) => {
+        span.style.transform = index ? "translateY(100%)" : "translateY(0)";
+      });
+      roll.replaceChildren(...spans);
+      let step = 0;
+      const rollNext = () => {
+        const timing = { duration: 500, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" };
+        spans[step].animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], timing);
+        spans[step + 1].animate([{ transform: "translateY(100%)" }, { transform: "translateY(0)" }], timing);
+        step += 1;
+        if (step < spans.length - 1) setTimeout(rollNext, 1200);
+      };
+      setTimeout(rollNext, 700);
+    }
+  }
+
   const copyText = async (text) => {
     if (navigator.clipboard && window.isSecureContext) {
       try {
@@ -1362,6 +1460,7 @@ errors peaked at 10:22 (21 in that minute)
     const initial = formatButtons.find((b) => b.getAttribute("aria-pressed") === "true") || formatButtons[0];
     selectFormat(initial.dataset.format);
     formatPicker.addEventListener("keydown", (event) => {
+      if (!formatButtons.includes(document.activeElement)) return;
       const current = formatButtons.indexOf(document.activeElement);
       let next = -1;
       if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % formatButtons.length;
@@ -1397,6 +1496,97 @@ errors peaked at 10:22 (21 in that minute)
       span.addEventListener("blur", clear);
     });
   });
+
+  const flightBtn = document.getElementById("field-flight");
+  if (flightBtn) {
+    flightBtn.hidden = false;
+    const flightFields = ["ts", "level", "src", "msg"];
+    const flightTimers = [];
+    let flightClones = [];
+    const clearFlight = () => {
+      flightClones.forEach((clone) => clone.remove());
+      flightClones = [];
+      flightTimers.splice(0).forEach((timer) => clearTimeout(timer));
+      pairs.forEach((pair) => pair.querySelectorAll(".hl").forEach((el) => el.classList.remove("hl")));
+    };
+    const runFlight = () => {
+      const pair = pairs.find((item) => !item.hidden);
+      if (!pair) return;
+      clearFlight();
+      const columns = pair.querySelectorAll(".pane-col");
+      if (columns.length < 2) return;
+      const items = flightFields
+        .map((key) => {
+          const raw = columns[0].querySelector('[data-k="' + key + '"]');
+          const out = columns[1].querySelector('[data-k="' + key + '"]');
+          return raw && out ? { raw, out } : null;
+        })
+        .filter(Boolean);
+      if (!items.length) return;
+      if (reduceMotion.matches) {
+        items.forEach((item) => item.out.classList.add("hl"));
+        flightTimers.push(setTimeout(() => items.forEach((item) => item.out.classList.remove("hl")), 1500));
+        return;
+      }
+      const ease = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+      items.forEach(({ raw, out }, index) => {
+        const from = raw.getBoundingClientRect();
+        const to = out.getBoundingClientRect();
+        const computed = getComputedStyle(raw);
+        const clone = raw.cloneNode(true);
+        clone.classList.add("flight-clone");
+        clone.classList.remove("hl");
+        clone.setAttribute("aria-hidden", "true");
+        Object.assign(clone.style, {
+          left: from.left + "px",
+          top: from.top + "px",
+          width: from.width + "px",
+          height: from.height + "px",
+          fontFamily: computed.fontFamily,
+          fontSize: computed.fontSize,
+          fontWeight: computed.fontWeight,
+          lineHeight: computed.lineHeight,
+          letterSpacing: computed.letterSpacing,
+          color: computed.color,
+          whiteSpace: "pre-wrap",
+          overflowWrap: "anywhere",
+        });
+        document.body.append(clone);
+        flightClones.push(clone);
+        const dx = to.left - from.left;
+        const dy = to.top - from.top;
+        const sx = from.width ? to.width / from.width : 1;
+        const sy = from.height ? to.height / from.height : 1;
+        const animation = clone.animate(
+          [
+            { transform: "translate(0px, 0px) scale(1, 1)" },
+            { transform: "translate(" + dx + "px, " + dy + "px) scale(" + sx + ", " + sy + ")" },
+          ],
+          { duration: 500, delay: index * 80, easing: ease, fill: "both" }
+        );
+        const land = index * 80 + 500;
+        flightTimers.push(setTimeout(() => out.classList.add("hl"), land));
+        flightTimers.push(setTimeout(() => out.classList.remove("hl"), land + 1500));
+        animation.onfinish = () => {
+          clone.remove();
+          flightClones = flightClones.filter((item) => item !== clone);
+        };
+      });
+    };
+    flightBtn.addEventListener("click", runFlight);
+    if ("IntersectionObserver" in window && formatPicker) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            runFlight();
+          }
+        },
+        { threshold: 0.4 }
+      );
+      observer.observe(formatPicker);
+    }
+  }
 
   const heroPre = document.querySelector(".hero-pane .pane");
   const heroCode = heroPre ? heroPre.querySelector(":scope > code") : null;
