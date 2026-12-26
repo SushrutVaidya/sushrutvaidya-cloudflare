@@ -1039,6 +1039,156 @@
         color: var(--muted);
       }
 
+      .level-dial {
+        width: 100%;
+        padding: 14px 16px 12px;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: var(--pane);
+      }
+
+      .level-slider {
+        --level-pos: 100%;
+        --active-level: var(--err);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 2px;
+        cursor: pointer;
+        touch-action: pan-y;
+      }
+
+      .level-slider[data-level="DEBUG"] {
+        --active-level: var(--dim);
+      }
+
+      .level-slider[data-level="INFO"] {
+        --active-level: var(--info);
+      }
+
+      .level-slider[data-level="WARN"] {
+        --active-level: var(--warn);
+      }
+
+      .level-slider[data-level="ERROR"] {
+        --active-level: var(--err);
+      }
+
+      .level-slider:focus-visible {
+        outline: 2px solid var(--pane-text);
+        outline-offset: 4px;
+      }
+
+      .level-track {
+        position: relative;
+        height: 4px;
+        margin-inline: 12.5%;
+        border-radius: 2px;
+        background: var(--rule);
+      }
+
+      .level-track-fill {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--level-pos);
+        border-radius: 2px;
+        background: var(--active-level);
+      }
+
+      .level-thumb {
+        position: absolute;
+        top: 50%;
+        left: var(--level-pos);
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--pane);
+        border-radius: 50%;
+        background: var(--active-level);
+        transform: translate(-50%, -50%);
+      }
+
+      .level-stops {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.4;
+        letter-spacing: 0.02em;
+      }
+
+      .level-stop {
+        text-align: center;
+      }
+
+      .level-stop[data-level="DEBUG"] {
+        color: var(--dim);
+      }
+
+      .level-stop[data-level="INFO"] {
+        color: var(--info);
+      }
+
+      .level-stop[data-level="WARN"] {
+        color: var(--warn);
+      }
+
+      .level-stop[data-level="ERROR"] {
+        color: var(--err);
+      }
+
+      .level-stop.is-active {
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .level-track-fill,
+        .level-thumb {
+          transition: left 150ms var(--ease), width 150ms var(--ease);
+        }
+      }
+
+      .dial-command .command-code::before {
+        content: "$ ";
+        color: var(--muted);
+      }
+
+      .level-pane code {
+        white-space: normal;
+      }
+
+      .level-line {
+        display: block;
+        height: 1.6em;
+        overflow: hidden;
+        opacity: 1;
+      }
+
+      .level-line-inner {
+        display: block;
+        white-space: pre;
+        line-height: inherit;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .level-line {
+          transition: height 150ms var(--ease), opacity 150ms var(--ease);
+        }
+      }
+
+      .level-line.is-entering,
+      .level-line.is-leaving {
+        height: 0;
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .level-line {
+          transition: none;
+        }
+      }
+
       .why-copy {
         display: flex;
         flex-direction: column;
@@ -1181,6 +1331,42 @@
         clip-path: inset(0 0 33.5% 0);
       }
 
+      .wm-letter {
+        opacity: 0.22;
+      }
+
+      .wm-letter[data-level="dim"] {
+        fill: var(--dim);
+      }
+
+      .wm-letter[data-level="info"] {
+        fill: var(--info);
+      }
+
+      .wm-letter[data-level="warn"] {
+        fill: var(--warn);
+      }
+
+      .wm-letter[data-level="err"] {
+        fill: var(--err);
+      }
+
+      .wm-letter.is-lit {
+        opacity: 1;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .wm-letter {
+          transition: opacity 180ms var(--ease);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wm-letter {
+          transition: none;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .footer-wordmark {
           transform: none;
@@ -1296,6 +1482,15 @@
         .pair .pane {
           -webkit-mask-image: none;
           mask-image: none;
+        }
+
+        .level-pane {
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
+
+        .level-stops {
+          font-size: 10.5px;
         }
       }
 
@@ -1995,16 +2190,48 @@ errors peaked at 10:22 (21 in that minute)
               <span class="step-num" aria-hidden="true">2</span>
               <div class="step-body">
                 <h3>Narrow it down.</h3>
-                <p>Keep only the level or source you care about.</p>
-                <div class="command-row">
-                  <pre class="command-code"><code>loglens incident.log --level ERROR --where service=checkout --no-color | head -n 4</code></pre>
-                  <button type="button" class="copy-btn" data-copy="loglens incident.log --level ERROR --where service=checkout --no-color | head -n 4" aria-label="Copy step 2 command">Copy</button>
+                <p>Keep only the levels you care about.</p>
+                <div class="level-dial">
+                  <div class="level-slider" id="step2-level" role="slider" tabindex="0" aria-label="Minimum log level" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3" aria-valuetext="ERROR" aria-controls="level-pane" data-level="ERROR">
+                    <div class="level-track" aria-hidden="true">
+                      <span class="level-track-fill"></span>
+                      <span class="level-thumb"></span>
+                    </div>
+                    <div class="level-stops" aria-hidden="true">
+                      <span class="level-stop" data-level="DEBUG">DEBUG</span>
+                      <span class="level-stop" data-level="INFO">INFO</span>
+                      <span class="level-stop" data-level="WARN">WARN</span>
+                      <span class="level-stop is-active" data-level="ERROR">ERROR</span>
+                    </div>
+                  </div>
                 </div>
-                <pre class="pane"><code tabindex="0">10:22:08  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53
-10:22:14  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d403  service=checkout  dns-server=192.0.2.53:53
-10:22:23  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a927  service=checkout  dnsServer=192.0.2.53:53  status=502
-10:22:30  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c249  service=checkout  dnsServer=192.0.2.53:53  status=502
-</code></pre>
+                <div class="command-row dial-command">
+                  <pre class="command-code"><code id="step2-command">loglens incident.log --level ERROR</code></pre>
+                  <button type="button" class="copy-btn" id="step2-copy" data-copy="loglens incident.log --level ERROR" aria-label="Copy step 2 command">Copy</button>
+                </div>
+                <pre class="pane level-pane"><code tabindex="0" id="level-pane"><span class="level-line" data-index="10" data-level="ERROR"><span class="level-line-inner">10:22:06  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="11" data-level="ERROR"><span class="level-line-inner">10:22:07  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a3c1  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="12" data-level="ERROR"><span class="level-line-inner">10:22:08  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53</span></span>
+<span class="level-line" data-index="13" data-level="ERROR"><span class="level-line-inner">10:22:09  <span class="err">ERROR</span>  Failed to sync DNS cache  err=context deadline exceeded</span></span>
+<span class="level-line" data-index="15" data-level="ERROR"><span class="level-line-inner">10:22:11  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c9d2  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="17" data-level="ERROR"><span class="level-line-inner">10:22:14  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d403  service=checkout  dns-server=192.0.2.53:53</span></span>
+<span class="level-line" data-index="18" data-level="ERROR"><span class="level-line-inner">10:22:16  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e815  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="19" data-level="ERROR"><span class="level-line-inner">10:22:19  <span class="err">ERROR</span>  systemd-resolved  upstream resolver failed  dns-server=192.0.2.53:53  pid=640</span></span>
+<span class="level-line" data-index="20" data-level="ERROR"><span class="level-line-inner">10:22:21  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-f126  service=worker  dns-server=192.0.2.53:53</span></span>
+<span class="level-line" data-index="21" data-level="ERROR"><span class="level-line-inner">10:22:23  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a927  service=checkout  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="22" data-level="ERROR"><span class="level-line-inner">10:22:24  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  at=taskinstance.py:1234</span></span>
+<span class="level-line" data-index="24" data-level="ERROR"><span class="level-line-inner">10:22:27  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b138  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="25" data-level="ERROR"><span class="level-line-inner">10:22:30  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c249  service=checkout  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="26" data-level="ERROR"><span class="level-line-inner">10:22:32  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d350  service=worker  dns-server=192.0.2.53:53</span></span>
+<span class="level-line" data-index="27" data-level="ERROR"><span class="level-line-inner">10:22:34  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e461  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="28" data-level="ERROR"><span class="level-line-inner">10:22:36  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-f572  service=checkout  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="29" data-level="ERROR"><span class="level-line-inner">10:22:38  <span class="err">ERROR</span>  task failed: DNS resolver unavailable  at=taskinstance.py:1234</span></span>
+<span class="level-line" data-index="30" data-level="ERROR"><span class="level-line-inner">10:22:40  <span class="err">ERROR</span>  Failed to sync DNS cache  err=still unreachable</span></span>
+<span class="level-line" data-index="31" data-level="ERROR"><span class="level-line-inner">10:22:42  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a683  service=worker  dns-server=192.0.2.53:53</span></span>
+<span class="level-line" data-index="32" data-level="ERROR"><span class="level-line-inner">10:22:45  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b794  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="33" data-level="ERROR"><span class="level-line-inner">10:22:48  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c805  service=checkout  dnsServer=192.0.2.53:53  status=502</span></span>
+<span class="level-line" data-index="34" data-level="ERROR"><span class="level-line-inner">10:24:10  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d916  service=worker  dnsServer=192.0.2.53:53  status=503</span></span>
+<span class="level-line" data-index="36" data-level="ERROR"><span class="level-line-inner">10:24:31  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e027  service=api  dnsServer=192.0.2.53:53  status=502</span></span></code></pre>
               </div>
             </li>
 
@@ -2143,7 +2370,7 @@ errors peaked at 10:22 (21 in that minute)
       <div class="wrap">
         <div class="footer-wordmark" aria-hidden="true">
           <svg viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax meet" width="100%" aria-hidden="true" focusable="false">
-            <text x="0" y="180" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="currentColor" font-family="Martian Mono, ui-monospace, Menlo, Consolas, monospace" font-size="180" font-weight="500">loglens</text>
+            <text x="0" y="180" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="currentColor" font-family="Martian Mono, ui-monospace, Menlo, Consolas, monospace" font-size="180" font-weight="500"><tspan class="wm-letter" data-level="dim">l</tspan><tspan class="wm-letter" data-level="info">o</tspan><tspan class="wm-letter" data-level="warn">g</tspan><tspan class="wm-letter" data-level="err">l</tspan><tspan class="wm-letter" data-level="dim">e</tspan><tspan class="wm-letter" data-level="info">n</tspan><tspan class="wm-letter" data-level="warn">s</tspan></text>
           </svg>
         </div>
       </div>
@@ -2166,6 +2393,54 @@ errors peaked at 10:22 (21 in that minute)
       <span>{"timestamp":"2026-08-15T10:22:07.204Z","level":"ERROR","message":"DNS lookup for payments.example.net timed out","requestId":"req-a3c1","service":"api","dnsServer":"192.0.2.53:53","status":502}</span>
       <span>level=error ts=2026-08-15T10:22:08.009Z msg="DNS lookup for payments.example.net timed out" service=checkout requestId=req-b712 dns-server=192.0.2.53:53</span>
       <span>E0815 10:22:09.001456    1 coredns.go:1893] Failed to sync DNS cache err="context deadline exceeded"</span>
+    </template>
+
+    <template id="step2-lines">
+      <span>10:20:02  INFO   GET /api/catalog  req=req-4a10  service=api  status=200  durationMs=18</span>
+      <span>10:20:05  INFO   TLS handshake complete  service=edge  peer=192.0.2.44:51234</span>
+      <span>10:20:08  INFO   health check ok  service=checkout  status=200</span>
+      <span>10:20:12  INFO   batch collect started</span>
+      <span>10:20:16  INFO   systemd-resolved  upstream DNS reachable  dns-server=192.0.2.53:53  pid=640</span>
+      <span>10:22:01  INFO   GET /api/checkout  req=req-91f2  service=api  status=200  durationMs=22</span>
+      <span>10:22:01  DEBUG  cache miss, querying payments  req=req-91f2  service=api  key=payments:latest</span>
+      <span>10:22:03  WARN   DNS lookup for payments.example.net is slow  req=req-91f2  service=api  dnsMs=1800</span>
+      <span>10:22:04  WARN   systemd-resolved  upstream DNS timeout  dns-server=192.0.2.53:53  pid=640</span>
+      <span>10:22:05  WARN   upstream retry scheduled  service=edge  upstream=192.0.2.10:8443</span>
+      <span>10:22:06  ERROR  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:07  ERROR  DNS lookup for payments.example.net timed out  req=req-a3c1  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:08  ERROR  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53</span>
+      <span>10:22:09  ERROR  Failed to sync DNS cache  err=context deadline exceeded</span>
+      <span>10:22:09  WARN   retry 1 resolving payments.example.net  at=taskinstance.py:1234</span>
+      <span>10:22:11  ERROR  DNS lookup for payments.example.net timed out  req=req-c9d2  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:12  WARN   falling back to stale DNS answer  req=req-b712  service=checkout  ttlSeconds=30</span>
+      <span>10:22:14  ERROR  DNS lookup for payments.example.net timed out  req=req-d403  service=checkout  dns-server=192.0.2.53:53</span>
+      <span>10:22:16  ERROR  DNS lookup for payments.example.net timed out  req=req-e815  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:19  ERROR  systemd-resolved  upstream resolver failed  dns-server=192.0.2.53:53  pid=640</span>
+      <span>10:22:21  ERROR  DNS lookup for payments.example.net timed out  req=req-f126  service=worker  dns-server=192.0.2.53:53</span>
+      <span>10:22:23  ERROR  DNS lookup for payments.example.net timed out  req=req-a927  service=checkout  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:24  ERROR  DNS lookup for payments.example.net timed out  at=taskinstance.py:1234</span>
+      <span>10:22:26  WARN   retry budget at 50 percent  service=worker  dns-server=192.0.2.53:53</span>
+      <span>10:22:27  ERROR  DNS lookup for payments.example.net timed out  req=req-b138  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:30  ERROR  DNS lookup for payments.example.net timed out  req=req-c249  service=checkout  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:32  ERROR  DNS lookup for payments.example.net timed out  req=req-d350  service=worker  dns-server=192.0.2.53:53</span>
+      <span>10:22:34  ERROR  DNS lookup for payments.example.net timed out  req=req-e461  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:36  ERROR  DNS lookup for payments.example.net timed out  req=req-f572  service=checkout  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:38  ERROR  task failed: DNS resolver unavailable  at=taskinstance.py:1234</span>
+      <span>10:22:40  ERROR  Failed to sync DNS cache  err=still unreachable</span>
+      <span>10:22:42  ERROR  DNS lookup for payments.example.net timed out  req=req-a683  service=worker  dns-server=192.0.2.53:53</span>
+      <span>10:22:45  ERROR  DNS lookup for payments.example.net timed out  req=req-b794  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:48  ERROR  DNS lookup for payments.example.net timed out  req=req-c805  service=checkout  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:24:10  ERROR  DNS lookup for payments.example.net timed out  req=req-d916  service=worker  dnsServer=192.0.2.53:53  status=503</span>
+      <span>10:24:12  WARN   systemd-resolved  upstream DNS timeout  dns-server=192.0.2.53:53  pid=640</span>
+      <span>10:24:31  ERROR  DNS lookup for payments.example.net timed out  req=req-e027  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:24:33  WARN   DNS lookup for payments.example.net recovered slowly  req=req-91f2  service=api  dnsMs=1420</span>
+      <span>10:24:40  INFO   upstream DNS reachable  service=edge  upstream=192.0.2.10:8443</span>
+      <span>10:24:44  INFO   systemd-resolved  upstream DNS reachable  dns-server=192.0.2.53:53  pid=640</span>
+      <span>10:24:52  INFO   200 OK  req=req-91f2  service=api  status=200  durationMs=171014</span>
+      <span>10:24:55  INFO   GET /api/catalog  req=req-4a11  service=api  status=200  durationMs=19</span>
+      <span>10:24:58  INFO   health check ok  service=checkout  status=200</span>
+      <span>10:25:02  INFO   batch collect completed</span>
+      <span>10:25:05  INFO   worker queue drained  service=worker  pending=0</span>
     </template>
 
     <script>
@@ -2392,6 +2667,196 @@ errors peaked at 10:22 (21 in that minute)
       timer = setTimeout(restore, 1200);
     });
   });
+
+  const step2Template = document.getElementById("step2-lines");
+  const levelPane = document.getElementById("level-pane");
+  const levelSlider = document.getElementById("step2-level");
+  const step2Command = document.getElementById("step2-command");
+  const step2Copy = document.getElementById("step2-copy");
+  if (step2Template && levelPane && levelSlider && step2Command && step2Copy) {
+    const LEVELS = ["DEBUG", "INFO", "WARN", "ERROR"];
+    const LEVEL_CLASS = { DEBUG: "dim", INFO: "info", WARN: "warn", ERROR: "err" };
+    const sampleLines = [...step2Template.content.querySelectorAll("span")].map((el) => {
+      const text = el.textContent;
+      const match = /\b(DEBUG|INFO|WARN|ERROR)\b/.exec(text);
+      return {
+        text,
+        level: match ? match[1] : "INFO",
+        levelAt: match ? match.index : -1,
+        levelLength: match ? match[0].length : 0,
+      };
+    });
+    const makeLine = (line, index) => {
+      const row = document.createElement("span");
+      row.className = "level-line";
+      row.dataset.index = String(index);
+      row.dataset.level = line.level;
+      const inner = document.createElement("span");
+      inner.className = "level-line-inner";
+      if (line.levelAt >= 0) {
+        inner.appendChild(document.createTextNode(line.text.slice(0, line.levelAt)));
+        const badge = document.createElement("span");
+        badge.className = LEVEL_CLASS[line.level];
+        badge.textContent = line.level;
+        inner.appendChild(badge);
+        inner.appendChild(
+          document.createTextNode(line.text.slice(line.levelAt + line.levelLength))
+        );
+      } else {
+        inner.textContent = line.text;
+      }
+      row.appendChild(inner);
+      return row;
+    };
+
+    const rows = new Map();
+    const removalTimers = new Map();
+    let currentStop = 3;
+
+    const detachLater = (index, node) => {
+      if (reduceMotion.matches) {
+        if (rows.get(index) === node) rows.delete(index);
+        node.remove();
+        return;
+      }
+      node.classList.remove("is-entering");
+      node.classList.add("is-leaving");
+      const timer = setTimeout(() => {
+        removalTimers.delete(index);
+        if (rows.get(index) === node) {
+          rows.delete(index);
+          node.remove();
+        }
+      }, 170);
+      removalTimers.set(index, timer);
+    };
+
+    const renderStop = (stopIndex, animate) => {
+      const desired = [];
+      sampleLines.forEach((line, index) => {
+        if (LEVELS.indexOf(line.level) >= stopIndex) desired.push(index);
+      });
+      const desiredSet = new Set(desired);
+
+      [...rows].forEach(([index, node]) => {
+        if (desiredSet.has(index)) return;
+        if (animate && !reduceMotion.matches) {
+          if (!node.classList.contains("is-leaving")) detachLater(index, node);
+        } else {
+          const timer = removalTimers.get(index);
+          if (timer) clearTimeout(timer);
+          removalTimers.delete(index);
+          rows.delete(index);
+          node.remove();
+        }
+      });
+
+      let ref = null;
+      for (let k = desired.length - 1; k >= 0; k--) {
+        const index = desired[k];
+        let node = rows.get(index);
+        if (node) {
+          const timer = removalTimers.get(index);
+          if (timer) {
+            clearTimeout(timer);
+            removalTimers.delete(index);
+          }
+          node.classList.remove("is-leaving");
+          if (node.nextSibling !== ref) levelPane.insertBefore(node, ref);
+        } else {
+          node = makeLine(sampleLines[index], index);
+          const enter = animate && !reduceMotion.matches;
+          if (enter) node.classList.add("is-entering");
+          levelPane.insertBefore(node, ref);
+          rows.set(index, node);
+          if (enter) {
+            node.getBoundingClientRect();
+            requestAnimationFrame(() => {
+              if (rows.get(index) === node) node.classList.remove("is-entering");
+            });
+          }
+        }
+        ref = node;
+      }
+    };
+
+    const applyStop = (stopIndex, animate) => {
+      const clamped = Math.min(3, Math.max(0, stopIndex));
+      const level = LEVELS[clamped];
+      const changed = clamped !== currentStop;
+      currentStop = clamped;
+      levelSlider.style.setProperty("--level-pos", ((clamped / 3) * 100).toFixed(4) + "%");
+      levelSlider.dataset.level = level;
+      levelSlider.setAttribute("aria-valuenow", String(clamped));
+      levelSlider.setAttribute("aria-valuetext", level);
+      levelSlider.querySelectorAll(".level-stop").forEach((stop) => {
+        stop.classList.toggle("is-active", stop.dataset.level === level);
+      });
+      const command = "loglens incident.log --level " + level;
+      step2Command.textContent = command;
+      step2Copy.dataset.copy = command;
+      if (changed || !rows.size) renderStop(clamped, animate);
+    };
+
+    levelPane.replaceChildren();
+    applyStop(2, false);
+
+    levelSlider.addEventListener("keydown", (event) => {
+      let next = currentStop;
+      if (event.key === "ArrowRight" || event.key === "ArrowUp" || event.key === "PageUp") {
+        next = currentStop + 1;
+      } else if (
+        event.key === "ArrowLeft" ||
+        event.key === "ArrowDown" ||
+        event.key === "PageDown"
+      ) {
+        next = currentStop - 1;
+      } else if (event.key === "Home") {
+        next = 0;
+      } else if (event.key === "End") {
+        next = 3;
+      } else {
+        return;
+      }
+      event.preventDefault();
+      applyStop(next, true);
+    });
+
+    const stopFromPointer = (clientX, target) => {
+      const stopEl = target instanceof Element ? target.closest(".level-stop") : null;
+      if (stopEl && levelSlider.contains(stopEl)) {
+        const found = LEVELS.indexOf(stopEl.dataset.level);
+        if (found >= 0) return found;
+      }
+      const track = levelSlider.querySelector(".level-track");
+      const rect = track.getBoundingClientRect();
+      if (!rect.width) return currentStop;
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      return Math.round(ratio * 3);
+    };
+    let draggingSlider = false;
+    levelSlider.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      draggingSlider = true;
+      try {
+        levelSlider.setPointerCapture(event.pointerId);
+      } catch (error) {}
+      levelSlider.focus({ preventScroll: true });
+      applyStop(stopFromPointer(event.clientX, event.target), true);
+    });
+    levelSlider.addEventListener("pointermove", (event) => {
+      if (!draggingSlider) return;
+      applyStop(stopFromPointer(event.clientX, event.target), true);
+    });
+    const finishDrag = () => {
+      draggingSlider = false;
+    };
+    levelSlider.addEventListener("pointerup", finishDrag);
+    levelSlider.addEventListener("pointercancel", finishDrag);
+    levelSlider.addEventListener("click", (event) => {
+      applyStop(stopFromPointer(event.clientX, event.target), true);
+    });
+  }
 
   const themeBtn = document.getElementById("theme-toggle");
   if (themeBtn) {
@@ -2793,6 +3258,89 @@ errors peaked at 10:22 (21 in that minute)
   }
 
   const siteFooter = document.querySelector(".site-footer");
+  if (siteFooter && hoverFine && !reduceMotion.matches) {
+    const wordmark = siteFooter.querySelector(".footer-wordmark");
+    const wordmarkSvg = wordmark ? wordmark.querySelector("svg") : null;
+    const letters = wordmark ? [...wordmark.querySelectorAll(".wm-letter")] : [];
+    if (letters.length) {
+      const LIFT = 12;
+      const REACH = 160;
+      const DURATION = 220;
+      const lifts = letters.map(() => ({ current: 0, from: 0, to: 0, start: 0, active: false }));
+      let wordmarkFrame = null;
+
+      const updateLetters = () => {
+        const width = wordmarkSvg.getBoundingClientRect().width;
+        const scale = width > 0 ? width / 1000 : 1;
+        let previousShift = 0;
+        letters.forEach((letter, index) => {
+          const state = lifts[index];
+          const shift = -state.current / scale;
+          const dy = shift - previousShift;
+          previousShift = shift;
+          if (Math.abs(dy) < 0.0005) letter.removeAttribute("dy");
+          else letter.setAttribute("dy", dy.toFixed(3));
+          letter.classList.toggle("is-lit", state.to > 0);
+        });
+      };
+
+      const tickWordmark = (now) => {
+        wordmarkFrame = null;
+        let running = false;
+        letters.forEach((letter, index) => {
+          const state = lifts[index];
+          if (!state.active) return;
+          if (!state.start) state.start = now;
+          const t = Math.min(1, (now - state.start) / DURATION);
+          const eased = 1 - Math.pow(1 - t, 3);
+          state.current = state.from + (state.to - state.from) * eased;
+          if (t >= 1) {
+            state.current = state.to;
+            state.active = false;
+          } else {
+            running = true;
+          }
+        });
+        updateLetters();
+        if (running) wordmarkFrame = requestAnimationFrame(tickWordmark);
+      };
+
+      const startWordmark = () => {
+        if (wordmarkFrame === null) wordmarkFrame = requestAnimationFrame(tickWordmark);
+      };
+
+      const setLift = (index, target) => {
+        const state = lifts[index];
+        if (state.to === target && (state.active || state.current === target)) return;
+        state.from = state.current;
+        state.to = target;
+        state.start = 0;
+        state.active = true;
+        startWordmark();
+      };
+
+      const resetLetters = () => {
+        letters.forEach((letter, index) => setLift(index, 0));
+      };
+
+      siteFooter.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        letters.forEach((letter, index) => {
+          const rect = letter.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const distance = Math.hypot(event.clientX - cx, event.clientY - cy);
+          setLift(index, distance <= REACH ? LIFT : 0);
+        });
+      });
+      siteFooter.addEventListener("pointerleave", resetLetters);
+      window.addEventListener("blur", resetLetters);
+      window.addEventListener("resize", () => {
+        if (lifts.some((state) => state.current > 0)) updateLetters();
+      }, { passive: true });
+    }
+  }
+
   if (siteFooter && !reduceMotion.matches) {
     let footerTicking = false;
     const updateFooter = () => {
