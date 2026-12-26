@@ -4,12 +4,19 @@
  * One Pages project serves both hosts off one build:
  *   - sushrutvaidya.in            → the full portfolio (index.html)
  *   - loglens.sushrutvaidya.in    → the standalone loglens product page
- *                                   (loglens.html, with its own baked-in SEO)
  *
- * This replaces the old nginx `map $host $spa_shell` trick. For any navigation
- * request on the loglens.* host, serve loglens.html; asset requests (anything
- * with a file extension) and all apex requests fall through to normal static
- * serving + the _redirects SPA fallback.
+ * The build emits the product page twice: dist/loglens.html (direct link) and
+ * dist/loglens-site/index.html (directory index, via the loglensDirectoryIndex
+ * plugin in vite.config.ts). Navigations on the loglens.* host fetch the
+ * directory index: fetching '/loglens.html' trips clean-URL handling in
+ * `wrangler pages dev` (308 → /loglens → the _redirects 301 rule → the /*
+ * SPA fallback), which ends at the portfolio shell. A directory index with a
+ * trailing slash is served as-is, locally and in production.
+ *
+ * File-like requests (fonts, scripts, images) are served from disk; if one
+ * resolves to the /* SPA fallback (HTML for a missing file) the product page
+ * is served instead, so the portfolio shell never leaks onto the product host.
+ * All apex requests fall through to normal static serving + _redirects.
  */
 
 interface Env {
@@ -32,8 +39,17 @@ export const onRequest = async (context: Ctx): Promise<Response> => {
   const isLoglensHost = /^loglens\./i.test(host)
   const looksLikeFile = /\.[a-z0-9]+$/i.test(url.pathname)
 
-  if (isLoglensHost && !looksLikeFile) {
-    return context.env.ASSETS.fetch(new URL('/loglens.html', url.origin))
-  }
-  return context.next()
+  if (!isLoglensHost) return context.next()
+
+  const productPage = () => context.env.ASSETS.fetch(new URL('/loglens-site/', url.origin))
+
+  if (!looksLikeFile) return productPage()
+
+  const asset = await context.env.ASSETS.fetch(new URL(url.pathname + url.search, url.origin))
+  const type = asset.headers.get('content-type') ?? ''
+  // A real file serves with its own content type; the SPA fallback answers a
+  // missing file-like path with the portfolio HTML (200, text/html). Swap that
+  // for the product page so unknown paths never return the portfolio shell.
+  if (asset.ok && type.includes('text/html')) return productPage()
+  return asset
 }

@@ -79,8 +79,32 @@ function serveRepoStatic(): Plugin {
   }
 }
 
+/**
+ * Emit the loglens page as a directory index (dist/loglens-site/index.html).
+ *
+ * The host-routing middleware (functions/_middleware.ts) fetches '/loglens-site/'
+ * from the Pages asset binding for loglens.* navigations. Fetching '/loglens.html'
+ * directly trips clean-URL handling in `wrangler pages dev` (308 → /loglens → the
+ * _redirects 301 rule → the /* SPA fallback), which ends at the portfolio shell.
+ * A directory index is served without any redirect, locally and in production.
+ */
+function loglensDirectoryIndex(): Plugin {
+  return {
+    name: 'loglens-directory-index',
+    apply: 'build',
+    closeBundle() {
+      const outDir = path.resolve(import.meta.dirname, 'dist')
+      const src = path.join(outDir, 'loglens.html')
+      if (!fs.existsSync(src)) return
+      const dir = path.join(outDir, 'loglens-site')
+      fs.mkdirSync(dir, { recursive: true })
+      fs.copyFileSync(src, path.join(dir, 'index.html'))
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), serveRepoStatic()],
+  plugins: [react(), tailwindcss(), serveRepoStatic(), loglensDirectoryIndex()],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
