@@ -1,0 +1,3 @@
+{"MESSAGE":"DNS lookup for payments.example.net timed out","PRIORITY":"3","SYSLOG_IDENTIFIER":"systemd-resolved","__REALTIME_TIMESTAMP":"1786789329101000","_HOSTNAME":"ns1.example.net"}
+---
+10:22:09  ERROR  DNS lookup for payments.example.net timed out

@@ -85,12 +85,19 @@
         --rule: #cbd3d8;
         --accent: #0b6e75;
         --pane: #14202a;
+        --pane-border: #cbd3d8;
         --pane-text: #dce3e8;
         --surface: #E6EEF2;
         --err: #FF7A6B;
         --warn: #E8B04A;
         --info: #6CB6D9;
         --dim: #8796A1;
+        --roll-warn-bg: #f5e7c8;
+        --roll-warn-fg: #7a4f00;
+        --roll-info-bg: #d9eaf3;
+        --roll-info-fg: #0e5673;
+        --roll-err-bg: #f8ddd8;
+        --roll-err-fg: #8f2a20;
         --font-sans: "Instrument Sans", system-ui, sans-serif;
         --font-mono: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
         --step-0: 16px;
@@ -109,8 +116,19 @@
           --muted: #9aa9b3;
           --rule: #2a353d;
           --accent: #5cc2cb;
-          --pane: #0b1217;
+          --pane: #22313d;
+          --pane-border: #465b6a;
           --surface: #16212A;
+          --err: #F0A69A;
+          --warn: #E4C583;
+          --info: #9CC9DD;
+          --dim: #8FA0AB;
+          --roll-warn-bg: #2b2519;
+          --roll-warn-fg: #E4C583;
+          --roll-info-bg: #17272f;
+          --roll-info-fg: #9CC9DD;
+          --roll-err-bg: #2c1d1b;
+          --roll-err-fg: #F0A69A;
         }
       }
 
@@ -121,7 +139,19 @@
         --rule: #cbd3d8;
         --accent: #0b6e75;
         --pane: #14202a;
+        --pane-border: #cbd3d8;
+        --pane-text: #dce3e8;
         --surface: #E6EEF2;
+        --err: #FF7A6B;
+        --warn: #E8B04A;
+        --info: #6CB6D9;
+        --dim: #8796A1;
+        --roll-warn-bg: #f5e7c8;
+        --roll-warn-fg: #7a4f00;
+        --roll-info-bg: #d9eaf3;
+        --roll-info-fg: #0e5673;
+        --roll-err-bg: #f8ddd8;
+        --roll-err-fg: #8f2a20;
       }
 
       :root[data-theme="dark"] {
@@ -130,8 +160,20 @@
         --muted: #9aa9b3;
         --rule: #2a353d;
         --accent: #5cc2cb;
-        --pane: #0b1217;
+        --pane: #22313d;
+        --pane-border: #465b6a;
+        --pane-text: #dce3e8;
         --surface: #16212A;
+        --err: #F0A69A;
+        --warn: #E4C583;
+        --info: #9CC9DD;
+        --dim: #8FA0AB;
+        --roll-warn-bg: #2b2519;
+        --roll-warn-fg: #E4C583;
+        --roll-info-bg: #17272f;
+        --roll-info-fg: #9CC9DD;
+        --roll-err-bg: #2c1d1b;
+        --roll-err-fg: #F0A69A;
       }
 
       ::view-transition-old(root),
@@ -198,8 +240,16 @@
       }
 
       h1 {
-        font-size: clamp(2.4rem, 1rem + 5vw, 4rem);
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp(2.1rem, 1rem + 3vw, 3.4rem);
+        font-size: clamp(2.1rem, 12.3cqw, 3.4rem);
         line-height: 1.05;
+      }
+
+      .h1-line {
+        display: block;
+        white-space: nowrap;
       }
 
       h2 {
@@ -310,6 +360,16 @@
         text-decoration: underline;
       }
 
+      @media (max-width: 380px) {
+        .header-inner {
+          gap: 12px;
+        }
+
+        .header-nav {
+          gap: 12px;
+        }
+      }
+
       .theme-btn {
         display: inline-flex;
         align-items: center;
@@ -369,6 +429,7 @@
         align-items: flex-start;
         gap: 24px;
         min-width: 0;
+        container-type: inline-size;
       }
 
       .hero-sub {
@@ -404,24 +465,24 @@
       }
 
       .roll-word--warn {
-        color: var(--warn);
-        background: var(--pane);
-        border-radius: 2px;
-        box-shadow: 0 0 0 0.12em var(--pane);
+        color: var(--roll-warn-fg);
+        background: var(--roll-warn-bg);
+        border-radius: 3px;
+        box-shadow: 0 0 0 0.12em var(--roll-warn-bg);
       }
 
       .roll-word--info {
-        color: var(--info);
-        background: var(--pane);
-        border-radius: 2px;
-        box-shadow: 0 0 0 0.12em var(--pane);
+        color: var(--roll-info-fg);
+        background: var(--roll-info-bg);
+        border-radius: 3px;
+        box-shadow: 0 0 0 0.12em var(--roll-info-bg);
       }
 
       .roll-word--err {
-        color: var(--err);
-        background: var(--pane);
-        border-radius: 2px;
-        box-shadow: 0 0 0 0.12em var(--pane);
+        color: var(--roll-err-fg);
+        background: var(--roll-err-bg);
+        border-radius: 3px;
+        box-shadow: 0 0 0 0.12em var(--roll-err-bg);
       }
 
       .roll.is-live .roll-word {
@@ -537,7 +598,7 @@
         margin: 0;
         padding: 16px;
         overflow-x: auto;
-        border: 1px solid var(--rule);
+        border: 1px solid var(--pane-border);
         border-radius: 4px;
         background: var(--pane);
         color: var(--pane-text);
@@ -809,8 +870,15 @@
       .format-picker {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 10px;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        max-width: 100%;
+        margin-bottom: 12px;
+        padding: 6px;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        background: var(--bg);
       }
 
       .picker-note {
@@ -821,44 +889,76 @@
       }
 
       .format-btn {
-        height: 40px;
-        padding: 0 14px;
-        border: 1px solid var(--rule);
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid transparent;
         border-radius: 4px;
         background: transparent;
         color: var(--text);
         font-family: var(--font-sans);
-        font-size: var(--step-0);
+        font-size: 0.9375rem;
         font-weight: 600;
+        line-height: 1;
         cursor: pointer;
+        transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
       }
 
       .format-btn:hover {
-        border-color: var(--accent);
+        border-color: var(--rule);
+        background: var(--surface);
         color: var(--accent);
       }
 
       .format-btn[aria-pressed="true"] {
         border-color: var(--accent);
-        color: var(--accent);
+        background: var(--accent);
+        color: var(--bg);
+      }
+
+      .format-btn[aria-pressed="true"]:hover {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--bg);
       }
 
       .flight-btn {
-        height: 40px;
-        padding: 0 14px;
+        height: 36px;
+        padding: 0 10px;
         border: 1px solid var(--accent);
         border-radius: 4px;
         background: transparent;
         color: var(--accent);
         font-family: var(--font-sans);
-        font-size: var(--step-0);
+        font-size: 0.9375rem;
         font-weight: 600;
+        line-height: 1;
         cursor: pointer;
+        transition: background-color 150ms var(--ease), color 150ms var(--ease);
       }
 
       .flight-btn:hover {
-        border-color: var(--text);
-        color: var(--text);
+        background: var(--accent);
+        color: var(--bg);
+      }
+
+      @media (min-width: 900px) {
+        .flight-btn {
+          margin-left: auto;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .format-btn,
+        .flight-btn {
+          height: 40px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .format-btn,
+        .flight-btn {
+          transition: none;
+        }
       }
 
       .pairs {
@@ -1042,7 +1142,7 @@
       .level-dial {
         width: 100%;
         padding: 14px 16px 12px;
-        border: 1px solid var(--rule);
+        border: 1px solid var(--pane-border);
         border-radius: 4px;
         background: var(--pane);
       }
@@ -1822,7 +1922,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <h1 id="hero-title" tabindex="0" aria-label="Read the incident, not the log file."><span class="hw">Read</span> <span class="hw">the</span> <span class="hw">incident,</span> <span class="hw">not</span> <span class="hw">the</span> <span class="hw roll" aria-hidden="true"><span class="roll-word">log file.</span></span></h1>
+            <h1 id="hero-title" tabindex="0" aria-label="Read the incident, not the log file."><span class="h1-line"><span class="hw">Read</span> <span class="hw">the</span></span> <span class="h1-line"><span class="hw">incident,</span> <span class="hw">not</span></span> <span class="h1-line"><span class="hw">the</span> <span class="hw roll" aria-hidden="true"><span class="roll-word">log file.</span></span></span></h1>
             <p class="hero-sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
           </div>
           <figure class="hero-pane" aria-label="loglens stats output">
@@ -2043,9 +2143,16 @@ errors peaked at 10:22 (21 in that minute)
             <button type="button" class="format-btn" data-format="syslog" aria-pressed="false">syslog</button>
             <button type="button" class="format-btn" data-format="klog" aria-pressed="false">klog</button>
             <button type="button" class="format-btn" data-format="airflow" aria-pressed="false">Airflow</button>
-            <button type="button" class="flight-btn" id="field-flight" hidden>Show where each field went</button>
+            <button type="button" class="format-btn" data-format="python" aria-pressed="false">Python</button>
+            <button type="button" class="format-btn" data-format="log4j" aria-pressed="false">log4j</button>
+            <button type="button" class="format-btn" data-format="journald" aria-pressed="false">journald</button>
+            <button type="button" class="format-btn" data-format="generic" aria-pressed="false">generic</button>
+            <button type="button" class="format-btn" data-format="kubectl" aria-pressed="false">kubectl</button>
+            <button type="button" class="format-btn" data-format="docker" aria-pressed="false">docker</button>
+            <button type="button" class="format-btn" data-format="stack" aria-pressed="false">stack trace</button>
+            <button type="button" class="flight-btn" id="field-flight" hidden>Trace each field</button>
           </div>
-          <p class="picker-note">Also reads Python and log4j style logs and journald output. Anything else is handled best effort.</p>
+          <p class="picker-note">Formats can mix in one stream. Unrecognised lines pass through verbatim, line for line.</p>
 
           <div class="pairs">
             <figure class="pair" data-format="json">
@@ -2123,6 +2230,124 @@ errors peaked at 10:22 (21 in that minute)
                 <div class="pane-col">
                   <p class="pane-label">loglens output</p>
                   <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="warn" data-k="level">WARN</span>   <span data-k="msg">retry 1 resolving payments.example.net</span>  at=<span data-k="src">taskinstance.py:1234</span>
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="python">
+              <figcaption class="pair-title">Python logging</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">2026-08-15 10:22:09,306</span> - <span data-k="src">payments.worker</span> - <span class="err" data-k="level">ERROR</span> - <span data-k="msg">DNS lookup for payments.example.net timed out</span>
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">DNS lookup for payments.example.net timed out</span>  logger=<span data-k="src">payments.worker</span>
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="log4j">
+              <figcaption class="pair-title">log4j</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">2026-08-15 10:22:09,306</span> <span class="err" data-k="level">ERROR</span> [main] <span data-k="src">o.a.s.executor.Executor</span>: <span data-k="msg">DNS lookup for payments.example.net timed out</span>
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">DNS lookup for payments.example.net timed out</span>  thread=main  logger=<span data-k="src">o.a.s.executor.Executor</span>
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="journald">
+              <figcaption class="pair-title">journalctl -o json</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0">{"MESSAGE":"<span data-k="msg">DNS lookup for payments.example.net timed out</span>","PRIORITY":"<span class="err" data-k="level">3</span>","SYSLOG_IDENTIFIER":"<span data-k="src">systemd-resolved</span>","__REALTIME_TIMESTAMP":"<span data-k="ts">1786789329101000</span>","_HOSTNAME":"ns1.example.net"}
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">DNS lookup for payments.example.net timed out</span>
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="generic">
+              <figcaption class="pair-title">Generic timestamp and level</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">2026-08-15 10:22:09</span> <span class="err" data-k="level">ERROR</span> <span data-k="msg">DNS lookup for payments.example.net timed out service=api</span>
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">DNS lookup for payments.example.net timed out service=api</span>
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="kubectl">
+              <figcaption class="pair-title">kubectl prefix</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0">[pod/api-7f9c/app] {"timestamp":"<span data-k="ts">2026-08-15T10:22:09.101Z</span>","level":"<span class="err" data-k="level">ERROR</span>","message":"<span data-k="msg">DNS lookup for payments.example.net timed out</span>","service":"<span data-k="src">api</span>"}
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">DNS lookup for payments.example.net timed out</span>  service=<span data-k="src">api</span>
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="docker">
+              <figcaption class="pair-title">docker compose prefix</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0">api-1  | level=<span class="err" data-k="level">error</span> ts=<span data-k="ts">2026-08-15T10:22:09.101Z</span> msg="<span data-k="msg">DNS lookup for payments.example.net timed out</span>" service=<span data-k="src">api</span>
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">DNS lookup for payments.example.net timed out</span>  service=<span data-k="src">api</span>
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="stack">
+              <figcaption class="pair-title">JVM stack trace</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw logs</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">2026-08-15 10:22:09,306</span> <span class="err" data-k="level">ERROR</span> [main] <span data-k="src">o.a.s.executor.Executor</span>: <span data-k="msg">task failed</span>
+java.net.UnknownHostException: payments.example.net
+    at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1371)
+    at o.a.s.executor.Executor.resolve(Executor.java:88)
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">task failed</span>  thread=main  logger=<span data-k="src">o.a.s.executor.Executor</span>
+    java.net.UnknownHostException: payments.example.net
+    at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1371)
+    at o.a.s.executor.Executor.resolve(Executor.java:88)
 </code></pre>
                 </div>
               </div>

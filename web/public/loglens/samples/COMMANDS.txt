@@ -11,3 +11,11 @@ loglens incident.log --stats --quiet --no-color > step-4-stats.txt
 { sed -n '9p' incident.log; echo ---; sed -n '9p' incident.log | loglens --no-color; } > pair-syslog.txt
 { sed -n '14p' incident.log; echo ---; sed -n '14p' incident.log | loglens --no-color; } > pair-klog.txt
 { sed -n '15p' incident.log; echo ---; sed -n '15p' incident.log | loglens --no-color; } > pair-airflow.txt
+# Added format pairs generated with loglens 0.2.5 built from source, TZ=UTC, --no-color.
+printf '%s\n' '2026-08-15 10:22:09,306 - payments.worker - ERROR - DNS lookup for payments.example.net timed out' | TZ=UTC loglens --no-color
+printf '%s\n' '2026-08-15 10:22:09,306 ERROR [main] o.a.s.executor.Executor: DNS lookup for payments.example.net timed out' | TZ=UTC loglens --no-color
+printf '%s\n' '{"MESSAGE":"DNS lookup for payments.example.net timed out","PRIORITY":"3","SYSLOG_IDENTIFIER":"systemd-resolved","__REALTIME_TIMESTAMP":"1786789329101000","_HOSTNAME":"ns1.example.net"}' | TZ=UTC loglens --no-color
+printf '%s\n' '2026-08-15 10:22:09 ERROR DNS lookup for payments.example.net timed out service=api' | TZ=UTC loglens --no-color
+printf '%s\n' '[pod/api-7f9c/app] {"timestamp":"2026-08-15T10:22:09.101Z","level":"ERROR","message":"DNS lookup for payments.example.net timed out","service":"api"}' | TZ=UTC loglens --no-color
+printf '%s\n' 'api-1  | level=error ts=2026-08-15T10:22:09.101Z msg="DNS lookup for payments.example.net timed out" service=api' | TZ=UTC loglens --no-color
+printf '%s\n' '2026-08-15 10:22:09,306 ERROR [main] o.a.s.executor.Executor: task failed' 'java.net.UnknownHostException: payments.example.net' '    at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1371)' '    at o.a.s.executor.Executor.resolve(Executor.java:88)' | TZ=UTC loglens --no-color

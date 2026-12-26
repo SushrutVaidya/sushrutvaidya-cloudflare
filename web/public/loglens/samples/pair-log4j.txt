@@ -1,0 +1,3 @@
+2026-08-15 10:22:09,306 ERROR [main] o.a.s.executor.Executor: DNS lookup for payments.example.net timed out
+---
+10:22:09  ERROR  DNS lookup for payments.example.net timed out  thread=main  logger=o.a.s.executor.Executor

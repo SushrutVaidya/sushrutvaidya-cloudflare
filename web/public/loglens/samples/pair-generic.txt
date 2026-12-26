@@ -1,0 +1,3 @@
+2026-08-15 10:22:09 ERROR DNS lookup for payments.example.net timed out service=api
+---
+10:22:09  ERROR  DNS lookup for payments.example.net timed out service=api

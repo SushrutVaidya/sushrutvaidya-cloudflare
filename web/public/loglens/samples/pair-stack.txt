@@ -1,0 +1,9 @@
+2026-08-15 10:22:09,306 ERROR [main] o.a.s.executor.Executor: task failed
+java.net.UnknownHostException: payments.example.net
+    at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1371)
+    at o.a.s.executor.Executor.resolve(Executor.java:88)
+---
+10:22:09  ERROR  task failed  thread=main  logger=o.a.s.executor.Executor
+    java.net.UnknownHostException: payments.example.net
+    at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1371)
+    at o.a.s.executor.Executor.resolve(Executor.java:88)
