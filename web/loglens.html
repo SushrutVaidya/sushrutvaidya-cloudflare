@@ -2727,8 +2727,9 @@ java.net.UnknownHostException: payments.example.net
         { text: "log file.", tone: "text" },
         { text: "grep.", tone: "warn" },
         { text: "tail -f.", tone: "info" },
+        { text: "trace.", tone: "warn" },
+        { text: "stream.", tone: "info" },
         { text: "wall of JSON.", tone: "err" },
-        { text: "log file.", tone: "text" },
       ];
       const spans = sequence.map(({ text, tone }) => {
         const span = document.createElement("span");
@@ -2749,7 +2750,6 @@ java.net.UnknownHostException: payments.example.net
       };
       let timers = [];
       let initialTimer = null;
-      let active = false;
       let current = 0;
 
       const setWidth = (index) => {
@@ -2777,48 +2777,37 @@ java.net.UnknownHostException: payments.example.net
         roll.style.transition = "";
       };
 
-      const beginRoll = () => {
-        const stepForward = () => {
-          const from = spans[current];
-          const to = spans[current + 1];
-          from.getAnimations().forEach((animation) => animation.cancel());
-          to.getAnimations().forEach((animation) => animation.cancel());
-          from.style.transform = "translateY(0)";
-          to.style.transform = "translateY(130%)";
-          setWidth(current + 1);
-          from.animate(
-            [{ transform: "translateY(0)" }, { transform: "translateY(-130%)" }],
-            timing
-          );
-          to.animate(
-            [{ transform: "translateY(130%)" }, { transform: "translateY(0)" }],
-            timing
-          );
-          current += 1;
-          if (current < spans.length - 1) {
-            timers.push(setTimeout(stepForward, 2000));
-          } else {
-            timers.push(
-              setTimeout(() => {
-                active = false;
-              }, timing.duration)
-            );
-          }
-        };
-        stepForward();
+      const stepForward = () => {
+        const from = spans[current];
+        const nextIndex = (current + 1) % spans.length;
+        const to = spans[nextIndex];
+        from.getAnimations().forEach((animation) => animation.cancel());
+        to.getAnimations().forEach((animation) => animation.cancel());
+        from.style.transform = "translateY(0)";
+        to.style.transform = "translateY(130%)";
+        setWidth(nextIndex);
+        from.animate(
+          [{ transform: "translateY(0)" }, { transform: "translateY(-130%)" }],
+          timing
+        );
+        to.animate(
+          [{ transform: "translateY(130%)" }, { transform: "translateY(0)" }],
+          timing
+        );
+        current = nextIndex;
+        timers.push(setTimeout(stepForward, 2000));
       };
 
       const startRoll = (delay) => {
         clearTimers();
         resetRoll();
-        active = true;
         if (delay > 0) {
           initialTimer = setTimeout(() => {
             initialTimer = null;
-            beginRoll();
+            stepForward();
           }, delay);
         } else {
-          beginRoll();
+          stepForward();
         }
       };
 
@@ -2827,13 +2816,9 @@ java.net.UnknownHostException: payments.example.net
       h1.addEventListener("focus", () => startRoll(0));
       h1.addEventListener("click", () => startRoll(0));
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          if (!active) setWidth(current);
-        });
+        document.fonts.ready.then(() => setWidth(current));
       }
-      window.addEventListener("resize", () => {
-        if (!active) setWidth(current);
-      }, { passive: true });
+      window.addEventListener("resize", () => setWidth(current), { passive: true });
     }
   }
 
