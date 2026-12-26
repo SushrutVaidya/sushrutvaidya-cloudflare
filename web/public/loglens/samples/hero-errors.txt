@@ -1,0 +1,23 @@
+10:22:06  ERROR  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:07  ERROR  DNS lookup for payments.example.net timed out  req=req-a3c1  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:08  ERROR  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53
+10:22:09  ERROR  Failed to sync DNS cache  err=context deadline exceeded
+10:22:11  ERROR  DNS lookup for payments.example.net timed out  req=req-c9d2  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:14  ERROR  DNS lookup for payments.example.net timed out  req=req-d403  service=checkout  dns-server=192.0.2.53:53
+10:22:16  ERROR  DNS lookup for payments.example.net timed out  req=req-e815  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:19  ERROR  systemd-resolved  upstream resolver failed  dns-server=192.0.2.53:53  pid=640
+10:22:21  ERROR  DNS lookup for payments.example.net timed out  req=req-f126  service=worker  dns-server=192.0.2.53:53
+10:22:23  ERROR  DNS lookup for payments.example.net timed out  req=req-a927  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:24  ERROR  DNS lookup for payments.example.net timed out  at=taskinstance.py:1234
+10:22:27  ERROR  DNS lookup for payments.example.net timed out  req=req-b138  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:30  ERROR  DNS lookup for payments.example.net timed out  req=req-c249  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:32  ERROR  DNS lookup for payments.example.net timed out  req=req-d350  service=worker  dns-server=192.0.2.53:53
+10:22:34  ERROR  DNS lookup for payments.example.net timed out  req=req-e461  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:36  ERROR  DNS lookup for payments.example.net timed out  req=req-f572  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:38  ERROR  task failed: DNS resolver unavailable  at=taskinstance.py:1234
+10:22:40  ERROR  Failed to sync DNS cache  err=still unreachable
+10:22:42  ERROR  DNS lookup for payments.example.net timed out  req=req-a683  service=worker  dns-server=192.0.2.53:53
+10:22:45  ERROR  DNS lookup for payments.example.net timed out  req=req-b794  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:48  ERROR  DNS lookup for payments.example.net timed out  req=req-c805  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:24:10  ERROR  DNS lookup for payments.example.net timed out  req=req-d916  service=worker  dnsServer=192.0.2.53:53  status=503
+10:24:31  ERROR  DNS lookup for payments.example.net timed out  req=req-e027  service=api  dnsServer=192.0.2.53:53  status=502

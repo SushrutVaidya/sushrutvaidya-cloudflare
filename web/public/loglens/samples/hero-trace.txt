@@ -1,0 +1,6 @@
+10:22:01  INFO   GET /api/checkout  req=req-91f2  service=api  status=200  durationMs=22
+10:22:01  DEBUG  cache miss, querying payments  req=req-91f2  service=api  key=payments:latest
+10:22:03  WARN   DNS lookup for payments.example.net is slow  req=req-91f2  service=api  dnsMs=1800
+10:22:06  ERROR  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502
+10:24:33  WARN   DNS lookup for payments.example.net recovered slowly  req=req-91f2  service=api  dnsMs=1420
+10:24:52  INFO   200 OK  req=req-91f2  service=api  status=200  durationMs=171014

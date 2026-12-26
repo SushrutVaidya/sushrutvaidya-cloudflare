@@ -701,6 +701,10 @@
         --muted: #9aa9b3;
       }
 
+      .hero-pane .pane code {
+        min-height: 38.4em;
+      }
+
       .hero-prompt {
         color: var(--muted);
       }
@@ -712,6 +716,9 @@
         margin-left: 2px;
         vertical-align: -0.16em;
         background: currentColor;
+      }
+
+      .hero-caret--blink {
         animation: hero-caret-blink 1s steps(2, jump-none) 5;
       }
 
@@ -726,7 +733,8 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .hero-caret {
+        .hero-caret,
+        .hero-caret--blink {
           animation: none;
         }
       }
@@ -1943,8 +1951,8 @@
             <h1 id="hero-title" tabindex="0" aria-label="Read the incident, not the log file."><span class="h1-line"><span class="hw">Read</span> <span class="hw">the</span></span> <span class="h1-line"><span class="hw">incident,</span> <span class="hw">not</span></span> <span class="h1-line"><span class="hw">the</span> <span class="hw roll" aria-hidden="true"><span class="roll-word">log file.</span></span></span></h1>
             <p class="hero-sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
           </div>
-          <figure class="hero-pane" aria-label="loglens stats output">
-            <pre class="pane"><code tabindex="0"><span class="hero-prompt">$ loglens incident.log --stats --quiet<span class="hero-caret" aria-hidden="true"></span></span>
+          <figure class="hero-pane" aria-label="loglens example output">
+            <pre class="pane"><code tabindex="0"><span class="hero-prompt">$ loglens incident.log --stats --quiet<span class="hero-caret hero-caret--blink" aria-hidden="true"></span></span>
 ────────────────────────────────────────────────────────────────
 45 lines  ·  10:20:02 → 10:25:05
 <span class="err">ERROR</span> 23   <span class="warn">WARN</span> 8   <span class="info">INFO</span> 13   <span class="dim">DEBUG</span> 1   
@@ -2636,6 +2644,50 @@ java.net.UnknownHostException: payments.example.net
       <span>{"timestamp":"2026-08-15T10:22:07.204Z","level":"ERROR","message":"DNS lookup for payments.example.net timed out","requestId":"req-a3c1","service":"api","dnsServer":"192.0.2.53:53","status":502}</span>
       <span>level=error ts=2026-08-15T10:22:08.009Z msg="DNS lookup for payments.example.net timed out" service=checkout requestId=req-b712 dns-server=192.0.2.53:53</span>
       <span>E0815 10:22:09.001456    1 coredns.go:1893] Failed to sync DNS cache err="context deadline exceeded"</span>
+    </template>
+
+    <template id="hero-raw-trace">
+      <span>{"timestamp":"2026-08-15T10:22:01.101Z","level":"INFO","message":"GET /api/checkout","requestId":"req-91f2","service":"api","status":200,"durationMs":22}</span>
+      <span>{"timestamp":"2026-08-15T10:22:01.118Z","level":"DEBUG","message":"cache miss, querying payments","requestId":"req-91f2","service":"api","key":"payments:latest"}</span>
+      <span>{"timestamp":"2026-08-15T10:22:03.224Z","level":"WARN","message":"DNS lookup for payments.example.net is slow","requestId":"req-91f2","service":"api","dnsMs":1800}</span>
+      <span>{"timestamp":"2026-08-15T10:22:06.101Z","level":"ERROR","message":"DNS lookup for payments.example.net timed out","requestId":"req-91f2","service":"api","dnsServer":"192.0.2.53:53","status":502}</span>
+      <span>{"timestamp":"2026-08-15T10:24:33.325Z","level":"WARN","message":"DNS lookup for payments.example.net recovered slowly","requestId":"req-91f2","service":"api","dnsMs":1420}</span>
+      <span>{"timestamp":"2026-08-15T10:24:52.115Z","level":"INFO","message":"200 OK","requestId":"req-91f2","service":"api","status":200,"durationMs":171014}</span>
+    </template>
+
+    <template id="hero-out-errors">
+      <span>10:22:06  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:07  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a3c1  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:08  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53</span>
+      <span>10:22:09  <span class="err">ERROR</span>  Failed to sync DNS cache  err=context deadline exceeded</span>
+      <span>10:22:11  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c9d2  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:14  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d403  service=checkout  dns-server=192.0.2.53:53</span>
+      <span>10:22:16  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e815  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:19  <span class="err">ERROR</span>  systemd-resolved  upstream resolver failed  dns-server=192.0.2.53:53  pid=640</span>
+      <span>10:22:21  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-f126  service=worker  dns-server=192.0.2.53:53</span>
+      <span>10:22:23  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a927  service=checkout  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:24  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  at=taskinstance.py:1234</span>
+      <span>10:22:27  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b138  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:30  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c249  service=checkout  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:32  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d350  service=worker  dns-server=192.0.2.53:53</span>
+      <span>10:22:34  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e461  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:36  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-f572  service=checkout  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:38  <span class="err">ERROR</span>  task failed: DNS resolver unavailable  at=taskinstance.py:1234</span>
+      <span>10:22:40  <span class="err">ERROR</span>  Failed to sync DNS cache  err=still unreachable</span>
+      <span>10:22:42  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a683  service=worker  dns-server=192.0.2.53:53</span>
+      <span>10:22:45  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b794  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:22:48  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c805  service=checkout  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:24:10  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d916  service=worker  dnsServer=192.0.2.53:53  status=503</span>
+      <span>10:24:31  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e027  service=api  dnsServer=192.0.2.53:53  status=502</span>
+    </template>
+
+    <template id="hero-out-trace">
+      <span>10:22:01  <span class="info">INFO</span>   GET /api/checkout  req=req-91f2  service=api  status=200  durationMs=22</span>
+      <span>10:22:01  <span class="dim">DEBUG</span>  cache miss, querying payments  req=req-91f2  service=api  key=payments:latest</span>
+      <span>10:22:03  <span class="warn">WARN</span>   DNS lookup for payments.example.net is slow  req=req-91f2  service=api  dnsMs=1800</span>
+      <span>10:22:06  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502</span>
+      <span>10:24:33  <span class="warn">WARN</span>   DNS lookup for payments.example.net recovered slowly  req=req-91f2  service=api  dnsMs=1420</span>
+      <span>10:24:52  <span class="info">INFO</span>   200 OK  req=req-91f2  service=api  status=200  durationMs=171014</span>
     </template>
 
     <template id="step2-lines">
@@ -3337,20 +3389,64 @@ java.net.UnknownHostException: payments.example.net
       return [...heroCode.children];
     };
 
-    const stats = splitLines();
+    const templateTexts = (id) =>
+      [...document.getElementById(id).content.children].map((el) => el.textContent);
+    const templateLines = (id) =>
+      [...document.getElementById(id).content.children].map((el) => {
+        const line = el.cloneNode(true);
+        line.classList.add("ln");
+        return line;
+      });
+
+    const initialStats = splitLines();
+    const statsOut = initialStats.slice(1).map((line) => line.cloneNode(true));
+    const rawTrace = templateTexts("hero-raw-trace");
+    const examples = [
+      { cmd: "loglens incident.log --stats --quiet", raw: rawLines, out: statsOut, hold: 3400 },
+      { cmd: "loglens incident.log --level ERROR --quiet", raw: rawLines, out: templateLines("hero-out-errors"), hold: 2900 },
+      { cmd: "loglens incident.log --trace req-91f2 --quiet", raw: rawTrace, out: templateLines("hero-out-trace"), hold: 3100 },
+    ];
+
     if (replay) replay.hidden = false;
-    let busy = false;
-
-    const play = () => {
-      if (busy) return;
-      busy = true;
-      if (replay) replay.disabled = true;
+    const timers = [];
+    const later = (ms, fn) => {
+      const id = setTimeout(() => {
+        const index = timers.indexOf(id);
+        if (index >= 0) timers.splice(index, 1);
+        fn();
+      }, ms);
+      timers.push(id);
+    };
+    const clearTimers = () => {
+      timers.splice(0).forEach((id) => clearTimeout(id));
       heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
+    };
 
+    const buildOutput = (example) => {
+      heroCode.replaceChildren();
+      const promptLine = document.createElement("span");
+      promptLine.className = "ln";
+      const prompt = document.createElement("span");
+      prompt.className = "hero-prompt";
+      prompt.textContent = "$ " + example.cmd;
+      const caret = document.createElement("span");
+      caret.className = "hero-caret hero-caret--blink";
+      caret.setAttribute("aria-hidden", "true");
+      prompt.append(caret);
+      promptLine.append(prompt);
+      const lines = [promptLine, ...example.out.map((line) => line.cloneNode(true))];
+      lines.forEach((line, index) => {
+        if (index) heroCode.append(document.createTextNode("\n"));
+        heroCode.append(line);
+      });
+      return lines;
+    };
+
+    const buildRaw = (texts) => {
       const raw = document.createElement("span");
       raw.className = "hero-raw";
       raw.setAttribute("aria-hidden", "true");
-      rawLines.forEach((text, index) => {
+      texts.forEach((text, index) => {
         if (index) raw.append(document.createTextNode("\n"));
         const line = document.createElement("span");
         line.className = "ln";
@@ -3358,52 +3454,75 @@ java.net.UnknownHostException: payments.example.net
         raw.append(line);
       });
       heroPre.append(raw);
-      const rawEls = [...raw.children];
+      return [...raw.children];
+    };
 
-      stats.forEach((line) => {
+    const stagger = (count, step, cap) => Math.min(Math.max(0, count - 1) * step, cap);
+
+    const enter = (index) => {
+      const example = examples[index];
+      const lines = buildOutput(example);
+      lines.forEach((line) => {
         line.style.transition = "none";
         line.style.transitionDelay = "0ms";
         line.style.opacity = "0";
         line.style.transform = "translateY(4px)";
       });
+      const rawEls = buildRaw(example.raw);
       rawEls.forEach((line) => {
         line.style.transition = "none";
         line.style.transitionDelay = "0ms";
-        line.style.opacity = "1";
+        line.style.opacity = "0";
       });
+      heroPre.scrollLeft = 0;
       void heroPre.offsetWidth;
 
-      const total = 320 + Math.max(0, stats.length - 1) * 25;
-      setTimeout(() => {
-        rawEls.forEach((line, index) => {
-          line.style.transition = "opacity 120ms var(--ease)";
-          line.style.transitionDelay = index * 10 + "ms";
+      rawEls.forEach((line, i) => {
+        line.style.transition = "opacity 220ms var(--ease)";
+        line.style.transitionDelay = Math.min(i * 22, 300) + "ms";
+        line.style.opacity = "1";
+      });
+      const rawIn = 220 + stagger(rawEls.length, 22, 300);
+      const rawFadeStart = 1350;
+
+      later(rawIn + rawFadeStart, () => {
+        rawEls.forEach((line, i) => {
+          line.style.transition = "opacity 160ms var(--ease)";
+          line.style.transitionDelay = Math.min(i * 14, 195) + "ms";
           line.style.opacity = "0";
         });
-        setTimeout(() => {
-          stats.forEach((line, index) => {
-            line.style.transition = "opacity 160ms var(--ease), transform 160ms var(--ease)";
-            line.style.transitionDelay = index * 25 + "ms";
+        const rawFade = 160 + stagger(rawEls.length, 14, 195);
+        later(rawFade + 40, () => {
+          heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
+          lines.forEach((line, i) => {
+            line.style.transition = "opacity 280ms var(--ease), transform 280ms var(--ease)";
+            line.style.transitionDelay = Math.min(i * 26, 650) + "ms";
             line.style.opacity = "1";
             line.style.transform = "none";
           });
-        }, 160);
-        setTimeout(() => {
-          raw.remove();
-          stats.forEach((line) => {
-            line.style.transition = "none";
-            line.style.transitionDelay = "0ms";
-            line.style.opacity = "1";
-            line.style.transform = "none";
+          const reveal = 280 + stagger(lines.length, 26, 650);
+          later(reveal + example.hold, () => {
+            lines.forEach((line, i) => {
+              line.style.transition = "opacity 220ms var(--ease)";
+              line.style.transitionDelay = Math.min(i * 8, 120) + "ms";
+              line.style.opacity = "0";
+            });
+            later(220 + stagger(lines.length, 8, 120) + 40, () => {
+              heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
+              enter((index + 1) % examples.length);
+            });
           });
-          busy = false;
-          if (replay) replay.disabled = false;
-        }, total);
-      }, 400);
+        });
+      });
     };
 
-    if (replay) replay.addEventListener("click", play);
-    play();
+    const restart = () => {
+      clearTimers();
+      enter(0);
+    };
+
+    if (replay) replay.addEventListener("click", restart);
+    enter(0);
   }
 
   const heroSection = document.querySelector(".hero");
