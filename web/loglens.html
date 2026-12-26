@@ -143,6 +143,14 @@
         text-decoration-thickness: 2px;
       }
 
+      button {
+        font: inherit;
+      }
+
+      code {
+        font-family: var(--font-mono);
+      }
+
       :focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 3px;
@@ -179,10 +187,894 @@
       .skip-link:focus {
         transform: translateY(0);
       }
+
+      .site-header {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 72px;
+      }
+
+      .wordmark {
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--step-1);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: var(--step-0);
+      }
+
+      .header-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .header-nav a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
+      .hero {
+        padding-block: clamp(56px, 8vw, 96px) 96px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 48px;
+        align-items: start;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        min-width: 0;
+      }
+
+      .hero-sub {
+        max-width: 68ch;
+        font-size: var(--step-1);
+        line-height: 1.55;
+      }
+
+      .hero-sub code,
+      .inline-code {
+        padding: 0.08em 0.28em;
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .install-block {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .label {
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+      }
+
+      .command-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        padding: 8px 8px 8px 14px;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: var(--bg);
+      }
+
+      .command-code {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        padding-block: 7px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .command-code code {
+        font: inherit;
+      }
+
+      .copy-btn {
+        flex: 0 0 auto;
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .fine {
+        color: var(--muted);
+        font-size: var(--step-0);
+        line-height: 1.5;
+      }
+
+      .pane {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 16px;
+        overflow-x: auto;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: var(--pane);
+        color: var(--pane-text);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .pane code {
+        display: block;
+        width: max-content;
+        min-width: 100%;
+        font: inherit;
+        white-space: pre;
+        color: inherit;
+      }
+
+      .pane code:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .pane .err {
+        color: var(--err);
+      }
+
+      .pane .warn {
+        color: var(--warn);
+      }
+
+      .pane .info {
+        color: var(--info);
+      }
+
+      .pane .dim {
+        color: var(--dim);
+      }
+
+      .hero-pane {
+        min-width: 0;
+      }
+
+      .section {
+        padding-block: 96px;
+        border-top: 1px solid var(--rule);
+      }
+
+      .section-head {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+
+      .lead {
+        max-width: 68ch;
+        color: var(--muted);
+        font-size: var(--step-1);
+        line-height: 1.5;
+      }
+
+      .format-picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .format-btn {
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: var(--step-0);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .format-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .format-btn[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .pairs {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .pair {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .pair-title,
+      .pane-label {
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .pair-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .pane-col {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .steps {
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+
+      .step-num {
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: var(--step-1);
+        font-weight: 500;
+        line-height: 1.3;
+      }
+
+      .step-body {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .step-body p {
+        color: var(--muted);
+      }
+
+      .formats {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--rule);
+      }
+
+      .formats > div {
+        display: grid;
+        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+        gap: 20px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .formats dt {
+        font-weight: 600;
+      }
+
+      .formats dd {
+        color: var(--muted);
+      }
+
+      .why-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 68ch;
+      }
+
+      .why-copy p {
+        font-size: var(--step-1);
+        line-height: 1.55;
+      }
+
+      .install-options {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 40px;
+        align-items: start;
+      }
+
+      .install-option {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding-top: 16px;
+        border-top: 1px solid var(--rule);
+      }
+
+      .install-side {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .install-option h3 {
+        font-size: var(--step-1);
+      }
+
+      .install-option p {
+        color: var(--muted);
+      }
+
+      .qa {
+        border-top: 1px solid var(--rule);
+      }
+
+      .qa details {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .qa summary {
+        display: block;
+        padding: 18px 32px 18px 0;
+        font-size: var(--step-1);
+        font-weight: 600;
+        line-height: 1.4;
+        cursor: pointer;
+      }
+
+      .qa summary::marker {
+        color: var(--accent);
+      }
+
+      .qa details p {
+        padding: 0 0 20px;
+        color: var(--muted);
+      }
+
+      .planned-intro {
+        color: var(--muted);
+      }
+
+      .planned-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--rule);
+      }
+
+      .planned-list li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .site-footer {
+        padding-block: 48px;
+        border-top: 1px solid var(--rule);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        color: var(--muted);
+        font-size: var(--step-0);
+      }
+
+      .footer-links a {
+        color: var(--text);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .footer-note,
+      .footer-log {
+        color: var(--muted);
+        font-size: var(--step-0);
+      }
+
+      .footer-log {
+        font-family: var(--font-mono);
+        font-size: 13px;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .pair-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .install-options {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          padding-block: 48px 64px;
+        }
+
+        .section {
+          padding-block: 64px;
+        }
+
+        .section-head {
+          margin-bottom: 32px;
+        }
+
+        .formats > div {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 4px;
+        }
+
+        .step {
+          grid-template-columns: 28px minmax(0, 1fr);
+          gap: 8px;
+        }
+
+        .steps {
+          gap: 44px;
+        }
+      }
     </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <main id="main" class="wrap"></main>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="/">loglens</a>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="https://github.com/SushrutVaidya/loglens">GitHub</a>
+          <a href="https://github.com/SushrutVaidya/loglens/releases">Releases</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Read the incident, not the log file.</h1>
+            <p class="hero-sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
+            <div class="install-block">
+              <p class="label">Install</p>
+              <div class="command-row">
+                <pre class="command-code"><code>curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh</code></pre>
+                <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh" aria-label="Copy install command">Copy</button>
+              </div>
+              <p class="fine">macOS (Apple Silicon) and Linux. Windows and other options <a href="#install">below</a>.</p>
+            </div>
+          </div>
+          <figure class="hero-pane" aria-label="loglens stats output">
+            <pre class="pane"><code tabindex="0">
+────────────────────────────────────────────────────────────────
+45 lines  ·  10:20:02 → 10:25:05
+<span class="err">ERROR</span> 23   <span class="warn">WARN</span> 8   <span class="info">INFO</span> 13   <span class="dim">DEBUG</span> 1   
+
+by source
+  api                                    15
+  checkout                               9
+  worker                                 6
+  systemd-resolved                       5
+  edge                                   3
+
+distinct problems (warn and above)
+      19× <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out
+       2× <span class="err">ERROR</span>  Failed to sync DNS cache
+       2× <span class="warn">WARN</span>   upstream DNS timeout
+       1× <span class="err">ERROR</span>  upstream resolver failed
+       1× <span class="err">ERROR</span>  task failed: DNS resolver unavailable
+       1× <span class="warn">WARN</span>   DNS lookup for payments.example.net is slow
+       1× <span class="warn">WARN</span>   upstream retry scheduled
+       1× <span class="warn">WARN</span>   retry 1 resolving payments.example.net
+  … and 3 more
+
+errors peaked at 10:22 (21 in that minute)
+────────────────────────────────────────────────────────────────
+</code></pre>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="line" aria-labelledby="line-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="line-title">One line in, one readable line out.</h2>
+            <p class="lead">Pick a format. The raw line is on the left, what loglens prints is on the right. Hover a field to see where it went.</p>
+          </div>
+
+          <div class="format-picker" role="group" aria-label="Log format">
+            <button type="button" class="format-btn" data-format="json" aria-pressed="true">JSON</button>
+            <button type="button" class="format-btn" data-format="logfmt" aria-pressed="false">logfmt</button>
+            <button type="button" class="format-btn" data-format="syslog" aria-pressed="false">syslog</button>
+            <button type="button" class="format-btn" data-format="klog" aria-pressed="false">klog</button>
+            <button type="button" class="format-btn" data-format="airflow" aria-pressed="false">Airflow</button>
+          </div>
+
+          <div class="pairs">
+            <figure class="pair" data-format="json">
+              <figcaption class="pair-title">JSON</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0">{"timestamp":"<span data-k="ts">2026-08-15T10:22:06.101Z</span>","level":"<span class="err" data-k="level">ERROR</span>","message":"<span data-k="msg">DNS lookup for payments.example.net timed out</span>","requestId":"req-91f2","service":"<span data-k="src">api</span>","dnsServer":"192.0.2.53:53","status":502}
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:06</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">DNS lookup for payments.example.net timed out</span>  req=req-91f2  service=<span data-k="src">api</span>  dnsServer=192.0.2.53:53  status=502
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="logfmt">
+              <figcaption class="pair-title">logfmt</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0">level=<span class="err" data-k="level">error</span> ts=<span data-k="ts">2026-08-15T10:22:08.009Z</span> msg="<span data-k="msg">DNS lookup for payments.example.net timed out</span>" service=<span data-k="src">checkout</span> requestId=req-b712 dns-server=192.0.2.53:53
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:08</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">DNS lookup for payments.example.net timed out</span>  req=req-b712  service=<span data-k="src">checkout</span>  dns-server=192.0.2.53:53
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="syslog">
+              <figcaption class="pair-title">syslog</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">2026-08-15T10:22:04+0000</span> ns1.example.net <span data-k="src">systemd-resolved</span>[640]: time="2026-08-15T10:22:04.100Z" level=<span class="warn" data-k="level">warning</span> msg="<span data-k="msg">upstream DNS timeout</span>" dns-server=192.0.2.53:53
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:04</span>  <span class="warn" data-k="level">WARN</span>   <span data-k="src">systemd-resolved</span>  <span data-k="msg">upstream DNS timeout</span>  dns-server=192.0.2.53:53  pid=640
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="klog">
+              <figcaption class="pair-title">klog</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0"><span class="err" data-k="level">E</span>0815 <span data-k="ts">10:22:09.001456</span>    1 <span data-k="src">coredns.go:1893</span>] <span data-k="msg">Failed to sync DNS cache</span> err="context deadline exceeded"
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="err" data-k="level">ERROR</span>  <span data-k="msg">Failed to sync DNS cache</span>  err=context deadline exceeded
+</code></pre>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="pair" data-format="airflow">
+              <figcaption class="pair-title">Airflow</figcaption>
+              <div class="pair-grid">
+                <div class="pane-col">
+                  <p class="pane-label">Raw line</p>
+                  <pre class="pane"><code tabindex="0">[<span data-k="ts">2026-08-15T10:22:09.306661Z +0000</span>] {<span data-k="src">taskinstance.py:1234</span>} <span class="warn" data-k="level">WARNING</span> - <span data-k="msg">retry 1 resolving payments.example.net</span>
+</code></pre>
+                </div>
+                <div class="pane-col">
+                  <p class="pane-label">loglens output</p>
+                  <pre class="pane"><code tabindex="0"><span data-k="ts">10:22:09</span>  <span class="warn" data-k="level">WARN</span>   <span data-k="msg">retry 1 resolving payments.example.net</span>  at=<span data-k="src">taskinstance.py:1234</span>
+</code></pre>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="session" aria-labelledby="session-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="session-title">From a pipe to a cause.</h2>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div class="step-body">
+                <h3>Pipe it in.</h3>
+                <p>Send a file or a stream and get one readable line per entry.</p>
+                <div class="command-row">
+                  <pre class="command-code"><code>cat incident.log | loglens --no-color | head -n 6</code></pre>
+                  <button type="button" class="copy-btn" data-copy="cat incident.log | loglens --no-color | head -n 6" aria-label="Copy step 1 command">Copy</button>
+                </div>
+                <pre class="pane"><code tabindex="0">10:20:02  <span class="info">INFO</span>   GET /api/catalog  req=req-4a10  service=api  status=200  durationMs=18
+10:20:05  <span class="info">INFO</span>   TLS handshake complete  service=edge  peer=192.0.2.44:51234
+10:20:08  <span class="info">INFO</span>   health check ok  service=checkout  status=200
+10:20:12  <span class="info">INFO</span>   batch collect started
+10:20:16  <span class="info">INFO</span>   systemd-resolved  upstream DNS reachable  dns-server=192.0.2.53:53  pid=640
+10:22:01  <span class="info">INFO</span>   GET /api/checkout  req=req-91f2  service=api  status=200  durationMs=22
+</code></pre>
+              </div>
+            </li>
+
+            <li class="step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div class="step-body">
+                <h3>Narrow it down.</h3>
+                <p>Keep only the level or source you care about.</p>
+                <div class="command-row">
+                  <pre class="command-code"><code>loglens incident.log --level ERROR --where service=checkout --no-color | head -n 4</code></pre>
+                  <button type="button" class="copy-btn" data-copy="loglens incident.log --level ERROR --where service=checkout --no-color | head -n 4" aria-label="Copy step 2 command">Copy</button>
+                </div>
+                <pre class="pane"><code tabindex="0">10:22:08  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53
+10:22:14  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d403  service=checkout  dns-server=192.0.2.53:53
+10:22:23  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a927  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:30  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c249  service=checkout  dnsServer=192.0.2.53:53  status=502
+</code></pre>
+              </div>
+            </li>
+
+            <li class="step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div class="step-body">
+                <h3>Follow one request.</h3>
+                <p>Give it a correlation id to see one request across services.</p>
+                <div class="command-row">
+                  <pre class="command-code"><code>loglens incident.log --trace req-91f2 --no-color</code></pre>
+                  <button type="button" class="copy-btn" data-copy="loglens incident.log --trace req-91f2 --no-color" aria-label="Copy step 3 command">Copy</button>
+                </div>
+                <pre class="pane"><code tabindex="0">10:22:01  <span class="info">INFO</span>   GET /api/checkout  req=req-91f2  service=api  status=200  durationMs=22
+10:22:01  <span class="dim">DEBUG</span>  cache miss, querying payments  req=req-91f2  service=api  key=payments:latest
+10:22:03  <span class="warn">WARN</span>   DNS lookup for payments.example.net is slow  req=req-91f2  service=api  dnsMs=1800
+10:22:06  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502
+10:24:33  <span class="warn">WARN</span>   DNS lookup for payments.example.net recovered slowly  req=req-91f2  service=api  dnsMs=1420
+10:24:52  <span class="info">INFO</span>   200 OK  req=req-91f2  service=api  status=200  durationMs=171014
+</code></pre>
+              </div>
+            </li>
+
+            <li class="step">
+              <span class="step-num" aria-hidden="true">4</span>
+              <div class="step-body">
+                <h3>Ask what failed.</h3>
+                <p>Summarise the stream before reading every line.</p>
+                <div class="command-row">
+                  <pre class="command-code"><code>loglens incident.log --stats --quiet --no-color</code></pre>
+                  <button type="button" class="copy-btn" data-copy="loglens incident.log --stats --quiet --no-color" aria-label="Copy step 4 command">Copy</button>
+                </div>
+                <pre class="pane"><code tabindex="0">
+────────────────────────────────────────────────────────────────
+45 lines  ·  10:20:02 → 10:25:05
+<span class="err">ERROR</span> 23   <span class="warn">WARN</span> 8   <span class="info">INFO</span> 13   <span class="dim">DEBUG</span> 1   
+
+by source
+  api                                    15
+  checkout                               9
+  worker                                 6
+  systemd-resolved                       5
+  edge                                   3
+
+distinct problems (warn and above)
+      19× <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out
+       2× <span class="err">ERROR</span>  Failed to sync DNS cache
+       2× <span class="warn">WARN</span>   upstream DNS timeout
+       1× <span class="err">ERROR</span>  upstream resolver failed
+       1× <span class="err">ERROR</span>  task failed: DNS resolver unavailable
+       1× <span class="warn">WARN</span>   DNS lookup for payments.example.net is slow
+       1× <span class="warn">WARN</span>   upstream retry scheduled
+       1× <span class="warn">WARN</span>   retry 1 resolving payments.example.net
+  … and 3 more
+
+errors peaked at 10:22 (21 in that minute)
+────────────────────────────────────────────────────────────────
+</code></pre>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="formats" aria-labelledby="formats-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="formats-title">What it recognises.</h2>
+          </div>
+
+          <dl class="formats">
+            <div><dt>JSON</dt><dd>JSON lines.</dd></div>
+            <div><dt>logfmt</dt><dd>logfmt key=value lines.</dd></div>
+            <div><dt>klog (Kubernetes)</dt><dd>klog lines.</dd></div>
+            <div><dt>Airflow task logs</dt><dd>Airflow scheduler and task logs.</dd></div>
+            <div><dt>Python and log4j style</dt><dd>Python logging and the log4j family.</dd></div>
+            <div><dt>syslog and journald</dt><dd>syslog and journalctl output.</dd></div>
+            <div><dt>Anything else</dt><dd>best effort.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="why" aria-labelledby="why-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="why-title">Why it exists.</h2>
+          </div>
+          <div class="why-copy">
+            <p>It came out of running a Spring Boot service that logged single-line JSON with an <code class="inline-code">X-Request-Id</code> on every line. Debugging meant grepping one id out of thousands of lines and reading braces. <code class="inline-code">loglens --trace &lt;id&gt;</code> is that whole workflow as one flag.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install" aria-labelledby="install-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="install-title">Install.</h2>
+          </div>
+
+          <div class="install-options">
+            <div class="install-option">
+              <h3>macOS (Apple Silicon) and Linux</h3>
+              <div class="command-row">
+                <pre class="command-code"><code>curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh</code></pre>
+                <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh" aria-label="Copy install command">Copy</button>
+              </div>
+            </div>
+
+            <div class="install-side">
+              <div class="install-option">
+                <h3>Windows</h3>
+                <p>Download <a href="https://github.com/SushrutVaidya/loglens/releases">loglens-windows-x64.exe</a> from the <a href="https://github.com/SushrutVaidya/loglens/releases">latest release</a>.</p>
+              </div>
+              <div class="install-option">
+                <h3>Intel Mac</h3>
+                <p>There is no prebuilt binary yet. Build from source: see the <a href="https://github.com/SushrutVaidya/loglens#readme">README</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="questions" aria-labelledby="questions-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="questions-title">Straight answers.</h2>
+          </div>
+
+          <div class="qa">
+            <details>
+              <summary>Does it need an agent or a service?</summary>
+              <p>No. It reads what you pipe in or a file you name.</p>
+            </details>
+            <details>
+              <summary>Does it send my logs anywhere?</summary>
+              <p>It makes no network connections. It reads input and prints output.</p>
+            </details>
+            <details>
+              <summary>Which formats does it understand?</summary>
+              <p>JSON, logfmt, klog, Airflow, Python and log4j style, syslog and journald. Lines it cannot classify are still printed.</p>
+            </details>
+            <details>
+              <summary>Is it the same as other tools called LogLens?</summary>
+              <p>No. This is an independent open source project and is not affiliated with other tools that share the name.</p>
+            </details>
+            <details>
+              <summary>What is it written in?</summary>
+              <p>Java, compiled to a native binary with GraalVM. The release binaries need no Java installed.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="planned" aria-labelledby="planned-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="planned-title">Planned, not released.</h2>
+            <p class="planned-intro">These are in progress. They are not in the current release.</p>
+          </div>
+          <ul class="planned-list">
+            <li>When each problem first and last appeared in the summary.</li>
+            <li>Full problem text wrapped instead of cut off.</li>
+            <li>The date and boot id in the summary header.</li>
+            <li>A time window filter.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p class="footer-links"><span>Apache 2.0</span><span aria-hidden="true">·</span><a href="https://github.com/SushrutVaidya/loglens">GitHub</a><span aria-hidden="true">·</span><a href="https://sushrutvaidya.in">Built by Sushrut Vaidya</a></p>
+        <p class="footer-note">Independent project, not affiliated with other tools named LogLens.</p>
+      </div>
+    </footer>
   </body>
 </html>

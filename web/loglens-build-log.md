@@ -27,3 +27,12 @@
 - Contrast ratios (WCAG, all pass 4.5:1):
   - Light: text on bg 14.45:1; muted on bg 6.74:1; accent on bg 5.44:1; pane-text on pane 12.75:1; err on pane 6.50:1; warn on pane 8.46:1; info on pane 7.35:1; dim on pane 5.44:1.
   - Dark: text on bg 13.95:1; muted on bg 7.49:1; accent on bg 8.64:1; pane-text on pane 14.55:1; err on pane 7.41:1; warn on pane 9.65:1; info on pane 8.38:1; dim on pane 6.21:1.
+
+## Phase 3: complete static page
+
+- Replaced `web/loglens.html` with a plain static document: header, hero, format pairs, four session steps, formats, why, install, questions, planned, footer.
+- All panes are `<pre><code tabindex="0">`; their text content matches the saved sample files exactly, including leading/trailing newlines.
+- No JavaScript is present yet. All five format pairs are visible by default.
+- Added visible skip link and `:focus-visible` outlines.
+- Built with `npm run build`: `dist/loglens.html` is 36.46 kB (6.56 kB gzip). `curl -s file://.../dist/loglens.html` finds the H1, the install command, and `distinct problems`.
+- No banned words, em dashes, en dashes, or emoji found in the page.
