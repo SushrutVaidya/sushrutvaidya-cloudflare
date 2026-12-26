@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loglens.sushrutvaidya.in/loglens/sitemap.xml

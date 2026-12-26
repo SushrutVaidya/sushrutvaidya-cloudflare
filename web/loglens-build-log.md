@@ -49,3 +49,11 @@
 - Added the ASCII banner comment at the top of the file and a console message with the install command.
 - Animations use only `transform` and `opacity`; interaction feedback is 120-180ms with `cubic-bezier(0.2, 0.8, 0.2, 1)`; reduced motion disables transitions and the hero/error-bar animation.
 - Checked the built preview with Playwright (system Chrome): with JavaScript disabled all five pairs are visible, the hero stats text matches the sample exactly, footer fallback and error bar are static, and the sticky bar stays hidden. With JavaScript enabled: copy label/aria/status and clipboard work; ArrowRight selects logfmt; X-ray highlights one matching span; sticky bar becomes visible after scrolling past the hero; Run again replays and finishes cleanly; no page errors. At 360px viewport `scrollWidth` is 360 with no page horizontal scroll, and panes scroll internally.
+
+## Phase 5: head and metadata
+
+- Set description equal to the hero sub text, canonical `https://loglens.sushrutvaidya.in/`, Open Graph and Twitter tags pointing at `https://loglens.sushrutvaidya.in/loglens/og.png`, light/dark `theme-color`, and an inline SVG data-URI favicon (lowercase `l` on `#14202A`).
+- Added `SoftwareApplication` JSON-LD: name `loglens`, operatingSystem `macOS, Linux, Windows`, license `Apache-2.0`, plus description and URL. The page has one inline JavaScript script (9,489 bytes) and one JSON-LD script.
+- Created `web/public/loglens/robots.txt` and `web/public/loglens/sitemap.xml`. The sitemap lists the canonical `https://loglens.sushrutvaidya.in/`; the robots file points to the file's served path `https://loglens.sushrutvaidya.in/loglens/sitemap.xml`.
+- Rendered `web/public/loglens/og.png` (1200x630 PNG, 92,847 bytes) with Playwright from a local HTML file using the real `hero-stats.txt`, the page fonts, light tokens and dark pane style. The pane fits without clipping.
+- Built and verified the built `dist/loglens.html`: description equals the hero sub text, canonical/OG/Twitter links are present, JSON-LD parses, and `dist/loglens/og.png`, robots and sitemap are emitted.
