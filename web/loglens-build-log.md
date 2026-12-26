@@ -18,3 +18,12 @@
 - Saved unchanged binary output to `hero-stats.txt`, `lines.txt`, four session step files, and five `pair-*.txt` files. All commands are listed in `COMMANDS.txt`.
 - Real stats show 45 lines, 23 ERROR / 8 WARN / 13 INFO / 1 DEBUG, top problem `19x ERROR DNS lookup for payments.example.net timed out`, and `errors peaked at 10:22 (21 in that minute)`. `step-4-stats.txt` is the same real `--stats --quiet` output as the hero.
 - All output files are non-empty and generated from the listed commands.
+
+## Phase 2: fonts and tokens
+
+- Installed `@fontsource/instrument-sans` and `@fontsource/martian-mono` with `--no-save`; copied only the four latin `normal` woff2 files (Instrument Sans 400/600, Martian Mono 400/500) to `web/public/loglens/fonts/`.
+- Preloaded Instrument Sans 400 and Martian Mono 400; all `@font-face` rules use `font-display: swap`.
+- Tokens and base styles are in the inline `<style>` block at the top of `web/loglens.html`, with dark values under `prefers-color-scheme: dark`.
+- Contrast ratios (WCAG, all pass 4.5:1):
+  - Light: text on bg 14.45:1; muted on bg 6.74:1; accent on bg 5.44:1; pane-text on pane 12.75:1; err on pane 6.50:1; warn on pane 8.46:1; info on pane 7.35:1; dim on pane 5.44:1.
+  - Dark: text on bg 13.95:1; muted on bg 7.49:1; accent on bg 8.64:1; pane-text on pane 14.55:1; err on pane 7.41:1; warn on pane 9.65:1; info on pane 8.38:1; dim on pane 6.21:1.
