@@ -36,3 +36,16 @@
 - Added visible skip link and `:focus-visible` outlines.
 - Built with `npm run build`: `dist/loglens.html` is 36.46 kB (6.56 kB gzip). `curl -s file://.../dist/loglens.html` finds the H1, the install command, and `distinct problems`.
 - No banned words, em dashes, en dashes, or emoji found in the page.
+
+## Phase 4: progressive enhancement
+
+- Added one inline script (9,489 bytes, under 10KB) at the end of `web/loglens.html`, plus one hidden `<template id="raw-lines">` holding the 14 raw `incident.log` lines used by the hero resolve.
+- Hero resolve: 14 raw lines show first, hold for 400ms, raw lines fade out line by line (120ms duration, 10ms stagger), and the 21 non-empty stats lines fade in with a 25ms stagger (160ms duration). The resolve phase after the hold runs for 820ms, under the 900ms limit. `Run again` replays it. With reduced motion or no JavaScript the final stats show immediately and `Run again` stays hidden. Stats text content remains identical to `hero-stats.txt`; hero pane height is 553.92px and figure height 601.92px both with and without JavaScript (no layout shift).
+- Copy buttons: all command blocks and the sticky bar copy their command text, change the label and accessible name to `Copied` for 1.2s, and announce the result in a visually hidden `aria-live="polite"` region. Button min-width reserves space for the longer label.
+- Format picker: clicking or using arrow keys, Home or End selects one format and sets `aria-pressed`; with JavaScript off all five pairs remain visible. X-ray `data-k` spans get `tabindex` only while their pair is active; hover/focus adds `hl` to the matching field on the other side, a colour-only change. Klog output from the binary has no source field, so its raw file:line has no output counterpart to highlight; timestamps, levels and messages match in all five pairs.
+- Error bar: 21 block characters represent the real `errors peaked at 10:22 (21 in that minute)` line. It is static with no JavaScript or reduced motion and grows once with `scaleX` when scrolled into view.
+- Sticky install bar is fixed and hidden by default, appears with `transform`/`opacity` after the hero leaves the viewport, and carries the install command and a copy button.
+- Footer log line renders the visitor local time when JavaScript runs, with `2026-08-15 10:25:05 INFO page served` as the static fallback.
+- Added the ASCII banner comment at the top of the file and a console message with the install command.
+- Animations use only `transform` and `opacity`; interaction feedback is 120-180ms with `cubic-bezier(0.2, 0.8, 0.2, 1)`; reduced motion disables transitions and the hero/error-bar animation.
+- Checked the built preview with Playwright (system Chrome): with JavaScript disabled all five pairs are visible, the hero stats text matches the sample exactly, footer fallback and error bar are static, and the sticky bar stays hidden. With JavaScript enabled: copy label/aria/status and clipboard work; ArrowRight selects logfmt; X-ray highlights one matching span; sticky bar becomes visible after scrolling past the hero; Run again replays and finishes cleanly; no page errors. At 360px viewport `scrollWidth` is 360 with no page horizontal scroll, and panes scroll internally.

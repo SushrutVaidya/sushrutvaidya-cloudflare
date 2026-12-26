@@ -1,4 +1,12 @@
 <!doctype html>
+<!--
+ _                _
+| |    ___   __ _| | ___ _ __  ___
+| |   / _ \ / _` | |/ _ \ '_ \/ __|
+| |__| (_) | (_| | |  __/ | | \__ \
+|_____\___/ \__, |_|\___|_| |_|___/
+            |___/
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -78,6 +86,10 @@
       *::before,
       *::after {
         box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
       }
 
       html {
@@ -309,6 +321,7 @@
 
       .copy-btn {
         flex: 0 0 auto;
+        min-width: 82px;
         height: 40px;
         padding: 0 14px;
         border: 1px solid var(--rule);
@@ -318,6 +331,7 @@
         font-family: var(--font-mono);
         font-size: 13px;
         font-weight: 500;
+        text-align: center;
         cursor: pointer;
       }
 
@@ -378,8 +392,169 @@
         color: var(--dim);
       }
 
+      .pane .hl {
+        color: #fff;
+        background: rgba(92, 194, 203, 0.28);
+        border-radius: 2px;
+      }
+
+      .pane [data-k]:focus-visible {
+        outline: 2px solid var(--pane-text);
+        outline-offset: 2px;
+      }
+
+      .pane .ln {
+        display: inline-block;
+        vertical-align: top;
+      }
+
       .hero-pane {
         min-width: 0;
+      }
+
+      .hero-pane .pane {
+        position: relative;
+      }
+
+      .hero-raw {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        display: block;
+        width: max-content;
+        white-space: pre;
+        pointer-events: none;
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 40px;
+        margin-top: 8px;
+      }
+
+      .error-bar {
+        min-width: 0;
+        overflow: hidden;
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .error-bar-fill {
+        display: block;
+        width: max-content;
+        transform-origin: left center;
+        white-space: nowrap;
+      }
+
+      .replay-btn {
+        flex: 0 0 auto;
+        min-height: 40px;
+        padding: 0 2px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      .replay-btn:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      .install-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        border-bottom: 1px solid var(--rule);
+        background: var(--bg);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-100%);
+        pointer-events: none;
+      }
+
+      .install-bar.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .install-bar-inner {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-block: 8px;
+      }
+
+      .install-bar-label {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .install-bar-code {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        padding-block: 7px;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.6;
+        white-space: nowrap;
+      }
+
+      .install-bar-code code {
+        font: inherit;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .install-bar,
+        .install-bar.is-visible {
+          transition: transform 180ms var(--ease), opacity 180ms var(--ease);
+        }
+
+        .error-bar-fill {
+          transition: transform 480ms var(--ease), opacity 480ms var(--ease);
+        }
+
+        .copy-btn,
+        .format-btn,
+        .replay-btn {
+          transition: transform 120ms var(--ease), opacity 120ms var(--ease);
+        }
+
+        .copy-btn:active,
+        .format-btn:active,
+        .replay-btn:active {
+          transform: translateY(1px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .install-bar,
+        .error-bar-fill,
+        .copy-btn,
+        .format-btn,
+        .replay-btn,
+        .pane .ln {
+          transition: none !important;
+        }
       }
 
       .section {
@@ -701,6 +876,10 @@
         .steps {
           gap: 44px;
         }
+
+        .install-bar-label {
+          display: none;
+        }
       }
     </style>
   </head>
@@ -716,6 +895,14 @@
         </nav>
       </div>
     </header>
+
+    <div class="install-bar" id="install-bar">
+      <div class="wrap install-bar-inner">
+        <span class="install-bar-label">Install</span>
+        <pre class="install-bar-code"><code>curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh</code></pre>
+        <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh" aria-label="Copy install command">Copy</button>
+      </div>
+    </div>
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
@@ -759,6 +946,10 @@ distinct problems (warn and above)
 errors peaked at 10:22 (21 in that minute)
 ────────────────────────────────────────────────────────────────
 </code></pre>
+            <div class="hero-actions">
+              <span class="error-bar" aria-hidden="true"><span class="error-bar-fill" id="error-bar-fill">█████████████████████</span></span>
+              <button type="button" class="replay-btn" id="hero-replay" hidden>Run again</button>
+            </div>
           </figure>
         </div>
       </section>
@@ -1074,7 +1265,303 @@ errors peaked at 10:22 (21 in that minute)
       <div class="wrap footer-inner">
         <p class="footer-links"><span>Apache 2.0</span><span aria-hidden="true">·</span><a href="https://github.com/SushrutVaidya/loglens">GitHub</a><span aria-hidden="true">·</span><a href="https://sushrutvaidya.in">Built by Sushrut Vaidya</a></p>
         <p class="footer-note">Independent project, not affiliated with other tools named LogLens.</p>
+        <p class="footer-log" id="footer-log">2026-08-15 10:25:05 INFO page served</p>
       </div>
     </footer>
+
+    <div class="visually-hidden" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <template id="raw-lines">
+      <span>{"timestamp":"2026-08-15T10:20:02.118Z","level":"INFO","message":"GET /api/catalog","requestId":"req-4a10","service":"api","status":200,"durationMs":18}</span>
+      <span>level=info ts=2026-08-15T10:20:05.004Z msg="TLS handshake complete" service=edge peer=192.0.2.44:51234</span>
+      <span>{"timestamp":"2026-08-15T10:20:08.771Z","level":"INFO","message":"health check ok","service":"checkout","status":200}</span>
+      <span>[2026-08-15T10:20:12.306661Z +0000] INFO - batch collect started</span>
+      <span>2026-08-15T10:20:16+0000 ns1.example.net systemd-resolved[640]: time="2026-08-15T10:20:16.008Z" level=info msg="upstream DNS reachable" dns-server=192.0.2.53:53</span>
+      <span>{"timestamp":"2026-08-15T10:22:01.101Z","level":"INFO","message":"GET /api/checkout","requestId":"req-91f2","service":"api","status":200,"durationMs":22}</span>
+      <span>{"timestamp":"2026-08-15T10:22:01.118Z","level":"DEBUG","message":"cache miss, querying payments","requestId":"req-91f2","service":"api","key":"payments:latest"}</span>
+      <span>{"timestamp":"2026-08-15T10:22:03.224Z","level":"WARN","message":"DNS lookup for payments.example.net is slow","requestId":"req-91f2","service":"api","dnsMs":1800}</span>
+      <span>2026-08-15T10:22:04+0000 ns1.example.net systemd-resolved[640]: time="2026-08-15T10:22:04.100Z" level=warning msg="upstream DNS timeout" dns-server=192.0.2.53:53</span>
+      <span>level=warn ts=2026-08-15T10:22:05.210Z msg="upstream retry scheduled" service=edge upstream=192.0.2.10:8443</span>
+      <span>{"timestamp":"2026-08-15T10:22:06.101Z","level":"ERROR","message":"DNS lookup for payments.example.net timed out","requestId":"req-91f2","service":"api","dnsServer":"192.0.2.53:53","status":502}</span>
+      <span>{"timestamp":"2026-08-15T10:22:07.204Z","level":"ERROR","message":"DNS lookup for payments.example.net timed out","requestId":"req-a3c1","service":"api","dnsServer":"192.0.2.53:53","status":502}</span>
+      <span>level=error ts=2026-08-15T10:22:08.009Z msg="DNS lookup for payments.example.net timed out" service=checkout requestId=req-b712 dns-server=192.0.2.53:53</span>
+      <span>E0815 10:22:09.001456    1 coredns.go:1893] Failed to sync DNS cache err="context deadline exceeded"</span>
+    </template>
+
+    <script>
+(() => {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const status = document.getElementById("copy-status");
+
+  const rawLines = [...document.getElementById("raw-lines").content.querySelectorAll("span")].map((el) => el.textContent);
+
+  console.log("loglens\nInstall: curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh");
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (error) {}
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "0";
+    area.style.left = "0";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {}
+    area.remove();
+    return ok;
+  };
+
+  document.querySelectorAll(".copy-btn").forEach((button) => {
+    const originalText = button.textContent;
+    const originalLabel = button.getAttribute("aria-label");
+    let timer;
+    button.addEventListener("click", async () => {
+      const ok = await copyText(button.dataset.copy || "");
+      button.textContent = ok ? "Copied" : originalText;
+      button.setAttribute("aria-label", ok ? "Copied" : originalLabel || originalText);
+      if (status) {
+        status.textContent = "";
+        setTimeout(() => {
+          status.textContent = ok
+            ? "Copied " + (originalLabel || "command").replace(/^Copy /, "")
+            : "Copy failed";
+        }, 20);
+      }
+      clearTimeout(timer);
+      if (ok) {
+        timer = setTimeout(() => {
+          button.textContent = originalText;
+          button.setAttribute("aria-label", originalLabel || originalText);
+        }, 1200);
+      }
+    });
+  });
+
+  const formatButtons = [...document.querySelectorAll(".format-btn")];
+  const pairs = [...document.querySelectorAll(".pair")];
+  const formatPicker = document.querySelector(".format-picker");
+
+  const selectFormat = (format, moveFocus) => {
+    formatButtons.forEach((button) => {
+      const on = button.dataset.format === format;
+      button.setAttribute("aria-pressed", String(on));
+      if (on && moveFocus) button.focus();
+    });
+    pairs.forEach((pair) => {
+      const on = pair.dataset.format === format;
+      pair.hidden = !on;
+      pair.querySelectorAll("[data-k]").forEach((span) => {
+        if (on) span.setAttribute("tabindex", "0");
+        else span.removeAttribute("tabindex");
+      });
+    });
+  };
+
+  if (formatButtons.length && pairs.length) {
+    const initial = formatButtons.find((b) => b.getAttribute("aria-pressed") === "true") || formatButtons[0];
+    selectFormat(initial.dataset.format);
+    formatPicker.addEventListener("keydown", (event) => {
+      const current = formatButtons.indexOf(document.activeElement);
+      let next = -1;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % formatButtons.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + formatButtons.length) % formatButtons.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = formatButtons.length - 1;
+      if (next >= 0) {
+        event.preventDefault();
+        selectFormat(formatButtons[next].dataset.format, true);
+      }
+    });
+    formatButtons.forEach((button) => {
+      button.addEventListener("click", () => selectFormat(button.dataset.format));
+    });
+  }
+
+  pairs.forEach((pair) => {
+    const spans = [...pair.querySelectorAll("[data-k]")];
+    const clear = () => pair.querySelectorAll(".hl").forEach((el) => el.classList.remove("hl"));
+    spans.forEach((span) => {
+      const match = () => {
+        clear();
+        const column = span.closest(".pane-col");
+        pair.querySelectorAll(".pane-col").forEach((other) => {
+          if (other !== column) {
+            other.querySelectorAll('[data-k="' + span.dataset.k + '"]').forEach((el) => el.classList.add("hl"));
+          }
+        });
+      };
+      span.addEventListener("mouseenter", match);
+      span.addEventListener("mouseleave", clear);
+      span.addEventListener("focus", match);
+      span.addEventListener("blur", clear);
+    });
+  });
+
+  const heroPre = document.querySelector(".hero-pane .pane");
+  const heroCode = heroPre ? heroPre.querySelector(":scope > code") : null;
+  const replay = document.getElementById("hero-replay");
+
+  if (heroPre && heroCode && !reduceMotion.matches) {
+    const splitLines = () => {
+      const nodes = [...heroCode.childNodes];
+      const fragment = document.createDocumentFragment();
+      let line = null;
+      const ensure = () => {
+        if (!line) {
+          line = document.createElement("span");
+          line.className = "ln";
+        }
+        return line;
+      };
+      nodes.forEach((node) => {
+        if (node.nodeType === 3) {
+          node.textContent.split("\n").forEach((part, index) => {
+            if (index) {
+              if (line) {
+                fragment.append(line, document.createTextNode("\n"));
+                line = null;
+              } else {
+                fragment.append(document.createTextNode("\n"));
+              }
+            }
+            if (part) ensure().append(part);
+          });
+        } else {
+          ensure().append(node.cloneNode(true));
+        }
+      });
+      if (line) fragment.append(line);
+      heroCode.replaceChildren(fragment);
+      return [...heroCode.children];
+    };
+
+    const stats = splitLines();
+    if (replay) replay.hidden = false;
+    let busy = false;
+
+    const play = () => {
+      if (busy) return;
+      busy = true;
+      if (replay) replay.disabled = true;
+      heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
+
+      const raw = document.createElement("span");
+      raw.className = "hero-raw";
+      raw.setAttribute("aria-hidden", "true");
+      rawLines.forEach((text, index) => {
+        if (index) raw.append(document.createTextNode("\n"));
+        const line = document.createElement("span");
+        line.className = "ln";
+        line.textContent = text;
+        raw.append(line);
+      });
+      heroPre.append(raw);
+      const rawEls = [...raw.children];
+
+      stats.forEach((line) => {
+        line.style.transition = "none";
+        line.style.transitionDelay = "0ms";
+        line.style.opacity = "0";
+        line.style.transform = "translateY(4px)";
+      });
+      rawEls.forEach((line) => {
+        line.style.transition = "none";
+        line.style.transitionDelay = "0ms";
+        line.style.opacity = "1";
+      });
+      void heroPre.offsetWidth;
+
+      const total = 320 + Math.max(0, stats.length - 1) * 25;
+      setTimeout(() => {
+        rawEls.forEach((line, index) => {
+          line.style.transition = "opacity 120ms var(--ease)";
+          line.style.transitionDelay = index * 10 + "ms";
+          line.style.opacity = "0";
+        });
+        setTimeout(() => {
+          stats.forEach((line, index) => {
+            line.style.transition = "opacity 160ms var(--ease), transform 160ms var(--ease)";
+            line.style.transitionDelay = index * 25 + "ms";
+            line.style.opacity = "1";
+            line.style.transform = "none";
+          });
+        }, 160);
+        setTimeout(() => {
+          raw.remove();
+          stats.forEach((line) => {
+            line.style.transition = "none";
+            line.style.transitionDelay = "0ms";
+            line.style.opacity = "1";
+            line.style.transform = "none";
+          });
+          busy = false;
+          if (replay) replay.disabled = false;
+        }, total);
+      }, 400);
+    };
+
+    if (replay) replay.addEventListener("click", play);
+    play();
+  }
+
+  const bar = document.getElementById("error-bar-fill");
+  if (bar && !reduceMotion.matches && "IntersectionObserver" in window) {
+    bar.style.transition = "none";
+    bar.style.transform = "scaleX(0)";
+    bar.style.opacity = "0";
+    void bar.offsetWidth;
+    bar.style.transition = "";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            bar.style.transform = "scaleX(1)";
+            bar.style.opacity = "1";
+            observer.unobserve(bar);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(bar);
+  }
+
+  const heroSection = document.querySelector(".hero");
+  const installBar = document.getElementById("install-bar");
+  if (heroSection && installBar && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+          installBar.classList.toggle("is-visible", pastHero);
+        });
+      },
+      { threshold: 0 }
+    );
+    observer.observe(heroSection);
+  }
+
+  const footerLog = document.getElementById("footer-log");
+  if (footerLog) {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    footerLog.textContent =
+      d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+      pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " INFO page served";
+  }
+})();
+    </script>
   </body>
 </html>
