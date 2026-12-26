@@ -78,3 +78,4 @@
 - Final build passed and `dist/loglens` contains `og.png`, `robots.txt`, `sitemap.xml`, `samples/` and `fonts/` only.
 - Final browser check at 360px in dark mode with reduced motion: background `rgb(16, 23, 28)`, text `rgb(220, 227, 232)`, page `scrollWidth` 360, no hero animation or replay button, error bar has no transform, format pairs collapse to the active one, and no page errors. Dark mode with normal motion shows the dark pane `rgb(11, 18, 23)`.
 - `git diff main --name-only` lists only `web/loglens-build-log.md`, `web/loglens.html` and files under `web/public/loglens/`; no package, config, or unrelated files changed. Nothing pushed or deployed.
+- Session 1 layout fixes: install bar moved below hero grid and tinted, picker pairs stacked and wrapped, error bar removed, step 4 compacted to three lines, formats section replaced by picker note, pane leading newlines trimmed.

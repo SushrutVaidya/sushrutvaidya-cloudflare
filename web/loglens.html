@@ -312,6 +312,23 @@
         flex-direction: column;
         gap: 10px;
         width: 100%;
+        margin-top: 32px;
+      }
+
+      .install-block .command-code {
+        white-space: nowrap;
+        overflow-wrap: normal;
+        overflow-x: auto;
+      }
+
+      .install-block .cmd-token,
+      .install-bar-code .cmd-token {
+        color: var(--text);
+      }
+
+      .install-block .cmd-url,
+      .install-bar-code .cmd-url {
+        color: var(--muted);
       }
 
       .label {
@@ -459,26 +476,10 @@
       .hero-actions {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 16px;
         min-height: 40px;
         margin-top: 8px;
-      }
-
-      .error-bar {
-        min-width: 0;
-        overflow: hidden;
-        color: var(--accent);
-        font-family: var(--font-mono);
-        font-size: 13px;
-        line-height: 1.6;
-      }
-
-      .error-bar-fill {
-        display: block;
-        width: max-content;
-        transform-origin: left center;
-        white-space: nowrap;
       }
 
       .replay-btn {
@@ -559,10 +560,6 @@
           transition: transform 180ms var(--ease), opacity 180ms var(--ease);
         }
 
-        .error-bar-fill {
-          transition: transform 480ms var(--ease), opacity 480ms var(--ease);
-        }
-
         .copy-btn,
         .format-btn,
         .replay-btn {
@@ -578,7 +575,6 @@
 
       @media (prefers-reduced-motion: reduce) {
         .install-bar,
-        .error-bar-fill,
         .copy-btn,
         .format-btn,
         .replay-btn,
@@ -610,7 +606,14 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .picker-note {
         margin-bottom: 24px;
+        color: var(--muted);
+        font-size: var(--step-0);
+        line-height: 1.5;
       }
 
       .format-btn {
@@ -658,10 +661,22 @@
       }
 
       .pair-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        display: flex;
+        flex-direction: column;
         gap: 16px;
         min-width: 0;
+      }
+
+      .pair .pane {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .pair .pane code {
+        width: auto;
+        min-width: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
       }
 
       .pane-col {
@@ -703,28 +718,6 @@
       }
 
       .step-body p {
-        color: var(--muted);
-      }
-
-      .formats {
-        display: flex;
-        flex-direction: column;
-        border-top: 1px solid var(--rule);
-      }
-
-      .formats > div {
-        display: grid;
-        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-        gap: 20px;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .formats dt {
-        font-weight: 600;
-      }
-
-      .formats dd {
         color: var(--muted);
       }
 
@@ -871,10 +864,6 @@
       }
 
       @media (max-width: 760px) {
-        .pair-grid {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
         .install-options {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -893,11 +882,6 @@
           margin-bottom: 32px;
         }
 
-        .formats > div {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 4px;
-        }
-
         .step {
           grid-template-columns: 28px minmax(0, 1fr);
           gap: 8px;
@@ -909,6 +893,21 @@
 
         .install-bar-label {
           display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .pane {
+          font-size: 10.5px;
+          line-height: 1.6;
+          overflow-x: auto;
+          -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+          mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+        }
+
+        .pair .pane {
+          -webkit-mask-image: none;
+          mask-image: none;
         }
       }
     </style>
@@ -929,7 +928,7 @@
     <div class="install-bar" id="install-bar">
       <div class="wrap install-bar-inner">
         <span class="install-bar-label">Install</span>
-        <pre class="install-bar-code"><code>curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh</code></pre>
+        <pre class="install-bar-code"><code><span class="cmd-token">curl -fsSL</span> <span class="cmd-url">https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh</span> <span class="cmd-token">| sh</span></code></pre>
         <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh" aria-label="Copy install command">Copy</button>
       </div>
     </div>
@@ -940,18 +939,9 @@
           <div class="hero-copy">
             <h1 id="hero-title">Read the incident, not the log file.</h1>
             <p class="hero-sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
-            <div class="install-block">
-              <p class="label">Install</p>
-              <div class="command-row">
-                <pre class="command-code"><code>curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh</code></pre>
-                <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh" aria-label="Copy install command">Copy</button>
-              </div>
-              <p class="fine">macOS (Apple Silicon) and Linux. Windows and other options <a href="#install">below</a>.</p>
-            </div>
           </div>
           <figure class="hero-pane" aria-label="loglens stats output">
-            <pre class="pane"><code tabindex="0">
-────────────────────────────────────────────────────────────────
+            <pre class="pane"><code tabindex="0">────────────────────────────────────────────────────────────────
 45 lines  ·  10:20:02 → 10:25:05
 <span class="err">ERROR</span> 23   <span class="warn">WARN</span> 8   <span class="info">INFO</span> 13   <span class="dim">DEBUG</span> 1   
 
@@ -977,10 +967,18 @@ errors peaked at 10:22 (21 in that minute)
 ────────────────────────────────────────────────────────────────
 </code></pre>
             <div class="hero-actions">
-              <span class="error-bar" aria-hidden="true"><span class="error-bar-fill" id="error-bar-fill">█████████████████████</span></span>
               <button type="button" class="replay-btn" id="hero-replay" hidden>Run again</button>
             </div>
           </figure>
+        </div>
+
+        <div class="wrap install-block">
+          <p class="label">Install</p>
+          <div class="command-row">
+            <pre class="command-code"><code><span class="cmd-token">curl -fsSL</span> <span class="cmd-url">https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh</span> <span class="cmd-token">| sh</span></code></pre>
+            <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh" aria-label="Copy install command">Copy</button>
+          </div>
+          <p class="fine">macOS (Apple Silicon) and Linux. Windows and other options <a href="#install">below</a>.</p>
         </div>
       </section>
 
@@ -998,6 +996,7 @@ errors peaked at 10:22 (21 in that minute)
             <button type="button" class="format-btn" data-format="klog" aria-pressed="false">klog</button>
             <button type="button" class="format-btn" data-format="airflow" aria-pressed="false">Airflow</button>
           </div>
+          <p class="picker-note">Also reads Python and log4j style logs and journald output. Anything else is handled best effort.</p>
 
           <div class="pairs">
             <figure class="pair" data-format="json">
@@ -1154,53 +1153,13 @@ errors peaked at 10:22 (21 in that minute)
                   <pre class="command-code"><code>loglens incident.log --stats --quiet --no-color</code></pre>
                   <button type="button" class="copy-btn" data-copy="loglens incident.log --stats --quiet --no-color" aria-label="Copy step 4 command">Copy</button>
                 </div>
-                <pre class="pane"><code tabindex="0">
-────────────────────────────────────────────────────────────────
-45 lines  ·  10:20:02 → 10:25:05
-<span class="err">ERROR</span> 23   <span class="warn">WARN</span> 8   <span class="info">INFO</span> 13   <span class="dim">DEBUG</span> 1   
-
-by source
-  api                                    15
-  checkout                               9
-  worker                                 6
-  systemd-resolved                       5
-  edge                                   3
-
-distinct problems (warn and above)
-      19× <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out
-       2× <span class="err">ERROR</span>  Failed to sync DNS cache
-       2× <span class="warn">WARN</span>   upstream DNS timeout
-       1× <span class="err">ERROR</span>  upstream resolver failed
-       1× <span class="err">ERROR</span>  task failed: DNS resolver unavailable
-       1× <span class="warn">WARN</span>   DNS lookup for payments.example.net is slow
-       1× <span class="warn">WARN</span>   upstream retry scheduled
-       1× <span class="warn">WARN</span>   retry 1 resolving payments.example.net
-  … and 3 more
-
+                <pre class="pane"><code tabindex="0">      19× <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out
+by source  api 15  checkout 9  worker 6  systemd-resolved 5  edge 3
 errors peaked at 10:22 (21 in that minute)
-────────────────────────────────────────────────────────────────
 </code></pre>
               </div>
             </li>
           </ol>
-        </div>
-      </section>
-
-      <section class="section" id="formats" aria-labelledby="formats-title">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 id="formats-title">What it recognises.</h2>
-          </div>
-
-          <dl class="formats">
-            <div><dt>JSON</dt><dd>JSON lines.</dd></div>
-            <div><dt>logfmt</dt><dd>logfmt key=value lines.</dd></div>
-            <div><dt>klog (Kubernetes)</dt><dd>klog lines.</dd></div>
-            <div><dt>Airflow task logs</dt><dd>Airflow scheduler and task logs.</dd></div>
-            <div><dt>Python and log4j style</dt><dd>Python logging and the log4j family.</dd></div>
-            <div><dt>syslog and journald</dt><dd>syslog and journalctl output.</dd></div>
-            <div><dt>Anything else</dt><dd>best effort.</dd></div>
-          </dl>
         </div>
       </section>
 
@@ -1544,28 +1503,6 @@ errors peaked at 10:22 (21 in that minute)
 
     if (replay) replay.addEventListener("click", play);
     play();
-  }
-
-  const bar = document.getElementById("error-bar-fill");
-  if (bar && !reduceMotion.matches && "IntersectionObserver" in window) {
-    bar.style.transition = "none";
-    bar.style.transform = "scaleX(0)";
-    bar.style.opacity = "0";
-    void bar.offsetWidth;
-    bar.style.transition = "";
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            bar.style.transform = "scaleX(1)";
-            bar.style.opacity = "1";
-            observer.unobserve(bar);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(bar);
   }
 
   const heroSection = document.querySelector(".hero");
