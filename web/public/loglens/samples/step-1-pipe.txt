@@ -1,0 +1,6 @@
+10:20:02  INFO   GET /api/catalog  req=req-4a10  service=api  status=200  durationMs=18
+10:20:05  INFO   TLS handshake complete  service=edge  peer=192.0.2.44:51234
+10:20:08  INFO   health check ok  service=checkout  status=200
+10:20:12  INFO   batch collect started
+10:20:16  INFO   systemd-resolved  upstream DNS reachable  dns-server=192.0.2.53:53  pid=640
+10:22:01  INFO   GET /api/checkout  req=req-91f2  service=api  status=200  durationMs=22

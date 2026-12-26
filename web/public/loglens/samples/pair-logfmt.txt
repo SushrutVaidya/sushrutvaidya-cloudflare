@@ -1,0 +1,3 @@
+level=error ts=2026-08-15T10:22:08.009Z msg="DNS lookup for payments.example.net timed out" service=checkout requestId=req-b712 dns-server=192.0.2.53:53
+---
+10:22:08  ERROR  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53

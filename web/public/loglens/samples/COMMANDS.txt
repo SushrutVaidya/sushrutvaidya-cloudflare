@@ -1,0 +1,13 @@
+# All commands run in this directory with loglens 0.2.4s on PATH.
+loglens --version > VERSION.txt
+loglens incident.log --stats --quiet --no-color > hero-stats.txt
+loglens incident.log --no-color > lines.txt
+cat incident.log | loglens --no-color | head -n 6 > step-1-pipe.txt
+loglens incident.log --level ERROR --where service=checkout --no-color | head -n 4 > step-2-narrow.txt
+loglens incident.log --trace req-91f2 --no-color > step-3-trace.txt
+loglens incident.log --stats --quiet --no-color > step-4-stats.txt
+{ sed -n '11p' incident.log; echo ---; sed -n '11p' incident.log | loglens --no-color; } > pair-json.txt
+{ sed -n '13p' incident.log; echo ---; sed -n '13p' incident.log | loglens --no-color; } > pair-logfmt.txt
+{ sed -n '9p' incident.log; echo ---; sed -n '9p' incident.log | loglens --no-color; } > pair-syslog.txt
+{ sed -n '14p' incident.log; echo ---; sed -n '14p' incident.log | loglens --no-color; } > pair-klog.txt
+{ sed -n '15p' incident.log; echo ---; sed -n '15p' incident.log | loglens --no-color; } > pair-airflow.txt

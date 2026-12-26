@@ -1,0 +1,25 @@
+
+────────────────────────────────────────────────────────────────
+45 lines  ·  10:20:02 → 10:25:05
+ERROR 23   WARN 8   INFO 13   DEBUG 1   
+
+by source
+  api                                    15
+  checkout                               9
+  worker                                 6
+  systemd-resolved                       5
+  edge                                   3
+
+distinct problems (warn and above)
+      19× ERROR  DNS lookup for payments.example.net timed out
+       2× ERROR  Failed to sync DNS cache
+       2× WARN   upstream DNS timeout
+       1× ERROR  upstream resolver failed
+       1× ERROR  task failed: DNS resolver unavailable
+       1× WARN   DNS lookup for payments.example.net is slow
+       1× WARN   upstream retry scheduled
+       1× WARN   retry 1 resolving payments.example.net
+  … and 3 more
+
+errors peaked at 10:22 (21 in that minute)
+────────────────────────────────────────────────────────────────
