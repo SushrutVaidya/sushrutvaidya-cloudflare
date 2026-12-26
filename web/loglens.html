@@ -459,6 +459,8 @@
 
       .roll-word {
         display: block;
+        position: relative;
+        isolation: isolate;
         white-space: nowrap;
         color: var(--text);
         transition: color 300ms ease;
@@ -466,23 +468,39 @@
 
       .roll-word--warn {
         color: var(--roll-warn-fg);
-        background: var(--roll-warn-bg);
-        border-radius: 3px;
-        box-shadow: 0 0 0 0.12em var(--roll-warn-bg);
       }
 
       .roll-word--info {
         color: var(--roll-info-fg);
-        background: var(--roll-info-bg);
-        border-radius: 3px;
-        box-shadow: 0 0 0 0.12em var(--roll-info-bg);
       }
 
       .roll-word--err {
         color: var(--roll-err-fg);
-        background: var(--roll-err-bg);
+      }
+
+      .roll-word--warn::before,
+      .roll-word--info::before,
+      .roll-word--err::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 0.08em;
+        bottom: -0.10em;
+        left: -0.04em;
+        right: -0.04em;
         border-radius: 3px;
-        box-shadow: 0 0 0 0.12em var(--roll-err-bg);
+      }
+
+      .roll-word--warn::before {
+        background: var(--roll-warn-bg);
+      }
+
+      .roll-word--info::before {
+        background: var(--roll-info-bg);
+      }
+
+      .roll-word--err::before {
+        background: var(--roll-err-bg);
       }
 
       .roll.is-live .roll-word {
@@ -2725,7 +2743,7 @@ java.net.UnknownHostException: payments.example.net
       roll.classList.add("is-live");
 
       const timing = {
-        duration: 500,
+        duration: 600,
         easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
         fill: "forwards",
       };
@@ -2778,7 +2796,7 @@ java.net.UnknownHostException: payments.example.net
           );
           current += 1;
           if (current < spans.length - 1) {
-            timers.push(setTimeout(stepForward, 1200));
+            timers.push(setTimeout(stepForward, 2000));
           } else {
             timers.push(
               setTimeout(() => {
@@ -2804,7 +2822,7 @@ java.net.UnknownHostException: payments.example.net
         }
       };
 
-      startRoll(700);
+      startRoll(900);
       h1.addEventListener("pointerenter", () => startRoll(0));
       h1.addEventListener("focus", () => startRoll(0));
       h1.addEventListener("click", () => startRoll(0));
