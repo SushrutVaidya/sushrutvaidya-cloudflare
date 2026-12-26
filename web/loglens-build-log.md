@@ -66,3 +66,15 @@
 - `dist/loglens` without `fonts/` is 110,615 bytes (110.61KB decimal, 108.02KiB; limit 150KB), including `og.png` at 92,847 bytes and the sample files. Fonts are 55,264 bytes.
 - At 360px width, page `scrollWidth` is 360 with no horizontal page scroll, with and without JavaScript. Panes keep `overflow-x: auto` and scroll internally (hero 596px content in 318px client width; step panes up to 1,797px in 318px).
 - With JavaScript disabled at 360px and 1280px: all five format pairs are visible, the hero stats text matches `hero-stats.txt`, `Run again` is not displayed, the error bar has no transform, the sticky install bar stays hidden, and the footer shows the static `2026-08-15 10:25:05 INFO page served` fallback. No page errors with JavaScript enabled.
+
+## Phase 7: optional 404 on the loglens host (skipped)
+
+- Read `web/functions/_middleware.ts`. The change was not straightforward to make safely, so it was skipped as the spec allows; `web/functions/_middleware.ts` is unchanged and no 404 page was added.
+- Tested a candidate with `wrangler pages dev dist` (Wrangler 4.177.0) and a `loglens.sushrutvaidya.in` host. `context.env.ASSETS.fetch` applies the existing `web/public/_redirects` SPA fallback (`/* /index.html 200`), so an unknown path such as `/missing` returns HTTP 200 with the portfolio `index.html` (same ETag as `/index.html`), not a 404. The Pages asset binding exposes no simple existence check, so telling a real static file from the SPA fallback would need fragile body or ETag comparison against `index.html`.
+- Wrangler's HTML handling also redirects `.html` paths (`/loglens.html` -> 308 `/loglens`, then the `_redirects` rule sends `/loglens` to `https://loglens.sushrutvaidya.in/`). In that local test, even the existing `ASSETS.fetch('/loglens.html')` resolved to the portfolio `index.html`, so changing this middleware without breaking existing behavior would not be simple. Left untouched for a separate deployment-focused fix.
+
+## Phase 8: finish
+
+- Final build passed and `dist/loglens` contains `og.png`, `robots.txt`, `sitemap.xml`, `samples/` and `fonts/` only.
+- Final browser check at 360px in dark mode with reduced motion: background `rgb(16, 23, 28)`, text `rgb(220, 227, 232)`, page `scrollWidth` 360, no hero animation or replay button, error bar has no transform, format pairs collapse to the active one, and no page errors. Dark mode with normal motion shows the dark pane `rgb(11, 18, 23)`.
+- `git diff main --name-only` lists only `web/loglens-build-log.md`, `web/loglens.html` and files under `web/public/loglens/`; no package, config, or unrelated files changed. Nothing pushed or deployed.
