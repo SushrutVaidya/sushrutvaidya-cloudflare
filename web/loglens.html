@@ -117,7 +117,13 @@
         --space-5: 40px;
         --space-6: 64px;
         --space-7: 96px;
-        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --ease-out: cubic-bezier(.2,.8,.2,1);
+        --ease-io: cubic-bezier(.65,0,.35,1);
+        --d1: 120ms;
+        --d2: 200ms;
+        --d3: 320ms;
+        --d4: 600ms;
+        --link-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 1' preserveAspectRatio='none'%3E%3Crect width='4' height='1' fill='%230b6e75'/%3E%3C/svg%3E");
       }
 
       @media (prefers-color-scheme: dark) {
@@ -144,6 +150,7 @@
           --roll-info-fg: #6CB6D9;
           --roll-err-bg: #2c1d1b;
           --roll-err-fg: #FF7A6B;
+          --link-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 1' preserveAspectRatio='none'%3E%3Crect width='4' height='1' fill='%235cc2cb'/%3E%3C/svg%3E");
         }
       }
 
@@ -171,6 +178,7 @@
         --roll-info-fg: #0B6A94;
         --roll-err-bg: #f8ddd8;
         --roll-err-fg: #B3261E;
+        --link-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 1' preserveAspectRatio='none'%3E%3Crect width='4' height='1' fill='%230b6e75'/%3E%3C/svg%3E");
       }
 
       :root[data-theme="dark"] {
@@ -197,6 +205,7 @@
         --roll-info-fg: #6CB6D9;
         --roll-err-bg: #2c1d1b;
         --roll-err-fg: #FF7A6B;
+        --link-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 1' preserveAspectRatio='none'%3E%3Crect width='4' height='1' fill='%235cc2cb'/%3E%3C/svg%3E");
       }
 
       ::view-transition-old(root),
@@ -293,12 +302,22 @@
 
       a {
         color: var(--accent);
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
+        text-decoration: none;
+        background-image: var(--link-underline);
+        background-repeat: no-repeat;
+        background-position: 0 100%;
+        background-size: 0% 1px;
+        transition: background-size var(--d2) var(--ease-out), color var(--d1) var(--ease-out);
       }
 
-      a:hover {
-        text-decoration-thickness: 2px;
+      a:hover,
+      a:focus-visible {
+        background-size: 100% 1px;
+      }
+
+      .wordmark,
+      .skip-link {
+        background-image: none;
       }
 
       button {
@@ -379,12 +398,12 @@
         align-items: center;
         min-height: 40px;
         color: var(--text);
+        background-position: left calc(50% + 0.65em);
         text-decoration: none;
       }
 
       .header-nav a:hover {
         color: var(--accent);
-        text-decoration: underline;
       }
 
       @media (max-width: 380px) {
@@ -477,7 +496,7 @@
         margin-block: -0.16em;
         vertical-align: bottom;
         white-space: nowrap;
-        transition: width 300ms ease;
+        transition: width var(--d3) var(--ease-out);
       }
 
       .roll.is-live::before {
@@ -490,7 +509,7 @@
         isolation: isolate;
         white-space: nowrap;
         color: var(--text);
-        transition: color 300ms ease;
+        transition: color var(--d3) var(--ease-out);
       }
 
       .roll-word--warn {
@@ -756,7 +775,10 @@
       }
 
       .hero-caret--blink {
-        animation: hero-caret-blink 1s steps(2, jump-none) 5;
+        animation-name: hero-caret-blink;
+        animation-duration: calc(var(--d4) * 5 / 3);
+        animation-timing-function: steps(2, jump-none);
+        animation-iteration-count: 5;
       }
 
       @keyframes hero-caret-blink {
@@ -870,21 +892,28 @@
       @media (prefers-reduced-motion: no-preference) {
         .install-bar,
         .install-bar.is-visible {
-          transition: transform 180ms var(--ease), opacity 180ms var(--ease);
+          transition: transform var(--d2) var(--ease-out), opacity var(--d2) var(--ease-out);
         }
 
         .copy-btn,
         .format-btn,
         .flight-btn,
-        .replay-btn {
-          transition: transform 120ms var(--ease), opacity 120ms var(--ease);
+        .replay-btn,
+        .theme-btn {
+          transition:
+            transform calc(var(--d2) * 0.4) var(--ease-out),
+            opacity var(--d1) var(--ease-out),
+            background-color var(--d1) var(--ease-out),
+            border-color var(--d1) var(--ease-out),
+            color var(--d1) var(--ease-out);
         }
 
         .copy-btn:active,
         .format-btn:active,
         .flight-btn:active,
-        .replay-btn:active {
-          transform: translateY(1px);
+        .replay-btn:active,
+        .theme-btn:active {
+          transform: scale(0.98);
         }
       }
 
@@ -894,7 +923,11 @@
         .format-btn,
         .flight-btn,
         .replay-btn,
+        .theme-btn,
         .magnet,
+        .format-pill,
+        a,
+        .pair .pane,
         .pane .ln {
           transition: none !important;
         }
@@ -902,7 +935,13 @@
 
       @media (hover: hover) {
         .magnet {
-          transition: transform 160ms var(--ease);
+          transition:
+            translate var(--d2) var(--ease-out),
+            transform calc(var(--d2) * 0.4) var(--ease-out),
+            opacity var(--d1) var(--ease-out),
+            background-color var(--d1) var(--ease-out),
+            border-color var(--d1) var(--ease-out),
+            color var(--d1) var(--ease-out);
         }
       }
 
@@ -931,6 +970,7 @@
       }
 
       .format-picker {
+        position: relative;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -944,6 +984,20 @@
         background: var(--bg);
       }
 
+      .format-pill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        display: block;
+        height: 36px;
+        border: 1px solid var(--accent);
+        border-radius: 4px;
+        background: var(--accent);
+        pointer-events: none;
+        transition: transform var(--d2) var(--ease-out), width var(--d2) var(--ease-out);
+      }
+
       .picker-note {
         margin-bottom: var(--space-4);
         color: var(--muted);
@@ -952,6 +1006,8 @@
       }
 
       .format-btn {
+        position: relative;
+        z-index: 1;
         height: 36px;
         padding: 0 var(--space-2);
         border: 1px solid transparent;
@@ -963,7 +1019,6 @@
         font-weight: 600;
         line-height: 1;
         cursor: pointer;
-        transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
       }
 
       .format-btn:hover {
@@ -972,19 +1027,23 @@
         color: var(--accent);
       }
 
-      .format-btn[aria-pressed="true"] {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: var(--bg);
-      }
-
+      .format-btn[aria-pressed="true"],
       .format-btn[aria-pressed="true"]:hover {
         border-color: var(--accent);
         background: var(--accent);
         color: var(--bg);
       }
 
+      .format-picker.has-pill .format-btn[aria-pressed="true"],
+      .format-picker.has-pill .format-btn[aria-pressed="true"]:hover {
+        border-color: transparent;
+        background: transparent;
+        color: var(--bg);
+      }
+
       .flight-btn {
+        position: relative;
+        z-index: 1;
         height: 36px;
         padding: 0 var(--space-2);
         border: 1px solid var(--accent);
@@ -996,7 +1055,6 @@
         font-weight: 600;
         line-height: 1;
         cursor: pointer;
-        transition: background-color 150ms var(--ease), color 150ms var(--ease);
       }
 
       .flight-btn:hover {
@@ -1017,13 +1075,6 @@
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .format-btn,
-        .flight-btn {
-          transition: none;
-        }
-      }
-
       .pairs {
         display: flex;
         flex-direction: column;
@@ -1035,6 +1086,14 @@
         flex-direction: column;
         gap: var(--space-2);
         min-width: 0;
+      }
+
+      .pair .pane {
+        transition: opacity var(--d2) var(--ease-out);
+      }
+
+      .pair.is-entering .pane {
+        opacity: 0;
       }
 
       .pair-title,
@@ -1308,7 +1367,7 @@
       @media (prefers-reduced-motion: no-preference) {
         .level-track-fill,
         .level-thumb {
-          transition: left 150ms var(--ease), width 150ms var(--ease);
+          transition: left var(--d2) var(--ease-io), width var(--d2) var(--ease-io);
         }
       }
 
@@ -1336,7 +1395,7 @@
 
       @media (prefers-reduced-motion: no-preference) {
         .level-line {
-          transition: height 150ms var(--ease), opacity 150ms var(--ease);
+          transition: height var(--d2) var(--ease-io), opacity var(--d2) var(--ease-out);
         }
       }
 
@@ -1520,7 +1579,7 @@
 
       @media (prefers-reduced-motion: no-preference) {
         .wm-letter {
-          transition: opacity 180ms var(--ease);
+          transition: opacity var(--d2) var(--ease-out);
         }
       }
 
@@ -2022,7 +2081,7 @@
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="wordmark" href="/">loglens</a>
+        <a class="wordmark" href="/" data-load="wordmark">loglens</a>
         <nav class="header-nav" aria-label="Primary">
           <a href="https://github.com/SushrutVaidya/loglens">GitHub</a>
           <a href="https://github.com/SushrutVaidya/loglens/releases">Releases</a>
@@ -2046,10 +2105,10 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <h1 id="hero-title" tabindex="0" aria-label="Read the incident, not the log file."><span class="h1-line"><span class="hw">Read</span> <span class="hw">the</span></span> <span class="h1-line"><span class="hw">incident,</span> <span class="hw">not</span></span> <span class="h1-line"><span class="hw">the</span> <span class="hw roll" aria-hidden="true"><span class="roll-word">log file.</span></span></span></h1>
-            <p class="hero-sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
+            <h1 id="hero-title" tabindex="0" aria-label="Read the incident, not the log file."><span class="h1-line"><span class="hw" data-load="headline">Read</span> <span class="hw" data-load="headline">the</span></span> <span class="h1-line"><span class="hw" data-load="headline">incident,</span> <span class="hw" data-load="headline">not</span></span> <span class="h1-line"><span class="hw" data-load="headline">the</span> <span class="hw roll" data-load="headline" aria-hidden="true"><span class="roll-word">log file.</span></span></span></h1>
+            <p class="hero-sub" data-load="sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
           </div>
-          <figure class="hero-pane" aria-label="loglens example output">
+          <figure class="hero-pane" data-load="hero-pane" aria-label="loglens example output">
             <pre class="pane"><code tabindex="0"><span class="hero-prompt">$ loglens incident.log --stats --quiet --no-color<span class="hero-caret hero-caret--blink" aria-hidden="true"></span></span>
 
 ────────────────────────────────────────────────────────────────
@@ -2083,7 +2142,7 @@ errors peaked at 10:22 (21 in that minute)
           </figure>
         </div>
 
-        <div class="wrap install-block">
+        <div class="wrap install-block" data-load="install-bar">
           <p class="label">Install</p>
           <div class="command-row">
             <pre class="command-code"><code><span class="cmd-token">curl -fsSL</span> <span class="cmd-url">https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh</span> <span class="cmd-token">| sh</span></code></pre>
@@ -2267,6 +2326,7 @@ errors peaked at 10:22 (21 in that minute)
           </div>
 
           <div class="format-picker" role="group" aria-label="Log format">
+            <span class="format-pill" aria-hidden="true" hidden></span>
             <button type="button" class="format-btn" data-format="json" aria-pressed="true">JSON</button>
             <button type="button" class="format-btn" data-format="logfmt" aria-pressed="false">logfmt</button>
             <button type="button" class="format-btn" data-format="syslog" aria-pressed="false">syslog</button>
@@ -2851,6 +2911,19 @@ java.net.UnknownHostException: payments.example.net
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const rootStyle = getComputedStyle(document.documentElement);
+  const cssToken = (name) => rootStyle.getPropertyValue(name).trim();
+  const cssMs = (name) => {
+    const value = cssToken(name);
+    if (value.endsWith("ms")) return parseFloat(value);
+    if (value.endsWith("s")) return parseFloat(value) * 1000;
+    return parseFloat(value) || 0;
+  };
+  const D1 = cssMs("--d1");
+  const D2 = cssMs("--d2");
+  const D3 = cssMs("--d3");
+  const D4 = cssMs("--d4");
+  const EASE_OUT = cssToken("--ease-out");
   const status = document.getElementById("copy-status");
 
   const rawLines = [...document.getElementById("raw-lines").content.querySelectorAll("span")].map((el) => el.textContent);
@@ -2861,24 +2934,53 @@ java.net.UnknownHostException: payments.example.net
   if (h1) {
     const words = [...h1.querySelectorAll(".hw")];
     if (!reduceMotion.matches && words.length) {
-      const ease = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+      const wordmark = document.querySelector('[data-load="wordmark"]');
+      const sub = document.querySelector('[data-load="sub"]');
+      const installBar = document.querySelector('[data-load="install-bar"]');
+      const heroPane = document.querySelector('[data-load="hero-pane"]');
+      const wordStagger = D1 / 2;
+      if (wordmark) {
+        wordmark.animate(
+          [
+            { opacity: 0, transform: "translateY(-8px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: D2, delay: 0, easing: EASE_OUT, fill: "both" }
+        );
+      }
       words.forEach((word, index) => {
         word.animate(
           [
             { opacity: 0, transform: "translateY(24px)" },
             { opacity: 1, transform: "translateY(0)" },
           ],
-          { duration: 280, delay: index * 60, easing: ease, fill: "both" }
+          { duration: D3, delay: D1 + index * wordStagger, easing: EASE_OUT, fill: "both" }
         );
       });
-      [document.querySelector(".hero-sub"), document.querySelector(".install-block")].forEach((el) => {
-        if (el) {
-          el.animate(
-            [{ opacity: 0 }, { opacity: 1 }],
-            { duration: 120, delay: 580, easing: ease, fill: "both" }
-          );
-        }
-      });
+      if (sub) {
+        sub.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: D3, delay: D2 * 2, easing: EASE_OUT, fill: "both" }
+        );
+      }
+      if (installBar) {
+        installBar.animate(
+          [
+            { opacity: 0, transform: "translateY(8px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: D3, delay: D2 * 2.6, easing: EASE_OUT, fill: "both" }
+        );
+      }
+      if (heroPane) {
+        heroPane.animate(
+          [
+            { opacity: 0, transform: "translateY(8px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: D2, delay: D3 * 2, easing: EASE_OUT, fill: "both" }
+        );
+      }
     }
 
     const roll = h1.querySelector(".roll");
@@ -2904,8 +3006,8 @@ java.net.UnknownHostException: payments.example.net
       roll.classList.add("is-live");
 
       const timing = {
-        duration: 600,
-        easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        duration: D4,
+        easing: EASE_OUT,
         fill: "forwards",
       };
       let timers = [];
@@ -2932,7 +3034,7 @@ java.net.UnknownHostException: payments.example.net
         });
         current = 0;
         roll.style.transition = "none";
-        setWidth(0);
+        setWidth(current);
         void roll.offsetWidth;
         roll.style.transition = "";
       };
@@ -2971,14 +3073,20 @@ java.net.UnknownHostException: payments.example.net
         }
       };
 
-      startRoll(900);
+      startRoll(D4 * 1.5);
       h1.addEventListener("pointerenter", () => startRoll(0));
       h1.addEventListener("focus", () => startRoll(0));
       h1.addEventListener("click", () => startRoll(0));
+      const setWidthNow = (index) => {
+        roll.style.transition = "none";
+        setWidth(index);
+        void roll.offsetWidth;
+        roll.style.transition = "";
+      };
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => setWidth(current));
+        document.fonts.ready.then(() => setWidthNow(current));
       }
-      window.addEventListener("resize", () => setWidth(current), { passive: true });
+      window.addEventListener("resize", () => setWidthNow(current), { passive: true });
     }
   }
 
@@ -3024,7 +3132,7 @@ java.net.UnknownHostException: payments.example.net
       }
       path.animate(
         [{ strokeDashoffset: length }, { strokeDashoffset: 0 }],
-        { duration: 300, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" }
+        { duration: D3, easing: EASE_OUT, fill: "forwards" }
       );
     };
     const restore = () => {
@@ -3115,7 +3223,7 @@ java.net.UnknownHostException: payments.example.net
           rows.delete(index);
           node.remove();
         }
-      }, 170);
+      }, D2);
       removalTimers.set(index, timer);
     };
 
@@ -3298,8 +3406,8 @@ java.net.UnknownHostException: payments.example.net
             ],
           },
           {
-            duration: 500,
-            easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+            duration: D4,
+            easing: EASE_OUT,
             pseudoElement: "::view-transition-new(root)",
           }
         );
@@ -3310,8 +3418,24 @@ java.net.UnknownHostException: payments.example.net
   const formatButtons = [...document.querySelectorAll(".format-btn")];
   const pairs = [...document.querySelectorAll(".pair")];
   const formatPicker = document.querySelector(".format-picker");
+  const formatPill = document.querySelector(".format-pill");
 
-  const selectFormat = (format, moveFocus) => {
+  const placePill = () => {
+    if (!formatPill || !formatPicker) return;
+    const active = formatButtons.find((b) => b.getAttribute("aria-pressed") === "true");
+    if (!active) return;
+    const pr = formatPicker.getBoundingClientRect();
+    const br = active.getBoundingClientRect();
+    const x = br.left - pr.left - formatPicker.clientLeft;
+    const y = br.top - pr.top - formatPicker.clientTop;
+    formatPill.style.width = br.width + "px";
+    formatPill.style.height = br.height + "px";
+    formatPill.style.transform = "translate(" + x + "px, " + y + "px)";
+    formatPill.hidden = false;
+    formatPicker.classList.add("has-pill");
+  };
+
+  const selectFormat = (format, moveFocus, animate = true) => {
     formatButtons.forEach((button) => {
       const on = button.dataset.format === format;
       button.setAttribute("aria-pressed", String(on));
@@ -3319,33 +3443,53 @@ java.net.UnknownHostException: payments.example.net
     });
     pairs.forEach((pair) => {
       const on = pair.dataset.format === format;
-      pair.hidden = !on;
+      if (on) {
+        const wasHidden = pair.hidden;
+        pair.hidden = false;
+        if (animate && wasHidden && !reduceMotion.matches) {
+          pair.classList.add("is-entering");
+          void pair.offsetWidth;
+          requestAnimationFrame(() => {
+            if (!pair.hidden) pair.classList.remove("is-entering");
+          });
+        } else {
+          pair.classList.remove("is-entering");
+        }
+      } else {
+        pair.hidden = true;
+        pair.classList.remove("is-entering");
+      }
       pair.querySelectorAll("[data-k]").forEach((span) => {
         if (on) span.setAttribute("tabindex", "0");
         else span.removeAttribute("tabindex");
       });
     });
+    placePill();
   };
 
   if (formatButtons.length && pairs.length) {
     const initial = formatButtons.find((b) => b.getAttribute("aria-pressed") === "true") || formatButtons[0];
-    selectFormat(initial.dataset.format);
-    formatPicker.addEventListener("keydown", (event) => {
-      if (!formatButtons.includes(document.activeElement)) return;
-      const current = formatButtons.indexOf(document.activeElement);
-      let next = -1;
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % formatButtons.length;
-      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + formatButtons.length) % formatButtons.length;
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = formatButtons.length - 1;
-      if (next >= 0) {
-        event.preventDefault();
-        selectFormat(formatButtons[next].dataset.format, true);
-      }
-    });
+    selectFormat(initial.dataset.format, false, false);
+    if (formatPicker) {
+      formatPicker.addEventListener("keydown", (event) => {
+        if (!formatButtons.includes(document.activeElement)) return;
+        const current = formatButtons.indexOf(document.activeElement);
+        let next = -1;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % formatButtons.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + formatButtons.length) % formatButtons.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = formatButtons.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          selectFormat(formatButtons[next].dataset.format, true);
+        }
+      });
+    }
     formatButtons.forEach((button) => {
       button.addEventListener("click", () => selectFormat(button.dataset.format));
     });
+    window.addEventListener("resize", placePill, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
   }
 
   pairs.forEach((pair) => {
@@ -3399,7 +3543,8 @@ java.net.UnknownHostException: payments.example.net
         flightTimers.push(setTimeout(() => items.forEach((item) => item.out.classList.remove("hl")), 1500));
         return;
       }
-      const ease = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+      const flightDuration = D4;
+      const flightStagger = D2 * 0.4;
       items.forEach(({ raw, out }, index) => {
         const from = raw.getBoundingClientRect();
         const to = out.getBoundingClientRect();
@@ -3433,9 +3578,9 @@ java.net.UnknownHostException: payments.example.net
             { transform: "translate(0px, 0px) scale(1, 1)" },
             { transform: "translate(" + dx + "px, " + dy + "px) scale(" + sx + ", " + sy + ")" },
           ],
-          { duration: 500, delay: index * 80, easing: ease, fill: "both" }
+          { duration: flightDuration, delay: index * flightStagger, easing: EASE_OUT, fill: "both" }
         );
-        const land = index * 80 + 500;
+        const land = index * flightStagger + flightDuration;
         flightTimers.push(setTimeout(() => out.classList.add("hl"), land));
         flightTimers.push(setTimeout(() => out.classList.remove("hl"), land + 1500));
         animation.onfinish = () => {
@@ -3588,13 +3733,21 @@ java.net.UnknownHostException: payments.example.net
     };
 
     const stagger = (count, step, cap) => Math.min(Math.max(0, count - 1) * step, cap);
+    const lineDuration = D3;
+    const rawDuration = D2;
+    const rawOutDuration = D1;
+    const lineOutDuration = D2;
+    const shortGap = D1 / 3;
+    const lineStagger = D1 / 8;
+    const rawInStagger = D1 / 6;
+    const rawOutStagger = D1 / 8;
+    const lineOutStagger = D1 / 12;
 
     const enter = (index, settle) => {
       const example = examples[index];
       const lines = buildOutput(example);
       lines.forEach((line) => {
         line.style.transition = "none";
-        line.style.transitionDelay = "0ms";
         line.style.opacity = "0";
         line.style.transform = "translateY(4px)";
       });
@@ -3603,8 +3756,9 @@ java.net.UnknownHostException: payments.example.net
 
       if (settle) {
         lines.forEach((line, i) => {
-          line.style.transition = "opacity 280ms var(--ease), transform 280ms var(--ease)";
-          line.style.transitionDelay = Math.min(i * 14, 300) + "ms";
+          line.style.transition =
+            "opacity var(--d3) var(--ease-out), transform var(--d3) var(--ease-out)";
+          line.style.transitionDelay = Math.min(i * lineStagger, D3) + "ms";
           line.style.opacity = "1";
           line.style.transform = "none";
         });
@@ -3614,41 +3768,41 @@ java.net.UnknownHostException: payments.example.net
       const rawEls = buildRaw(example.raw);
       rawEls.forEach((line) => {
         line.style.transition = "none";
-        line.style.transitionDelay = "0ms";
         line.style.opacity = "0";
       });
 
       rawEls.forEach((line, i) => {
-        line.style.transition = "opacity 220ms var(--ease)";
-        line.style.transitionDelay = Math.min(i * 22, 150) + "ms";
+        line.style.transition = "opacity var(--d2) var(--ease-out)";
+        line.style.transitionDelay = Math.min(i * rawInStagger, D1) + "ms";
         line.style.opacity = "1";
       });
-      const rawIn = 220 + stagger(rawEls.length, 22, 150);
-      const rawFadeStart = 300;
+      const rawIn = rawDuration + stagger(rawEls.length, rawInStagger, D1);
+      const rawFadeStart = D3;
 
       later(rawIn + rawFadeStart, () => {
         rawEls.forEach((line, i) => {
-          line.style.transition = "opacity 160ms var(--ease)";
-          line.style.transitionDelay = Math.min(i * 14, 120) + "ms";
+          line.style.transition = "opacity var(--d1) var(--ease-out)";
+          line.style.transitionDelay = Math.min(i * rawOutStagger, D1) + "ms";
           line.style.opacity = "0";
         });
-        const rawFade = 160 + stagger(rawEls.length, 14, 120);
-        later(rawFade + 40, () => {
+        const rawFade = rawOutDuration + stagger(rawEls.length, rawOutStagger, D1);
+        later(rawFade + shortGap, () => {
           heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
           lines.forEach((line, i) => {
-            line.style.transition = "opacity 280ms var(--ease), transform 280ms var(--ease)";
-            line.style.transitionDelay = Math.min(i * 14, 300) + "ms";
+            line.style.transition =
+              "opacity var(--d3) var(--ease-out), transform var(--d3) var(--ease-out)";
+            line.style.transitionDelay = Math.min(i * lineStagger, D3) + "ms";
             line.style.opacity = "1";
             line.style.transform = "none";
           });
-          const reveal = 280 + stagger(lines.length, 14, 300);
+          const reveal = lineDuration + stagger(lines.length, lineStagger, D3);
           later(reveal + example.hold, () => {
             lines.forEach((line, i) => {
-              line.style.transition = "opacity 220ms var(--ease)";
-              line.style.transitionDelay = Math.min(i * 8, 120) + "ms";
+              line.style.transition = "opacity var(--d2) var(--ease-out)";
+              line.style.transitionDelay = Math.min(i * lineOutStagger, D1) + "ms";
               line.style.opacity = "0";
             });
-            later(220 + stagger(lines.length, 8, 120) + 40, () => {
+            later(lineOutDuration + stagger(lines.length, lineOutStagger, D1) + shortGap, () => {
               heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
               const next = index + 1;
               enter(next >= examples.length ? 0 : next, next >= examples.length);
@@ -3705,7 +3859,7 @@ java.net.UnknownHostException: payments.example.net
       const clear = () => {
         if (raf) cancelAnimationFrame(raf);
         raf = null;
-        el.style.transform = "";
+        el.style.translate = "";
       };
       document.addEventListener("pointermove", (event) => {
         if (event.pointerType !== "mouse") return;
@@ -3719,20 +3873,20 @@ java.net.UnknownHostException: payments.example.net
           const edgeY = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
           const dist = Math.hypot(edgeX, edgeY);
           if (dist > 80) {
-            el.style.transform = "";
+            el.style.translate = "";
             return;
           }
           const dirX = event.clientX - cx;
           const dirY = event.clientY - cy;
           const len = Math.hypot(dirX, dirY) || 1;
           const shift = 6 * (1 - dist / 80);
-          el.style.transform =
-            "translate(" + (dirX / len) * shift + "px," + (dirY / len) * shift + "px)";
+          el.style.translate =
+            ((dirX / len) * shift).toFixed(2) + "px " + ((dirY / len) * shift).toFixed(2) + "px";
         });
       });
       document.addEventListener("pointerleave", clear);
       el.addEventListener("pointerleave", () => {
-        if (!raf) el.style.transform = "";
+        if (!raf) el.style.translate = "";
       });
     });
   }
@@ -3745,7 +3899,7 @@ java.net.UnknownHostException: payments.example.net
     if (letters.length) {
       const LIFT = 12;
       const REACH = 160;
-      const DURATION = 220;
+      const DURATION = D2;
       const lifts = letters.map(() => ({ current: 0, from: 0, to: 0, start: 0, active: false }));
       let wordmarkFrame = null;
 
