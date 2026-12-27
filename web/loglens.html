@@ -1902,6 +1902,121 @@
           line-height: 1.5;
         }
       }
+    /* S4:start */
+    .replay-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .replay-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .replay-toggle {
+      flex: 0 0 auto;
+      height: 40px;
+      min-width: 82px;
+      padding: 0 14px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .replay-toggle:hover {
+      border-color: var(--text);
+    }
+
+    .replay-scrub {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .replay-time {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .replay-pane {
+      max-height: 340px;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .replay-pane code {
+      width: auto;
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .replay-counts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .replay-count {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--surface);
+    }
+
+    .replay-count-label {
+      display: block;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .replay-count-value {
+      font-family: var(--font-mono);
+      font-size: var(--step-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .replay-count[data-level="ERROR"] .replay-count-value {
+      color: var(--err);
+    }
+
+    .replay-count[data-level="WARN"] .replay-count-value {
+      color: var(--warn);
+    }
+
+    .replay-count[data-level="INFO"] .replay-count-value {
+      color: var(--info);
+    }
+
+    .replay-count[data-level="DEBUG"] .replay-count-value {
+      color: var(--dim);
+    }
+
+    .replay-caption {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: var(--step-0);
+    }
+
+    @media (max-width: 760px) {
+      .replay-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    /* S4:end */
     </style>
     <script>
       try {
@@ -2155,6 +2270,128 @@ errors peaked at 10:22 (21 in that minute)
           </div>
         </div>
       </section>
+
+      <!-- S4:start -->
+      <section class="section replay" id="replay" aria-labelledby="replay-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="replay-title">Replay the incident.</h2>
+            <p class="lead">This replays the sample log from this page. It is a demo here, not a loglens feature.</p>
+          </div>
+          <div class="replay-grid">
+            <div class="replay-main">
+              <div class="replay-controls">
+                <button type="button" class="replay-toggle" id="replay-toggle" aria-label="Play replay">Play</button>
+                <input type="range" class="replay-scrub" id="replay-scrub" role="slider" min="37202" max="37505" step="1" value="37505" aria-label="Replay time" aria-valuenow="37505" aria-valuetext="10:25:05">
+                <output class="replay-time" id="replay-time" for="replay-scrub">10:25:05</output>
+              </div>
+              <div class="pane replay-pane" id="replay-pane" tabindex="0" aria-label="Replayed lines">
+                <code id="replay-lines">10:20:02  <span class="info">INFO</span>   GET /api/catalog  req=req-4a10  service=api  status=200  durationMs=18
+10:20:05  <span class="info">INFO</span>   TLS handshake complete  service=edge  peer=192.0.2.44:51234
+10:20:08  <span class="info">INFO</span>   health check ok  service=checkout  status=200
+10:20:12  <span class="info">INFO</span>   batch collect started
+10:20:16  <span class="info">INFO</span>   systemd-resolved  upstream DNS reachable  dns-server=192.0.2.53:53  pid=640
+10:22:01  <span class="info">INFO</span>   GET /api/checkout  req=req-91f2  service=api  status=200  durationMs=22
+10:22:01  <span class="dim">DEBUG</span>  cache miss, querying payments  req=req-91f2  service=api  key=payments:latest
+10:22:03  <span class="warn">WARN</span>   DNS lookup for payments.example.net is slow  req=req-91f2  service=api  dnsMs=1800
+10:22:04  <span class="warn">WARN</span>   systemd-resolved  upstream DNS timeout  dns-server=192.0.2.53:53  pid=640
+10:22:05  <span class="warn">WARN</span>   upstream retry scheduled  service=edge  upstream=192.0.2.10:8443
+10:22:06  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:07  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a3c1  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:08  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53
+10:22:09  <span class="err">ERROR</span>  Failed to sync DNS cache  err=context deadline exceeded
+10:22:09  <span class="warn">WARN</span>   retry 1 resolving payments.example.net  at=taskinstance.py:1234
+10:22:11  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c9d2  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:12  <span class="warn">WARN</span>   falling back to stale DNS answer  req=req-b712  service=checkout  ttlSeconds=30
+10:22:14  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d403  service=checkout  dns-server=192.0.2.53:53
+10:22:16  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e815  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:19  <span class="err">ERROR</span>  systemd-resolved  upstream resolver failed  dns-server=192.0.2.53:53  pid=640
+10:22:21  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-f126  service=worker  dns-server=192.0.2.53:53
+10:22:23  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a927  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:24  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  at=taskinstance.py:1234
+10:22:26  <span class="warn">WARN</span>   retry budget at 50 percent  service=worker  dns-server=192.0.2.53:53
+10:22:27  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b138  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:30  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c249  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:32  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d350  service=worker  dns-server=192.0.2.53:53
+10:22:34  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e461  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:36  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-f572  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:38  <span class="err">ERROR</span>  task failed: DNS resolver unavailable  at=taskinstance.py:1234
+10:22:40  <span class="err">ERROR</span>  Failed to sync DNS cache  err=still unreachable
+10:22:42  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a683  service=worker  dns-server=192.0.2.53:53
+10:22:45  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-b794  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:48  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-c805  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:24:10  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-d916  service=worker  dnsServer=192.0.2.53:53  status=503
+10:24:12  <span class="warn">WARN</span>   systemd-resolved  upstream DNS timeout  dns-server=192.0.2.53:53  pid=640
+10:24:31  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-e027  service=api  dnsServer=192.0.2.53:53  status=502
+10:24:33  <span class="warn">WARN</span>   DNS lookup for payments.example.net recovered slowly  req=req-91f2  service=api  dnsMs=1420
+10:24:40  <span class="info">INFO</span>   upstream DNS reachable  service=edge  upstream=192.0.2.10:8443
+10:24:44  <span class="info">INFO</span>   systemd-resolved  upstream DNS reachable  dns-server=192.0.2.53:53  pid=640
+10:24:52  <span class="info">INFO</span>   200 OK  req=req-91f2  service=api  status=200  durationMs=171014
+10:24:55  <span class="info">INFO</span>   GET /api/catalog  req=req-4a11  service=api  status=200  durationMs=19
+10:24:58  <span class="info">INFO</span>   health check ok  service=checkout  status=200
+10:25:02  <span class="info">INFO</span>   batch collect completed
+10:25:05  <span class="info">INFO</span>   worker queue drained  service=worker  pending=0</code>
+              </div>
+            </div>
+            <div class="replay-side">
+              <div class="replay-counts">
+                <div class="replay-count" data-level="ERROR"><span class="replay-count-label">ERROR</span><span class="replay-count-value" id="replay-count-ERROR">23</span></div>
+                <div class="replay-count" data-level="WARN"><span class="replay-count-label">WARN</span><span class="replay-count-value" id="replay-count-WARN">8</span></div>
+                <div class="replay-count" data-level="INFO"><span class="replay-count-label">INFO</span><span class="replay-count-value" id="replay-count-INFO">13</span></div>
+                <div class="replay-count" data-level="DEBUG"><span class="replay-count-label">DEBUG</span><span class="replay-count-value" id="replay-count-DEBUG">1</span></div>
+              </div>
+              <p class="replay-caption" id="replay-caption">Busiest minute: 10:22.</p>
+            </div>
+          </div>
+        </div>
+        <script type="text/plain" id="replay-data">10:20:02  INFO   GET /api/catalog  req=req-4a10  service=api  status=200  durationMs=18
+10:20:05  INFO   TLS handshake complete  service=edge  peer=192.0.2.44:51234
+10:20:08  INFO   health check ok  service=checkout  status=200
+10:20:12  INFO   batch collect started
+10:20:16  INFO   systemd-resolved  upstream DNS reachable  dns-server=192.0.2.53:53  pid=640
+10:22:01  INFO   GET /api/checkout  req=req-91f2  service=api  status=200  durationMs=22
+10:22:01  DEBUG  cache miss, querying payments  req=req-91f2  service=api  key=payments:latest
+10:22:03  WARN   DNS lookup for payments.example.net is slow  req=req-91f2  service=api  dnsMs=1800
+10:22:04  WARN   systemd-resolved  upstream DNS timeout  dns-server=192.0.2.53:53  pid=640
+10:22:05  WARN   upstream retry scheduled  service=edge  upstream=192.0.2.10:8443
+10:22:06  ERROR  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:07  ERROR  DNS lookup for payments.example.net timed out  req=req-a3c1  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:08  ERROR  DNS lookup for payments.example.net timed out  req=req-b712  service=checkout  dns-server=192.0.2.53:53
+10:22:09  ERROR  Failed to sync DNS cache  err=context deadline exceeded
+10:22:09  WARN   retry 1 resolving payments.example.net  at=taskinstance.py:1234
+10:22:11  ERROR  DNS lookup for payments.example.net timed out  req=req-c9d2  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:12  WARN   falling back to stale DNS answer  req=req-b712  service=checkout  ttlSeconds=30
+10:22:14  ERROR  DNS lookup for payments.example.net timed out  req=req-d403  service=checkout  dns-server=192.0.2.53:53
+10:22:16  ERROR  DNS lookup for payments.example.net timed out  req=req-e815  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:19  ERROR  systemd-resolved  upstream resolver failed  dns-server=192.0.2.53:53  pid=640
+10:22:21  ERROR  DNS lookup for payments.example.net timed out  req=req-f126  service=worker  dns-server=192.0.2.53:53
+10:22:23  ERROR  DNS lookup for payments.example.net timed out  req=req-a927  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:24  ERROR  DNS lookup for payments.example.net timed out  at=taskinstance.py:1234
+10:22:26  WARN   retry budget at 50 percent  service=worker  dns-server=192.0.2.53:53
+10:22:27  ERROR  DNS lookup for payments.example.net timed out  req=req-b138  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:30  ERROR  DNS lookup for payments.example.net timed out  req=req-c249  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:32  ERROR  DNS lookup for payments.example.net timed out  req=req-d350  service=worker  dns-server=192.0.2.53:53
+10:22:34  ERROR  DNS lookup for payments.example.net timed out  req=req-e461  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:36  ERROR  DNS lookup for payments.example.net timed out  req=req-f572  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:22:38  ERROR  task failed: DNS resolver unavailable  at=taskinstance.py:1234
+10:22:40  ERROR  Failed to sync DNS cache  err=still unreachable
+10:22:42  ERROR  DNS lookup for payments.example.net timed out  req=req-a683  service=worker  dns-server=192.0.2.53:53
+10:22:45  ERROR  DNS lookup for payments.example.net timed out  req=req-b794  service=api  dnsServer=192.0.2.53:53  status=502
+10:22:48  ERROR  DNS lookup for payments.example.net timed out  req=req-c805  service=checkout  dnsServer=192.0.2.53:53  status=502
+10:24:10  ERROR  DNS lookup for payments.example.net timed out  req=req-d916  service=worker  dnsServer=192.0.2.53:53  status=503
+10:24:12  WARN   systemd-resolved  upstream DNS timeout  dns-server=192.0.2.53:53  pid=640
+10:24:31  ERROR  DNS lookup for payments.example.net timed out  req=req-e027  service=api  dnsServer=192.0.2.53:53  status=502
+10:24:33  WARN   DNS lookup for payments.example.net recovered slowly  req=req-91f2  service=api  dnsMs=1420
+10:24:40  INFO   upstream DNS reachable  service=edge  upstream=192.0.2.10:8443
+10:24:44  INFO   systemd-resolved  upstream DNS reachable  dns-server=192.0.2.53:53  pid=640
+10:24:52  INFO   200 OK  req=req-91f2  service=api  status=200  durationMs=171014
+10:24:55  INFO   GET /api/catalog  req=req-4a11  service=api  status=200  durationMs=19
+10:24:58  INFO   health check ok  service=checkout  status=200
+10:25:02  INFO   batch collect completed
+10:25:05  INFO   worker queue drained  service=worker  pending=0
+</script>
+      </section>
+      <!-- S4:end -->
 
       <section class="section" id="line" aria-labelledby="line-title">
         <div class="wrap">
@@ -3862,5 +4099,184 @@ java.net.UnknownHostException: payments.example.net
   }
 })();
     </script>
+  <script>
+  (() => {
+  // S4:start
+  "use strict";
+  const dataEl = document.getElementById("replay-data");
+  const pane = document.getElementById("replay-pane");
+  const linesEl = document.getElementById("replay-lines");
+  const scrub = document.getElementById("replay-scrub");
+  const toggle = document.getElementById("replay-toggle");
+  const timeOut = document.getElementById("replay-time");
+  const caption = document.getElementById("replay-caption");
+  const counters = {
+    ERROR: document.getElementById("replay-count-ERROR"),
+    WARN: document.getElementById("replay-count-WARN"),
+    INFO: document.getElementById("replay-count-INFO"),
+    DEBUG: document.getElementById("replay-count-DEBUG"),
+  };
+  if (!dataEl || !pane || !linesEl || !scrub || !toggle || !timeOut || !caption) return;
+
+  const LINE = /^(\d{2}):(\d{2}):(\d{2})\s+(DEBUG|INFO|WARN|ERROR)\s/;
+  const LEVEL_CLASS = { ERROR: "err", WARN: "warn", INFO: "info", DEBUG: "dim" };
+  const pad = (n) => String(n).padStart(2, "0");
+  const fmt = (sec) =>
+    pad(Math.floor(sec / 3600)) + ":" + pad(Math.floor((sec % 3600) / 60)) + ":" + pad(sec % 60);
+
+  const items = dataEl.textContent
+    .split("\n")
+    .filter((text) => text.length > 0)
+    .map((text) => {
+      const m = LINE.exec(text);
+      if (!m) return null;
+      return {
+        text,
+        ts: Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]),
+        level: m[4],
+        levelStart: text.indexOf(m[4], m.index),
+      };
+    })
+    .filter(Boolean);
+  if (!items.length) return;
+
+  const first = items[0].ts;
+  const last = items[items.length - 1].ts;
+  const firstError = items.find((item) => item.level === "ERROR");
+  const firstErrorTs = firstError ? firstError.ts : Infinity;
+  const minutes = new Map();
+  items.forEach((item) => {
+    if (item.level !== "ERROR") return;
+    const minute = Math.floor(item.ts / 60);
+    minutes.set(minute, (minutes.get(minute) || 0) + 1);
+  });
+  let busiest = -1;
+  let busiestCount = 0;
+  minutes.forEach((count, minute) => {
+    if (count > busiestCount) {
+      busiestCount = count;
+      busiest = minute;
+    }
+  });
+  const busiestStart = busiest * 60;
+
+  const lineEls = items.map((item) => {
+    const span = document.createElement("span");
+    span.className = "replay-line";
+    span.append(document.createTextNode(item.text.slice(0, item.levelStart)));
+    const badge = document.createElement("span");
+    badge.className = LEVEL_CLASS[item.level];
+    badge.textContent = item.level;
+    span.append(badge, document.createTextNode(item.text.slice(item.levelStart + item.level.length)));
+    return span;
+  });
+
+  let current = first;
+  let rendered = 0;
+  let playing = false;
+  let rafId = null;
+  let lastFrame = 0;
+
+  const render = (time) => {
+    let count = 0;
+    while (count < items.length && items[count].ts <= time) count += 1;
+    if (count > rendered) {
+      for (let i = rendered; i < count; i++) {
+        if (i > 0) linesEl.append(document.createTextNode("\n"));
+        linesEl.append(lineEls[i]);
+      }
+      rendered = count;
+      pane.scrollTop = pane.scrollHeight;
+    } else if (count < rendered) {
+      while (rendered > count) {
+        rendered -= 1;
+        const line = linesEl.lastChild;
+        if (line && line.nodeType === 1) linesEl.removeChild(line);
+        const sep = linesEl.lastChild;
+        if (sep && sep.nodeType === 3) linesEl.removeChild(sep);
+      }
+    }
+    const counts = { ERROR: 0, WARN: 0, INFO: 0, DEBUG: 0 };
+    for (let i = 0; i < count; i++) counts[items[i].level] += 1;
+    Object.keys(counters).forEach((level) => {
+      if (counters[level]) counters[level].textContent = String(counts[level]);
+    });
+    if (time < firstErrorTs) {
+      caption.textContent = "Quiet so far.";
+    } else if (time < busiestStart) {
+      caption.textContent = "First error at " + fmt(firstErrorTs) + ".";
+    } else {
+      caption.textContent = "Busiest minute: " + fmt(busiestStart).slice(0, 5) + ".";
+    }
+  };
+
+  const setTime = (time) => {
+    current = Math.min(last, Math.max(first, time));
+    scrub.value = String(Math.round(current));
+    scrub.setAttribute("aria-valuenow", String(Math.round(current)));
+    scrub.setAttribute("aria-valuetext", fmt(Math.floor(current)));
+    timeOut.textContent = fmt(Math.floor(current));
+    render(current);
+  };
+
+  const stop = () => {
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    toggle.textContent = "Play";
+    toggle.setAttribute("aria-label", "Play replay");
+  };
+
+  const frame = (now) => {
+    if (!playing) return;
+    const dt = (now - lastFrame) / 1000;
+    lastFrame = now;
+    const next = current + dt * 20;
+    if (next >= last) {
+      setTime(last);
+      stop();
+      return;
+    }
+    setTime(next);
+    rafId = requestAnimationFrame(frame);
+  };
+
+  toggle.addEventListener("click", () => {
+    if (playing) {
+      stop();
+      return;
+    }
+    if (current >= last) setTime(first);
+    playing = true;
+    toggle.textContent = "Pause";
+    toggle.setAttribute("aria-label", "Pause replay");
+    lastFrame = performance.now();
+    rafId = requestAnimationFrame(frame);
+  });
+
+  scrub.addEventListener("input", () => {
+    if (playing) stop();
+    setTime(Number(scrub.value));
+  });
+
+  scrub.addEventListener("keydown", (event) => {
+    let delta = 0;
+    if (event.key === "ArrowLeft") delta = -1;
+    else if (event.key === "ArrowRight") delta = 1;
+    else if (event.key === "PageDown") delta = 10;
+    else if (event.key === "PageUp") delta = -10;
+    else return;
+    event.preventDefault();
+    if (playing) stop();
+    setTime(current + delta);
+  });
+
+  linesEl.replaceChildren();
+  rendered = 0;
+  setTime(first);
+  // S4:end
+  })();
+  </script>
+
   </body>
 </html>
