@@ -1,21 +1,40 @@
-# All commands run in this directory with loglens 0.2.4s on PATH.
+# All commands run in this directory (web/public/loglens/samples).
+# loglens 0.2.5, built once from main (commit 476ed22) with mvn package and
+# run as: java -jar target/loglens.jar. In the commands below, `loglens` is a
+# shell function wrapping that jar:
+#   loglens() { java -jar <loglens-repo>/target/loglens.jar "$@"; }
+# TZ=UTC on the format pairs keeps rendered timestamps deterministic.
+# Every command shown on the page is listed here verbatim.
+
 loglens --version > VERSION.txt
 loglens incident.log --stats --quiet --no-color > hero-stats.txt
 loglens incident.log --no-color > lines.txt
+loglens incident.log --level ERROR --no-color > hero-errors.txt
+loglens incident.log --trace req-91f2 --no-color > hero-trace.txt
 cat incident.log | loglens --no-color | head -n 6 > step-1-pipe.txt
-loglens incident.log --level ERROR --where service=checkout --no-color | head -n 4 > step-2-narrow.txt
+loglens incident.log --level ERROR --no-color > step-2-narrow.txt
 loglens incident.log --trace req-91f2 --no-color > step-3-trace.txt
 loglens incident.log --stats --quiet --no-color > step-4-stats.txt
+{ sed -n '9p' incident.log; echo ---; sed -n '9p' incident.log | loglens --no-color; } > pair-syslog.txt
 { sed -n '11p' incident.log; echo ---; sed -n '11p' incident.log | loglens --no-color; } > pair-json.txt
 { sed -n '13p' incident.log; echo ---; sed -n '13p' incident.log | loglens --no-color; } > pair-logfmt.txt
-{ sed -n '9p' incident.log; echo ---; sed -n '9p' incident.log | loglens --no-color; } > pair-syslog.txt
 { sed -n '14p' incident.log; echo ---; sed -n '14p' incident.log | loglens --no-color; } > pair-klog.txt
 { sed -n '15p' incident.log; echo ---; sed -n '15p' incident.log | loglens --no-color; } > pair-airflow.txt
-# Added format pairs generated with loglens 0.2.5 built from source, TZ=UTC, --no-color.
-printf '%s\n' '2026-08-15 10:22:09,306 - payments.worker - ERROR - DNS lookup for payments.example.net timed out' | TZ=UTC loglens --no-color
-printf '%s\n' '2026-08-15 10:22:09,306 ERROR [main] o.a.s.executor.Executor: DNS lookup for payments.example.net timed out' | TZ=UTC loglens --no-color
-printf '%s\n' '{"MESSAGE":"DNS lookup for payments.example.net timed out","PRIORITY":"3","SYSLOG_IDENTIFIER":"systemd-resolved","__REALTIME_TIMESTAMP":"1786789329101000","_HOSTNAME":"ns1.example.net"}' | TZ=UTC loglens --no-color
-printf '%s\n' '2026-08-15 10:22:09 ERROR DNS lookup for payments.example.net timed out service=api' | TZ=UTC loglens --no-color
-printf '%s\n' '[pod/api-7f9c/app] {"timestamp":"2026-08-15T10:22:09.101Z","level":"ERROR","message":"DNS lookup for payments.example.net timed out","service":"api"}' | TZ=UTC loglens --no-color
-printf '%s\n' 'api-1  | level=error ts=2026-08-15T10:22:09.101Z msg="DNS lookup for payments.example.net timed out" service=api' | TZ=UTC loglens --no-color
-printf '%s\n' '2026-08-15 10:22:09,306 ERROR [main] o.a.s.executor.Executor: task failed' 'java.net.UnknownHostException: payments.example.net' '    at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1371)' '    at o.a.s.executor.Executor.resolve(Executor.java:88)' | TZ=UTC loglens --no-color
+printf '%s\n' '2026-08-15 10:22:09,306 - payments.worker - ERROR - DNS lookup for payments.example.net timed out' | TZ=UTC loglens --no-color > pair-python.txt
+printf '%s\n' '2026-08-15 10:22:09,306 ERROR [main] o.a.s.executor.Executor: DNS lookup for payments.example.net timed out' | TZ=UTC loglens --no-color > pair-log4j.txt
+printf '%s\n' '{"MESSAGE":"DNS lookup for payments.example.net timed out","PRIORITY":"3","SYSLOG_IDENTIFIER":"systemd-resolved","__REALTIME_TIMESTAMP":"1786789329101000","_HOSTNAME":"ns1.example.net"}' | TZ=UTC loglens --no-color > pair-journald.txt
+printf '%s\n' '2026-08-15 10:22:09 ERROR DNS lookup for payments.example.net timed out service=api' | TZ=UTC loglens --no-color > pair-generic.txt
+printf '%s\n' '[pod/api-7f9c/app] {"timestamp":"2026-08-15T10:22:09.101Z","level":"ERROR","message":"DNS lookup for payments.example.net timed out","service":"api"}' | TZ=UTC loglens --no-color > pair-kubectl.txt
+printf '%s\n' 'api-1  | level=error ts=2026-08-15T10:22:09.101Z msg="DNS lookup for payments.example.net timed out" service=api' | TZ=UTC loglens --no-color > pair-docker.txt
+printf '%s\n' '2026-08-15 10:22:09,306 ERROR [main] o.a.s.executor.Executor: task failed' 'java.net.UnknownHostException: payments.example.net' '    at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1371)' '    at o.a.s.executor.Executor.resolve(Executor.java:88)' | TZ=UTC loglens --no-color > pair-stack.txt
+
+# Commands shown on the page that are not run to generate samples:
+curl -fsSL https://raw.githubusercontent.com/SushrutVaidya/loglens/main/install.sh | sh
+curl -fsSL https://loglens.sushrutvaidya.in/loglens/samples/incident.log -o incident.log
+loglens incident.log --level DEBUG --no-color
+loglens incident.log --level INFO --no-color
+loglens incident.log --level WARN --no-color
+journalctl -b --since "2 hours ago" | loglens
+kubectl logs deploy/NAME | loglens
+docker logs NAME 2>&1 | loglens
+tail -f app.log | loglens

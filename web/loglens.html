@@ -1952,7 +1952,8 @@
             <p class="hero-sub">loglens turns JSON, logfmt, syslog and journald lines into one readable line each. <code>--stats</code> shows what failed, how often and from which source. One native binary, no agent.</p>
           </div>
           <figure class="hero-pane" aria-label="loglens example output">
-            <pre class="pane"><code tabindex="0"><span class="hero-prompt">$ loglens incident.log --stats --quiet<span class="hero-caret hero-caret--blink" aria-hidden="true"></span></span>
+            <pre class="pane"><code tabindex="0"><span class="hero-prompt">$ loglens incident.log --stats --quiet --no-color<span class="hero-caret hero-caret--blink" aria-hidden="true"></span></span>
+
 ────────────────────────────────────────────────────────────────
 45 lines  ·  10:20:02 → 10:25:05
 <span class="err">ERROR</span> 23   <span class="warn">WARN</span> 8   <span class="info">INFO</span> 13   <span class="dim">DEBUG</span> 1   
@@ -1979,7 +1980,7 @@ errors peaked at 10:22 (21 in that minute)
 ────────────────────────────────────────────────────────────────
 </code></pre>
             <div class="hero-actions">
-              <button type="button" class="replay-btn" id="hero-replay" hidden>Run again</button>
+              <button type="button" class="replay-btn" id="hero-replay" hidden>Replay</button>
             </div>
           </figure>
         </div>
@@ -2457,8 +2458,8 @@ java.net.UnknownHostException: payments.example.net
                   </div>
                 </div>
                 <div class="command-row dial-command">
-                  <pre class="command-code"><code id="step2-command">loglens incident.log --level ERROR</code></pre>
-                  <button type="button" class="copy-btn" id="step2-copy" data-copy="loglens incident.log --level ERROR" aria-label="Copy step 2 command">Copy</button>
+                  <pre class="command-code"><code id="step2-command">loglens incident.log --level ERROR --no-color</code></pre>
+                  <button type="button" class="copy-btn" id="step2-copy" data-copy="loglens incident.log --level ERROR --no-color" aria-label="Copy step 2 command">Copy</button>
                 </div>
                 <pre class="pane level-pane"><code tabindex="0" id="level-pane"><span class="level-line" data-index="10" data-level="ERROR"><span class="level-line-inner">10:22:06  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-91f2  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
 <span class="level-line" data-index="11" data-level="ERROR"><span class="level-line-inner">10:22:07  <span class="err">ERROR</span>  DNS lookup for payments.example.net timed out  req=req-a3c1  service=api  dnsServer=192.0.2.53:53  status=502</span></span>
@@ -3072,14 +3073,14 @@ java.net.UnknownHostException: payments.example.net
       levelSlider.querySelectorAll(".level-stop").forEach((stop) => {
         stop.classList.toggle("is-active", stop.dataset.level === level);
       });
-      const command = "loglens incident.log --level " + level;
+      const command = "loglens incident.log --level " + level + " --no-color";
       step2Command.textContent = command;
       step2Copy.dataset.copy = command;
       if (changed || !rows.size) renderStop(clamped, animate);
     };
 
     levelPane.replaceChildren();
-    applyStop(2, false);
+    applyStop(3, false);
 
     levelSlider.addEventListener("keydown", (event) => {
       let next = currentStop;
@@ -3378,7 +3379,9 @@ java.net.UnknownHostException: payments.example.net
                 fragment.append(document.createTextNode("\n"));
               }
             }
-            if (part) ensure().append(part);
+            // Empty parts still get a line span so blank lines survive as
+            // element children (the resolve animation rebuilds from these).
+            ensure().append(part);
           });
         } else {
           ensure().append(node.cloneNode(true));
@@ -3402,23 +3405,43 @@ java.net.UnknownHostException: payments.example.net
     const statsOut = initialStats.slice(1).map((line) => line.cloneNode(true));
     const rawTrace = templateTexts("hero-raw-trace");
     const examples = [
-      { cmd: "loglens incident.log --stats --quiet", raw: rawLines, out: statsOut, hold: 3400 },
-      { cmd: "loglens incident.log --level ERROR --quiet", raw: rawLines, out: templateLines("hero-out-errors"), hold: 2900 },
-      { cmd: "loglens incident.log --trace req-91f2 --quiet", raw: rawTrace, out: templateLines("hero-out-trace"), hold: 3100 },
+      { cmd: "loglens incident.log --stats --quiet --no-color", raw: rawLines, out: statsOut, hold: 700 },
+      { cmd: "loglens incident.log --level ERROR --no-color", raw: rawLines, out: templateLines("hero-out-errors"), hold: 700 },
+      { cmd: "loglens incident.log --trace req-91f2 --no-color", raw: rawTrace, out: templateLines("hero-out-trace"), hold: 700 },
     ];
 
     if (replay) replay.hidden = false;
     const timers = [];
+    let paused = false;
+    let pauseWait = null;
+    const runWhenReady = (fn) => {
+      if (!paused) {
+        fn();
+        return;
+      }
+      if (pauseWait) clearInterval(pauseWait);
+      pauseWait = setInterval(() => {
+        if (!paused) {
+          clearInterval(pauseWait);
+          pauseWait = null;
+          fn();
+        }
+      }, 80);
+    };
     const later = (ms, fn) => {
       const id = setTimeout(() => {
         const index = timers.indexOf(id);
         if (index >= 0) timers.splice(index, 1);
-        fn();
+        runWhenReady(fn);
       }, ms);
       timers.push(id);
     };
     const clearTimers = () => {
       timers.splice(0).forEach((id) => clearTimeout(id));
+      if (pauseWait) {
+        clearInterval(pauseWait);
+        pauseWait = null;
+      }
       heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
     };
 
@@ -3459,7 +3482,7 @@ java.net.UnknownHostException: payments.example.net
 
     const stagger = (count, step, cap) => Math.min(Math.max(0, count - 1) * step, cap);
 
-    const enter = (index) => {
+    const enter = (index, settle) => {
       const example = examples[index];
       const lines = buildOutput(example);
       lines.forEach((line) => {
@@ -3468,39 +3491,50 @@ java.net.UnknownHostException: payments.example.net
         line.style.opacity = "0";
         line.style.transform = "translateY(4px)";
       });
+      heroPre.scrollLeft = 0;
+      void heroPre.offsetWidth;
+
+      if (settle) {
+        lines.forEach((line, i) => {
+          line.style.transition = "opacity 280ms var(--ease), transform 280ms var(--ease)";
+          line.style.transitionDelay = Math.min(i * 14, 300) + "ms";
+          line.style.opacity = "1";
+          line.style.transform = "none";
+        });
+        return;
+      }
+
       const rawEls = buildRaw(example.raw);
       rawEls.forEach((line) => {
         line.style.transition = "none";
         line.style.transitionDelay = "0ms";
         line.style.opacity = "0";
       });
-      heroPre.scrollLeft = 0;
-      void heroPre.offsetWidth;
 
       rawEls.forEach((line, i) => {
         line.style.transition = "opacity 220ms var(--ease)";
-        line.style.transitionDelay = Math.min(i * 22, 300) + "ms";
+        line.style.transitionDelay = Math.min(i * 22, 150) + "ms";
         line.style.opacity = "1";
       });
-      const rawIn = 220 + stagger(rawEls.length, 22, 300);
-      const rawFadeStart = 1350;
+      const rawIn = 220 + stagger(rawEls.length, 22, 150);
+      const rawFadeStart = 300;
 
       later(rawIn + rawFadeStart, () => {
         rawEls.forEach((line, i) => {
           line.style.transition = "opacity 160ms var(--ease)";
-          line.style.transitionDelay = Math.min(i * 14, 195) + "ms";
+          line.style.transitionDelay = Math.min(i * 14, 120) + "ms";
           line.style.opacity = "0";
         });
-        const rawFade = 160 + stagger(rawEls.length, 14, 195);
+        const rawFade = 160 + stagger(rawEls.length, 14, 120);
         later(rawFade + 40, () => {
           heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
           lines.forEach((line, i) => {
             line.style.transition = "opacity 280ms var(--ease), transform 280ms var(--ease)";
-            line.style.transitionDelay = Math.min(i * 26, 650) + "ms";
+            line.style.transitionDelay = Math.min(i * 14, 300) + "ms";
             line.style.opacity = "1";
             line.style.transform = "none";
           });
-          const reveal = 280 + stagger(lines.length, 26, 650);
+          const reveal = 280 + stagger(lines.length, 14, 300);
           later(reveal + example.hold, () => {
             lines.forEach((line, i) => {
               line.style.transition = "opacity 220ms var(--ease)";
@@ -3509,7 +3543,8 @@ java.net.UnknownHostException: payments.example.net
             });
             later(220 + stagger(lines.length, 8, 120) + 40, () => {
               heroPre.querySelectorAll(".hero-raw").forEach((el) => el.remove());
-              enter((index + 1) % examples.length);
+              const next = index + 1;
+              enter(next >= examples.length ? 0 : next, next >= examples.length);
             });
           });
         });
@@ -3522,6 +3557,21 @@ java.net.UnknownHostException: payments.example.net
     };
 
     if (replay) replay.addEventListener("click", restart);
+    const heroFigure = document.querySelector(".hero-pane");
+    if (heroFigure) {
+      heroFigure.addEventListener("pointerenter", () => {
+        paused = true;
+      });
+      heroFigure.addEventListener("pointerleave", () => {
+        paused = false;
+      });
+      heroFigure.addEventListener("focusin", () => {
+        paused = true;
+      });
+      heroFigure.addEventListener("focusout", () => {
+        paused = false;
+      });
+    }
     enter(0);
   }
 
