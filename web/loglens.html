@@ -14,8 +14,8 @@
     <title>loglens: read the incident, not the log file</title>
     <meta name="description" content="loglens turns JSON, logfmt, syslog and journald lines into one readable line each. --stats shows what failed, how often and from which source. One native binary, no agent." />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#10171c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EEF3F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1519" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://loglens.sushrutvaidya.in/" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%2314202A%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2224%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-monospace%2CMenlo%2CConsolas%2Cmonospace%22%20font-size%3D%2223%22%20font-weight%3D%22700%22%20fill%3D%22%23DCE3E8%22%3El%3C%2Ftext%3E%3C%2Fsvg%3E" />
     <meta property="og:type" content="website" />
@@ -79,25 +79,29 @@
       }
 
       :root {
-        --bg: #f2f4f5;
-        --text: #1b2328;
-        --muted: #4a5760;
-        --rule: #cbd3d8;
+        --bg: #EEF3F4;
+        --text: #162126;
+        --muted: #42525B;
+        --rule: #C5D1D6;
         --accent: #0b6e75;
         --pane: #14202a;
-        --pane-border: #cbd3d8;
+        --pane-border: #C5D1D6;
         --pane-text: #dce3e8;
-        --surface: #E6EEF2;
+        --surface: #E3ECEF;
         --err: #FF7A6B;
         --warn: #E8B04A;
         --info: #6CB6D9;
         --dim: #8796A1;
+        --level-err: #B3261E;
+        --level-warn: #8A5A00;
+        --level-info: #0B6A94;
+        --level-dim: #5B6B75;
         --roll-warn-bg: #f5e7c8;
-        --roll-warn-fg: #7a4f00;
+        --roll-warn-fg: #8A5A00;
         --roll-info-bg: #d9eaf3;
-        --roll-info-fg: #0e5673;
+        --roll-info-fg: #0B6A94;
         --roll-err-bg: #f8ddd8;
-        --roll-err-fg: #8f2a20;
+        --roll-err-fg: #B3261E;
         --font-sans: "Instrument Sans", system-ui, sans-serif;
         --font-mono: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
         --step-0: 16px;
@@ -118,69 +122,81 @@
 
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #10171c;
-          --text: #dce3e8;
-          --muted: #9aa9b3;
-          --rule: #2a353d;
+          --bg: #0E1519;
+          --text: #E1E8EC;
+          --muted: #9EB0BA;
+          --rule: #26333B;
           --accent: #5cc2cb;
-          --pane: #22313d;
+          --pane: #1F2E39;
           --pane-border: #465b6a;
-          --surface: #16212A;
-          --err: #F0A69A;
-          --warn: #E4C583;
-          --info: #9CC9DD;
-          --dim: #8FA0AB;
+          --surface: #152028;
+          --err: #FF7A6B;
+          --warn: #E8B04A;
+          --info: #6CB6D9;
+          --dim: #8796A1;
+          --level-err: #FF7A6B;
+          --level-warn: #E8B04A;
+          --level-info: #6CB6D9;
+          --level-dim: #8796A1;
           --roll-warn-bg: #2b2519;
-          --roll-warn-fg: #E4C583;
+          --roll-warn-fg: #E8B04A;
           --roll-info-bg: #17272f;
-          --roll-info-fg: #9CC9DD;
+          --roll-info-fg: #6CB6D9;
           --roll-err-bg: #2c1d1b;
-          --roll-err-fg: #F0A69A;
+          --roll-err-fg: #FF7A6B;
         }
       }
 
       :root[data-theme="light"] {
-        --bg: #f2f4f5;
-        --text: #1b2328;
-        --muted: #4a5760;
-        --rule: #cbd3d8;
+        --bg: #EEF3F4;
+        --text: #162126;
+        --muted: #42525B;
+        --rule: #C5D1D6;
         --accent: #0b6e75;
         --pane: #14202a;
-        --pane-border: #cbd3d8;
+        --pane-border: #C5D1D6;
         --pane-text: #dce3e8;
-        --surface: #E6EEF2;
+        --surface: #E3ECEF;
         --err: #FF7A6B;
         --warn: #E8B04A;
         --info: #6CB6D9;
         --dim: #8796A1;
+        --level-err: #B3261E;
+        --level-warn: #8A5A00;
+        --level-info: #0B6A94;
+        --level-dim: #5B6B75;
         --roll-warn-bg: #f5e7c8;
-        --roll-warn-fg: #7a4f00;
+        --roll-warn-fg: #8A5A00;
         --roll-info-bg: #d9eaf3;
-        --roll-info-fg: #0e5673;
+        --roll-info-fg: #0B6A94;
         --roll-err-bg: #f8ddd8;
-        --roll-err-fg: #8f2a20;
+        --roll-err-fg: #B3261E;
       }
 
       :root[data-theme="dark"] {
-        --bg: #10171c;
-        --text: #dce3e8;
-        --muted: #9aa9b3;
-        --rule: #2a353d;
+        --bg: #0E1519;
+        --text: #E1E8EC;
+        --muted: #9EB0BA;
+        --rule: #26333B;
         --accent: #5cc2cb;
-        --pane: #22313d;
+        --pane: #1F2E39;
         --pane-border: #465b6a;
         --pane-text: #dce3e8;
-        --surface: #16212A;
-        --err: #F0A69A;
-        --warn: #E4C583;
-        --info: #9CC9DD;
-        --dim: #8FA0AB;
+        --surface: #152028;
+        --err: #FF7A6B;
+        --warn: #E8B04A;
+        --info: #6CB6D9;
+        --dim: #8796A1;
+        --level-err: #FF7A6B;
+        --level-warn: #E8B04A;
+        --level-info: #6CB6D9;
+        --level-dim: #8796A1;
         --roll-warn-bg: #2b2519;
-        --roll-warn-fg: #E4C583;
+        --roll-warn-fg: #E8B04A;
         --roll-info-bg: #17272f;
-        --roll-info-fg: #9CC9DD;
+        --roll-info-fg: #6CB6D9;
         --roll-err-bg: #2c1d1b;
-        --roll-err-fg: #F0A69A;
+        --roll-err-fg: #FF7A6B;
       }
 
       ::view-transition-old(root),
@@ -656,16 +672,6 @@
         line-height: 1.6;
       }
 
-      @media (hover: hover) {
-        .pane {
-          background-image: radial-gradient(
-            240px circle at var(--spot-x, -9999px) var(--spot-y, -9999px),
-            rgba(255, 255, 255, 0.08),
-            transparent 72%
-          );
-        }
-      }
-
       .pane code {
         display: block;
         width: max-content;
@@ -1108,7 +1114,7 @@
       }
 
       .step:nth-child(4) .step-num {
-        color: var(--accent);
+        color: var(--level-dim);
         background: var(--surface);
         border: 1px solid var(--rule);
       }
@@ -1493,19 +1499,19 @@
       }
 
       .wm-letter[data-level="dim"] {
-        fill: var(--dim);
+        fill: var(--level-dim);
       }
 
       .wm-letter[data-level="info"] {
-        fill: var(--info);
+        fill: var(--level-info);
       }
 
       .wm-letter[data-level="warn"] {
-        fill: var(--warn);
+        fill: var(--level-warn);
       }
 
       .wm-letter[data-level="err"] {
-        fill: var(--err);
+        fill: var(--level-err);
       }
 
       .wm-letter.is-lit {
@@ -1653,6 +1659,8 @@
 
       .story {
         --muted: #9aa9b3;
+        --p: 1;
+        container-type: style;
         padding-block: 0;
         border-top: 0;
         background: var(--pane);
@@ -1672,8 +1680,27 @@
         margin: 0;
         padding-inline: var(--space-3);
         padding-block: var(--space-7);
+        border-top: 3px solid var(--dim);
         background: var(--pane);
         color: var(--pane-text);
+      }
+
+      @container style(--p >= 0.25) {
+        .story-stage {
+          border-top-color: var(--info);
+        }
+      }
+
+      @container style(--p > 0.5) {
+        .story-stage {
+          border-top-color: var(--warn);
+        }
+      }
+
+      @container style(--p > 0.75) {
+        .story-stage {
+          border-top-color: var(--err);
+        }
       }
 
       .story-captions {
@@ -3228,7 +3255,7 @@ java.net.UnknownHostException: payments.example.net
       root.getAttribute("data-theme") || (darkQuery.matches ? "dark" : "light");
     const syncMeta = (theme) => {
       document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-        const isLight = meta.getAttribute("content") === "#f2f4f5";
+        const isLight = meta.getAttribute("content") === "#EEF3F4";
         meta.media = theme === (isLight ? "light" : "dark") ? "all" : "not all";
       });
     };
@@ -3706,30 +3733,6 @@ java.net.UnknownHostException: payments.example.net
       document.addEventListener("pointerleave", clear);
       el.addEventListener("pointerleave", () => {
         if (!raf) el.style.transform = "";
-      });
-    });
-  }
-
-  if (hoverFine) {
-    document.querySelectorAll(".pane").forEach((pane) => {
-      let raf = null;
-      pane.addEventListener("pointermove", (event) => {
-        if (event.pointerType !== "mouse") return;
-        const rect = pane.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          pane.style.setProperty("--spot-x", x + "px");
-          pane.style.setProperty("--spot-y", y + "px");
-          raf = null;
-        });
-      });
-      pane.addEventListener("pointerleave", () => {
-        if (raf) cancelAnimationFrame(raf);
-        raf = null;
-        pane.style.removeProperty("--spot-x");
-        pane.style.removeProperty("--spot-y");
       });
     });
   }
