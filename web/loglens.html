@@ -106,6 +106,13 @@
         --step-3: 31px;
         --step-4: 39px;
         --step-5: 49px;
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 16px;
+        --space-4: 24px;
+        --space-5: 40px;
+        --space-6: 64px;
+        --space-7: 96px;
         --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
@@ -204,6 +211,7 @@
         font-size: 17px;
         font-weight: 400;
         line-height: 1.6;
+        font-variant-numeric: tabular-nums;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
       }
@@ -234,7 +242,7 @@
       h2,
       h3 {
         font-weight: 600;
-        letter-spacing: -0.02em;
+        font-optical-sizing: auto;
         line-height: 1.15;
         text-wrap: balance;
       }
@@ -245,6 +253,7 @@
         font-size: clamp(2.1rem, 1rem + 3vw, 3.4rem);
         font-size: clamp(2.1rem, 12.3cqw, 3.4rem);
         line-height: 1.05;
+        letter-spacing: -0.02em;
       }
 
       .h1-line {
@@ -254,14 +263,16 @@
 
       h2 {
         font-size: clamp(1.9375rem, 1.4rem + 1.7vw, 2.4375rem);
+        letter-spacing: -0.01em;
       }
 
       h3 {
         font-size: var(--step-2);
+        letter-spacing: -0.01em;
       }
 
       p {
-        max-width: 68ch;
+        max-width: 66ch;
       }
 
       a {
@@ -296,15 +307,15 @@
         width: 100%;
         max-width: 1200px;
         margin-inline: auto;
-        padding-inline: clamp(20px, 4vw, 48px);
+        padding-inline: var(--space-3);
       }
 
       .skip-link {
         position: fixed;
-        top: 12px;
-        left: 12px;
+        top: var(--space-3);
+        left: var(--space-3);
         z-index: 100;
-        padding: 10px 14px;
+        padding: var(--space-2) var(--space-3);
         border: 1px solid var(--rule);
         border-radius: 4px;
         background: var(--bg);
@@ -327,7 +338,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
+        gap: var(--space-4);
         min-height: 72px;
       }
 
@@ -343,7 +354,7 @@
       .header-nav {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: var(--space-4);
         font-size: var(--step-0);
       }
 
@@ -362,11 +373,11 @@
 
       @media (max-width: 380px) {
         .header-inner {
-          gap: 12px;
+          gap: var(--space-2);
         }
 
         .header-nav {
-          gap: 12px;
+          gap: var(--space-2);
         }
       }
 
@@ -413,13 +424,13 @@
       }
 
       .hero {
-        padding-block: clamp(56px, 8vw, 96px) 96px;
+        padding-block: var(--space-7);
       }
 
       .hero-grid {
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: 48px;
+        gap: var(--space-5);
         align-items: start;
       }
 
@@ -427,13 +438,13 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 24px;
+        gap: var(--space-4);
         min-width: 0;
         container-type: inline-size;
       }
 
       .hero-sub {
-        max-width: 68ch;
+        max-width: 66ch;
         font-size: var(--step-1);
         line-height: 1.55;
       }
@@ -523,9 +534,9 @@
       .install-block {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: var(--space-2);
         width: 100%;
-        margin-top: 32px;
+        margin-top: var(--space-5);
       }
 
       .install-block .command-code {
@@ -552,12 +563,32 @@
         letter-spacing: 0.02em;
       }
 
+      .log-prefix {
+        margin: 0;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: 0.02em;
+        white-space: pre;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .log-prefix .lp-info {
+        color: var(--roll-info-fg);
+      }
+
+      .log-prefix .lp-warn {
+        color: var(--roll-warn-fg);
+      }
+
       .command-row {
         display: flex;
         align-items: flex-start;
-        gap: 12px;
+        gap: var(--space-2);
         width: 100%;
-        padding: 8px 8px 8px 14px;
+        padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
         border: 1px solid var(--rule);
         border-radius: 4px;
         background: var(--bg);
@@ -567,7 +598,7 @@
         flex: 1 1 auto;
         min-width: 0;
         margin: 0;
-        padding-block: 7px;
+        padding-block: var(--space-2);
         font-family: var(--font-mono);
         font-size: 13px;
         line-height: 1.6;
@@ -586,7 +617,7 @@
         flex: 0 0 auto;
         min-width: 82px;
         height: 40px;
-        padding: 0 14px;
+        padding: 0 var(--space-3);
         border: 1px solid var(--rule);
         border-radius: 4px;
         background: var(--bg);
@@ -614,7 +645,7 @@
         max-width: 100%;
         min-width: 0;
         margin: 0;
-        padding: 16px;
+        padding: var(--space-3);
         overflow-x: auto;
         border: 1px solid var(--pane-border);
         border-radius: 4px;
@@ -753,15 +784,15 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 16px;
+        gap: var(--space-3);
         min-height: 40px;
-        margin-top: 8px;
+        margin-top: var(--space-2);
       }
 
       .replay-btn {
         flex: 0 0 auto;
         min-height: 40px;
-        padding: 0 2px;
+        padding: 0 var(--space-1);
         border: 0;
         border-radius: 0;
         background: transparent;
@@ -802,8 +833,8 @@
       .install-bar-inner {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding-block: 8px;
+        gap: var(--space-2);
+        padding-block: var(--space-2);
       }
 
       .install-bar-label {
@@ -818,7 +849,7 @@
         flex: 1 1 auto;
         min-width: 0;
         margin: 0;
-        padding-block: 7px;
+        padding-block: var(--space-2);
         overflow-x: auto;
         font-family: var(--font-mono);
         font-size: 13px;
@@ -870,7 +901,7 @@
       }
 
       .section {
-        padding-block: 96px;
+        padding-block: var(--space-7);
         border-top: 1px solid var(--rule);
       }
 
@@ -882,12 +913,12 @@
       .section-head {
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        margin-bottom: 40px;
+        gap: var(--space-3);
+        margin-bottom: var(--space-5);
       }
 
       .lead {
-        max-width: 68ch;
+        max-width: 66ch;
         color: var(--muted);
         font-size: var(--step-1);
         line-height: 1.5;
@@ -897,18 +928,18 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
+        gap: var(--space-2);
         width: fit-content;
         max-width: 100%;
-        margin-bottom: 12px;
-        padding: 6px;
+        margin-bottom: var(--space-3);
+        padding: var(--space-2);
         border: 1px solid var(--rule);
         border-radius: 6px;
         background: var(--bg);
       }
 
       .picker-note {
-        margin-bottom: 24px;
+        margin-bottom: var(--space-4);
         color: var(--muted);
         font-size: var(--step-0);
         line-height: 1.5;
@@ -916,7 +947,7 @@
 
       .format-btn {
         height: 36px;
-        padding: 0 10px;
+        padding: 0 var(--space-2);
         border: 1px solid transparent;
         border-radius: 4px;
         background: transparent;
@@ -949,7 +980,7 @@
 
       .flight-btn {
         height: 36px;
-        padding: 0 10px;
+        padding: 0 var(--space-2);
         border: 1px solid var(--accent);
         border-radius: 4px;
         background: transparent;
@@ -990,13 +1021,13 @@
       .pairs {
         display: flex;
         flex-direction: column;
-        gap: 28px;
+        gap: var(--space-4);
       }
 
       .pair {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: var(--space-2);
         min-width: 0;
       }
 
@@ -1011,7 +1042,7 @@
       .pair-grid {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: var(--space-3);
         min-width: 0;
       }
 
@@ -1030,14 +1061,14 @@
       .pane-col {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: var(--space-2);
         min-width: 0;
       }
 
       .steps {
         display: flex;
         flex-direction: column;
-        gap: 56px;
+        gap: var(--space-6);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -1046,7 +1077,7 @@
       .step {
         display: grid;
         grid-template-columns: 40px minmax(0, 1fr);
-        gap: 16px;
+        gap: var(--space-3);
         align-items: start;
       }
 
@@ -1085,7 +1116,7 @@
       .step-body {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: var(--space-3);
         min-width: 0;
       }
 
@@ -1096,8 +1127,8 @@
       .no-log {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        margin-bottom: 40px;
+        gap: var(--space-2);
+        margin-bottom: var(--space-5);
       }
 
       .no-log-title {
@@ -1111,7 +1142,7 @@
       .step-alt {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: var(--space-2);
       }
 
       .step-alt-label {
@@ -1124,7 +1155,7 @@
       .alt-commands {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: var(--space-2);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -1133,16 +1164,16 @@
       .alt-command {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--space-2);
         min-width: 0;
-        padding: 2px 4px 2px 10px;
+        padding: 0 var(--space-1) 0 var(--space-2);
         border: 1px solid var(--rule);
         border-radius: 4px;
         background: var(--bg);
       }
 
       .alt-command .command-code {
-        padding-block: 4px;
+        padding-block: var(--space-1);
         font-size: 12px;
         line-height: 1.5;
         white-space: pre-wrap;
@@ -1152,22 +1183,22 @@
       .alt-command .copy-btn {
         min-width: 58px;
         height: 28px;
-        padding: 0 10px;
+        padding: 0 var(--space-2);
         font-size: 12px;
       }
 
       .step-4-list {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: var(--space-2);
         margin: 0;
-        padding-left: 1.2em;
+        padding-left: var(--space-4);
         color: var(--muted);
       }
 
       .level-dial {
         width: 100%;
-        padding: 14px 16px 12px;
+        padding: var(--space-3);
         border: 1px solid var(--pane-border);
         border-radius: 4px;
         background: var(--pane);
@@ -1178,7 +1209,7 @@
         --active-level: var(--err);
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: var(--space-2);
         border-radius: 2px;
         cursor: pointer;
         touch-action: pan-y;
@@ -1318,8 +1349,8 @@
       .why-copy {
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        max-width: 68ch;
+        gap: var(--space-3);
+        max-width: 66ch;
       }
 
       .why-copy p {
@@ -1330,22 +1361,22 @@
       .install-options {
         display: grid;
         grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-        gap: 40px;
+        gap: var(--space-5);
         align-items: start;
       }
 
       .install-option {
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        padding-top: 16px;
+        gap: var(--space-3);
+        padding-top: var(--space-3);
         border-top: 1px solid var(--rule);
       }
 
       .install-side {
         display: flex;
         flex-direction: column;
-        gap: 32px;
+        gap: var(--space-5);
       }
 
       .install-option h3 {
@@ -1366,7 +1397,7 @@
 
       .qa summary {
         display: block;
-        padding: 18px 32px 18px 0;
+        padding: var(--space-3) var(--space-5) var(--space-3) 0;
         font-size: var(--step-1);
         font-weight: 600;
         line-height: 1.4;
@@ -1378,7 +1409,7 @@
       }
 
       .qa details p {
-        padding: 0 0 20px;
+        padding: 0 0 var(--space-4);
         color: var(--muted);
       }
 
@@ -1390,34 +1421,34 @@
         display: flex;
         flex-direction: column;
         gap: 0;
-        margin: 24px 0 0;
+        margin: var(--space-4) 0 0;
         padding: 0;
         list-style: none;
         border-top: 1px solid var(--rule);
       }
 
       .planned-list li {
-        padding: 14px 0;
+        padding: var(--space-3) 0;
         border-bottom: 1px solid var(--rule);
       }
 
       .site-footer {
         position: relative;
         overflow: hidden;
-        padding-block: 48px 0;
+        padding-block: var(--space-5) 0;
         border-top: 1px solid var(--rule);
       }
 
       .footer-inner {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: var(--space-2);
       }
 
       .footer-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 12px;
+        gap: var(--space-2) var(--space-3);
         color: var(--muted);
         font-size: var(--step-0);
       }
@@ -1442,7 +1473,7 @@
       }
 
       .footer-wordmark {
-        margin-top: 36px;
+        margin-top: var(--space-5);
         color: var(--rule);
         user-select: none;
         pointer-events: none;
@@ -1571,24 +1602,24 @@
 
       @media (max-width: 640px) {
         .hero {
-          padding-block: 48px 64px;
+          padding-block: var(--space-5) var(--space-6);
         }
 
         .section {
-          padding-block: 64px;
+          padding-block: var(--space-6);
         }
 
         .section-head {
-          margin-bottom: 32px;
+          margin-bottom: var(--space-4);
         }
 
         .step {
           grid-template-columns: 32px minmax(0, 1fr);
-          gap: 8px;
+          gap: var(--space-2);
         }
 
         .steps {
-          gap: 44px;
+          gap: var(--space-5);
         }
 
         .install-bar-label {
@@ -1621,17 +1652,26 @@
       }
 
       .story {
+        --muted: #9aa9b3;
         padding-block: 0;
         border-top: 0;
         background: var(--pane);
+      }
+
+      .story .log-prefix .lp-info {
+        color: var(--info);
+      }
+
+      .story-prefix {
+        margin-bottom: var(--space-2);
       }
 
       .story-stage {
         width: 100%;
         max-width: none;
         margin: 0;
-        padding-inline: clamp(20px, 4vw, 48px);
-        padding-block: clamp(56px, 8vw, 96px);
+        padding-inline: var(--space-3);
+        padding-block: var(--space-7);
         background: var(--pane);
         color: var(--pane-text);
       }
@@ -1639,24 +1679,24 @@
       .story-captions {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        margin-bottom: 28px;
+        gap: var(--space-2);
+        margin-bottom: var(--space-4);
       }
 
       .story-caption {
         margin: 0;
         font-size: clamp(1.9375rem, 1.4rem + 1.7vw, 2.4375rem);
         line-height: 1.15;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
       }
 
       .story-lines {
         list-style: none;
-        margin: 0 0 32px;
+        margin: 0 0 var(--space-5);
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: var(--space-2);
         font-family: var(--font-mono);
         font-size: 13px;
         line-height: 1.5;
@@ -1708,34 +1748,45 @@
           display: grid;
           grid-template-columns: minmax(200px, 3fr) minmax(0, 760px);
           justify-content: space-between;
-          gap: clamp(24px, 4vw, 56px);
+          gap: var(--space-5);
           align-items: center;
-          padding-block: clamp(20px, 4vh, 48px);
+          padding-block: var(--space-4);
           overflow: hidden;
         }
 
         .story.is-live .story-left {
           position: relative;
           align-self: stretch;
+          display: flex;
+          align-items: center;
           min-width: 0;
         }
 
-        .story.is-live .story-captions {
+        .story.is-live .story-heading {
+          position: relative;
+          width: 100%;
+          min-width: 0;
+        }
+
+        .story.is-live .story-prefix {
           position: absolute;
-          inset: 0;
-          display: flex;
+          left: 0;
+          bottom: 100%;
+          z-index: 2;
+          margin: 0 0 var(--space-2);
+        }
+
+        .story.is-live .story-captions {
+          display: grid;
           align-items: center;
           margin: 0;
         }
 
         .story.is-live .story-caption {
-          position: absolute;
-          top: 50%;
-          left: 0;
-          right: 0;
+          grid-area: 1 / 1;
           margin: 0;
           opacity: var(--o, 0);
-          transform: translateY(calc(-50% + (1 - var(--o, 0)) * 10px));
+          transform: translateY(calc((1 - var(--o, 0)) * 10px));
         }
 
         .story.is-live.is-on-screen .story-caption {
@@ -1780,7 +1831,7 @@
           min-width: 0;
           margin: 0;
           padding: 0;
-          gap: clamp(2px, 0.55vh, 5px);
+          gap: var(--space-1);
           font-size: 13px;
           line-height: 1.45;
           --tagw: 5.4em;
@@ -1872,14 +1923,14 @@
         .story.is-live .story-stage {
           grid-template-columns: minmax(0, 1fr);
           grid-template-rows: auto minmax(0, 1fr);
-          gap: 12px;
+          gap: var(--space-3);
           align-items: stretch;
-          padding-block: 68px 20px;
+          padding-block: var(--space-6) var(--space-4);
         }
 
         .story.is-live .story-left {
           align-self: start;
-          height: clamp(84px, 15vh, 120px);
+          height: clamp(120px, 17vh, 140px);
         }
 
         .story.is-live .story-captions {
@@ -1888,7 +1939,7 @@
 
         .story.is-live .story-lines {
           --tagw: 4.2em;
-          gap: 2px;
+          gap: var(--space-1);
         }
 
         .story.is-live .story-right {
@@ -1897,9 +1948,29 @@
         }
 
         .story.is-live .story-stats {
-          padding: 12px;
+          padding: var(--space-3);
           font-size: clamp(9px, 2.5vw, 11px);
           line-height: 1.5;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .story-stage {
+          padding-block: var(--space-6);
+        }
+      }
+
+      @media (min-width: 700px) {
+        .wrap,
+        .story-stage {
+          padding-inline: var(--space-4);
+        }
+      }
+
+      @media (min-width: 1100px) {
+        .wrap,
+        .story-stage {
+          padding-inline: var(--space-5);
         }
       }
     </style>
@@ -1998,11 +2069,14 @@ errors peaked at 10:22 (21 in that minute)
       <section class="story" aria-label="How loglens turns raw logs into a summary">
         <div class="story-stage">
           <div class="story-left">
-            <div class="story-captions">
-              <h2 class="story-caption story-caption-1">This is what journalctl gives you.</h2>
-              <h2 class="story-caption story-caption-2">loglens recognises each format.</h2>
-              <h2 class="story-caption story-caption-3">One readable line each.</h2>
-              <h2 class="story-caption story-caption-4">And it tells you what failed.</h2>
+            <div class="story-heading">
+              <p class="log-prefix story-prefix" aria-hidden="true"><span class="lp-time">10:20:02</span>  <span class="lp-level lp-info">INFO</span></p>
+              <div class="story-captions">
+                <h2 class="story-caption story-caption-1">This is what journalctl gives you.</h2>
+                <h2 class="story-caption story-caption-2">loglens recognises each format.</h2>
+                <h2 class="story-caption story-caption-3">One readable line each.</h2>
+                <h2 class="story-caption story-caption-4">And it tells you what failed.</h2>
+              </div>
             </div>
           </div>
           <div class="story-right">
@@ -2160,6 +2234,7 @@ errors peaked at 10:22 (21 in that minute)
       <section class="section" id="line" aria-labelledby="line-title">
         <div class="wrap">
           <div class="section-head">
+            <p class="log-prefix" aria-hidden="true"><span class="lp-time">10:20:16</span>  <span class="lp-level lp-info">INFO</span></p>
             <h2 id="line-title">One line in, one readable line out.</h2>
             <p class="lead">Pick a format. The raw line is on the left, what loglens prints is on the right. Hover a field to see where it went.</p>
           </div>
@@ -2386,6 +2461,7 @@ java.net.UnknownHostException: payments.example.net
       <section class="section" id="session" aria-labelledby="session-title">
         <div class="wrap">
           <div class="section-head">
+            <p class="log-prefix" aria-hidden="true"><span class="lp-time">10:22:06</span>  <span class="lp-level lp-info">INFO</span></p>
             <h2 id="session-title">From a pipe to a cause.</h2>
           </div>
 
@@ -2529,6 +2605,7 @@ java.net.UnknownHostException: payments.example.net
       <section class="section" id="why" aria-labelledby="why-title">
         <div class="wrap">
           <div class="section-head">
+            <p class="log-prefix" aria-hidden="true"><span class="lp-time">10:22:19</span>  <span class="lp-level lp-info">INFO</span></p>
             <h2 id="why-title">Why it exists.</h2>
           </div>
           <div class="why-copy">
@@ -2540,6 +2617,7 @@ java.net.UnknownHostException: payments.example.net
       <section class="section" id="install" aria-labelledby="install-title">
         <div class="wrap">
           <div class="section-head">
+            <p class="log-prefix" aria-hidden="true"><span class="lp-time">10:24:52</span>  <span class="lp-level lp-info">INFO</span></p>
             <h2 id="install-title">Install.</h2>
           </div>
 
@@ -2569,6 +2647,7 @@ java.net.UnknownHostException: payments.example.net
       <section class="section" id="questions" aria-labelledby="questions-title">
         <div class="wrap">
           <div class="section-head">
+            <p class="log-prefix" aria-hidden="true"><span class="lp-time">10:25:05</span>  <span class="lp-level lp-info">INFO</span></p>
             <h2 id="questions-title">Straight answers.</h2>
           </div>
 
@@ -2600,6 +2679,7 @@ java.net.UnknownHostException: payments.example.net
       <section class="section" id="planned" aria-labelledby="planned-title">
         <div class="wrap">
           <div class="section-head">
+            <p class="log-prefix" aria-hidden="true"><span class="lp-time">10:25:05</span>  <span class="lp-level lp-warn">WARN</span></p>
             <h2 id="planned-title">Planned, not released.</h2>
             <p class="planned-intro">These are in progress. They are not in the current release.</p>
           </div>
