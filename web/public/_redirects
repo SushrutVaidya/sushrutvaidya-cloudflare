@@ -1,10 +1,13 @@
 # Cloudflare Pages redirects.
 #
-# The apex's /loglens (and /loglens/) point at the dedicated subdomain so there
-# is a single canonical product URL — same 301 the old nginx reverse proxy did.
-/loglens        https://loglens.sushrutvaidya.in/   301
-/loglens/       https://loglens.sushrutvaidya.in/   301
-
+# NOTE: the apex /loglens → loglens.sushrutvaidya.in 301 is deliberately NOT
+# here anymore. A _redirects rule cannot be host-conditional, and the loglens
+# host's middleware fetches /loglens.html internally: Pretty URLs 308s that to
+# /loglens, which this file used to 301 to the subdomain root — so the fetch
+# followed the redirect chain and every loglens-host page silently served
+# index.html. The 301 now lives in functions/_middleware.ts (rule 1), where it
+# only applies to the apex host. Do not re-add it here.
+#
 # SPA fallback: unmatched paths serve the app shell so client-side routes
 # (/work/loglens, /about, …) resolve on hard refresh. Real files (/static/*,
 # /img/*, /audio/*, /loglens.html, robots.txt, …) are served before this.
