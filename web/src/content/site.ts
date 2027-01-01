@@ -14,13 +14,13 @@ export const profile = {
   tagline:
     'Software engineer. Backends, platform engineering, automation, open source, and side projects. Java, Spring Boot, Docker, Kubernetes, AWS.',
   email: 'sushrutsv@outlook.com',
-  resume: '/assets/resume.pdf',
 } as const
 
 export const links = {
   github: 'https://github.com/SushrutVaidya',
   linkedin: 'https://linkedin.com/in/Sushrutsvaidya',
   steam: 'https://steamcommunity.com/profiles/76561199065609624',
+  devquest: '/devquest/',
   // The rickroll. Kept deliberately — the counter behind it is a real
   // Redis-backed endpoint, which is the joke.
   youtube: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
@@ -69,13 +69,6 @@ export const elsewhere: readonly Destination[] = [
     href: links.steam,
     note: 'the honest version',
     external: true,
-  },
-  {
-    label: 'Résumé',
-    href: profile.resume,
-    note: 'PDF',
-    external: false,
-    download: true,
   },
   {
     label: 'Do not click',
