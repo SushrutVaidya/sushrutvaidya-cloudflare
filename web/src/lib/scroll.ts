@@ -48,6 +48,11 @@ export function scrollToId(id: string): void {
   // setOpen(false) re-render — which is after this call. Without force, the
   // first chapter click scrolls into a stopped Lenis and is swallowed, so the
   // user has to click a second time. force makes the single click land.
-  if (lenis) lenis.scrollTo(target, { offset: 0, force: true })
-  else target.scrollIntoView({ behavior: 'auto', block: 'start' })
+  // resize() — Lenis caches the document height. After a route change from a
+  // shorter page, its limit is stale until the next ResizeObserver tick, so
+  // scrollTo would clamp deep targets to the old page's bottom.
+  if (lenis) {
+    lenis.resize()
+    lenis.scrollTo(target, { offset: 0, force: true })
+  } else target.scrollIntoView({ behavior: 'auto', block: 'start' })
 }
