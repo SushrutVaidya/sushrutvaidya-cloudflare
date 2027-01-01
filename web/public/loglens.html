@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://loglens.sushrutvaidya.in/img/loglens-stats.gif">
 <meta property="og:image:alt" content="loglens --stats collapsing noisy logs into a triage summary">
 <meta name="author" content="Sushrut Vaidya">
-<meta name="theme-color" content="#DDE9EA">
+<meta name="theme-color" content="#EEF3F6">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="loglens: read the incident, not the log file">
 <meta name="twitter:description" content="loglens turns JSON, logfmt, syslog and journald lines into one readable line each, and --stats shows what failed. One native binary, no agent.">
@@ -44,7 +44,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#DDE9EA;--ink:#0E2B33;--mut:#3F6169;--rule:#B3C9CC;--acc:#0B6A94;--lens:#0B2127;--lens-ink:#E8F1F2;--e:#FF8E80;--w:#EDBB5C;--i:#7FC3E4;--d:#9DB8BD;--ease:cubic-bezier(.2,.8,.2,1);--sans:'Bricolage Grotesque',system-ui,sans-serif;--mono:'Martian Mono',ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#EEF3F6;--ink:#0C1F2E;--mut:#4B6275;--rule:#C3D1DB;--acc:#B4236B;--lens:#0A1B27;--lens-ink:#E8F1F2;--e:#FF8E80;--w:#EDBB5C;--i:#7FC3E4;--d:#9DB8BD;--ease:cubic-bezier(.2,.8,.2,1);--sans:'Bricolage Grotesque',system-ui,sans-serif;--mono:'Martian Mono',ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{background:var(--bg)}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
@@ -115,7 +115,7 @@ footer{padding:96px clamp(20px,4vw,48px) 24px}footer svg{display:block;width:100
 <body>
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="top" id="top"><a class="wm" href="#hero">loglens</a>
-<nav aria-label="Sections"><a href="#cause">Story</a><a href="#formats">Formats</a><a href="#replay">Replay</a><a href="#commands">Commands</a><a href="#install">Install</a><span class="pals" id="pals"></span><button id="th" type="button">Theme</button></nav></header>
+<nav aria-label="Sections"><a href="#cause">Story</a><a href="#formats">Formats</a><a href="#replay">Replay</a><a href="#commands">Commands</a><a href="#install">Install</a><button id="th" type="button">Theme</button></nav></header>
 <main>
 <section class="hero" id="hero">
  <div class="field" aria-hidden="true"><div class="raw" id="raw"></div><div class="clean" id="clean"><div class="cin" id="cin"></div></div><div class="ring" id="ring"></div></div>
@@ -126,7 +126,7 @@ footer{padding:96px clamp(20px,4vw,48px) 24px}footer svg{display:block;width:100
 <dl class="facts"><div><dt>reads</dt><dd>JSON, logfmt, syslog, journald, klog, Airflow, Python and log4j</dd></div><div><dt>prints</dt><dd>one readable line per entry</dd></div><div><dt>summarises</dt><dd>what failed, how often, from where</dd></div><div><dt>ships as</dt><dd>one native binary, no agent</dd></div></dl>
 
 <section class="story" id="cause"><div class="stage"><div class="st">
- <div class="caps" id="caps"><h2 class="cap" style="clip-path:none;transform:none">This is what the logs give you.<small>Five formats, interleaved, from one outage.</small></h2><h2 class="cap" style="clip-path:none;transform:none">loglens recognises each one.<small>JSON, logfmt, syslog, klog and Airflow lines, tagged as they arrive.</small></h2><h2 class="cap" style="clip-path:none;transform:none">One readable line each.<small>Quiet lines step back. Warnings and errors stay.</small></h2><h2 class="cap" style="clip-path:none;transform:none">Then it tells you what failed.<small>The real <code>--stats</code> output for this incident.</small></h2></div>
+ <div class="caps" id="caps"><h2 class="cap">This is what the logs give you.<small>Five formats, interleaved, from one outage.</small></h2><h2 class="cap">loglens recognises each one.<small>JSON, logfmt, syslog, klog and Airflow lines, tagged as they arrive.</small></h2><h2 class="cap">One readable line each.<small>Quiet lines step back. Warnings and errors stay.</small></h2><h2 class="cap">Then it tells you what failed.<small>The real <code>--stats</code> output for this incident.</small></h2></div>
  <div class="sls" id="sls"><div class="statspane" id="stp"><pre>────────────────────────────────────────────────────────────────
 45 lines  ·  10:20:02 → 10:25:05
 <b class="ERROR">ERROR</b> 23   <b class="WARN">WARN</b> 8   <b class="INFO">INFO</b> 13   <b class="DEBUG">DEBUG</b> 1   
@@ -222,11 +222,9 @@ dusk:['Dusk',['#E7E4F2','#241B45','#5B4F86','#C9C3E0','#5B3FD1','#1E1740'],['#17
 moss:['Moss',['#E2EBDD','#16301D','#4A6A50','#BCCFB7','#2C6B3A','#112417'],['#0F2216','#DCEBDD','#93B79A','#21402B','#7FD08E','#1A3A26']],
 sand:['Sand',['#EFE6D3','#2C2110','#6B5A3C','#D5C7A8','#8A4F0F','#2A1F10'],['#251D14','#EFE3CC','#B9A57F','#40331F','#E3A857','#3A2D1B']],
 ink:['Ink',['#EEF3F6','#0C1F2E','#4B6275','#C3D1DB','#B4236B','#0A1B27'],['#0A1A27','#DCE8F0','#8DA6B8','#1B3548','#FF7BAF','#12303F']]};
-const NM=['bg','ink','mut','rule','acc','lens'];let pal=P[ls('pal')]?ls('pal'):'sea';
+const NM=['bg','ink','mut','rule','acc','lens'];const pal='ink';
 const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-const pals=$('#pals');pals.innerHTML=Object.keys(P).map(k=>`<button type="button" data-p="${k}" aria-label="Palette: ${P[k][0]}" style="--c:${P[k][1][4]}"></button>`).join('');
-function apply(){const d=dark(),a=P[pal][d?2:1];NM.forEach((k,i)=>root.style.setProperty('--'+k,a[i]));root.style.colorScheme=d?'dark':'light';$$('#pals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pal))}
-pals.onclick=e=>{const b=e.target.closest('button');if(!b)return;pal=b.dataset.p;ls('pal',pal);apply()};
+function apply(){const d=dark(),a=P[pal][d?2:1];NM.forEach((k,i)=>root.style.setProperty('--'+k,a[i]));root.style.colorScheme=d?'dark':'light'}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',apply);
 $('#th').onclick=()=>{const f=()=>{root.dataset.theme=dark()?'light':'dark';apply()};document.startViewTransition&&!rm?document.startViewTransition(f):f()};apply();
 /* lens */
