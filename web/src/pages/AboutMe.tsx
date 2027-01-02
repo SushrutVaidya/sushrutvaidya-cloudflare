@@ -47,7 +47,7 @@ export function AboutMe() {
 
   return (
     <div style={purple}>
-      <main>
+      <main id="main">
         {/* ═══ HERO: the character card ═══ */}
         <Frame full aria-labelledby="am-hero">
           <Grid className="items-center">

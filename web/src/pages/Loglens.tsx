@@ -265,7 +265,7 @@ export function Loglens() {
 
   return (
     <div style={green}>
-      <main>
+      <main id="main">
         {/* ═══ HERO ═══ */}
         <Frame full aria-labelledby="ll-hero">
           <Grid className="items-center">

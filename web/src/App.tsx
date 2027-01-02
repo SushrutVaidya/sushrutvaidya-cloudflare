@@ -13,6 +13,7 @@ import { AboutMe } from '@/pages/AboutMe'
 import { trackPageView } from '@/lib/analytics'
 import { isLoglensHost } from '@/lib/host'
 import { DUR, EASE } from '@/lib/motion'
+import { skipLinkTarget } from '@/lib/skipLink'
 
 /**
  * App shell.
@@ -33,6 +34,9 @@ export default function App() {
   const location = useLocation()
   // The thread page draws its own entrance and header.
   const isThread = !isLoglensHost && location.pathname === '/'
+  // Route-aware skip link: it only renders off the home page, where #work
+  // doesn't exist, so there it targets <main id="main"> instead.
+  const skip = skipLinkTarget(location.pathname)
   const [ready, setReady] = useState(isThread)
   const reduceMotion = useReducedMotion()
   const onDone = useCallback(() => setReady(true), [])
@@ -51,10 +55,10 @@ export default function App() {
       {!isLoglensHost && !isThread && <Nav />}
 
       {!isThread && <a
-        href="#work"
+        href={skip.href}
         className="t-label sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-200 focus:border focus:border-line-strong focus:bg-paper-raised focus:px-4 focus:py-2 focus:text-ink"
       >
-        Skip to work
+        {skip.label}
       </a>}
 
       <HoverMediaProvider>

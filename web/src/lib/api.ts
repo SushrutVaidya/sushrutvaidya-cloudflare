@@ -55,9 +55,6 @@ export interface PrintRequestCount {
   full: boolean
 }
 
-/** Leaderboard rows are Map<String,Object> server-side, so keep this loose. */
-export type LeaderboardRow = Record<string, unknown>
-
 class ApiError extends Error {
   // Explicit fields rather than constructor parameter properties — the Vite
   // template enables `erasableSyntaxOnly`, which forbids that shorthand.
@@ -100,9 +97,6 @@ export const api = {
 
   /** GET /api/jukebox/tracks */
   jukeboxTracks: () => get<JukeboxTrack[]>('/api/jukebox/tracks'),
-
-  /** GET /api/leaderboard — note: NOT /api/gaming/leaderboard, which never existed. */
-  leaderboard: () => get<LeaderboardRow[]>('/api/leaderboard'),
 
   /** GET /api/print-request/count */
   printRequestCount: () => get<PrintRequestCount>('/api/print-request/count'),
