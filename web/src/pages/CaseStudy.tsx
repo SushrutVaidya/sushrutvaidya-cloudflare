@@ -59,7 +59,7 @@ export function CaseStudy() {
 
   return (
     <div style={accent}>
-      <main>
+      <main id="main">
         {/* ─── Masthead ──────────────────────────────────────────── */}
         <Frame
           full
@@ -312,7 +312,7 @@ export function NotFound({ slug }: { slug?: string }) {
   }, [])
 
   return (
-    <main>
+    <main id="main">
       <Frame full aria-labelledby="notfound-heading">
         <Grid>
           <div className={col.main}>

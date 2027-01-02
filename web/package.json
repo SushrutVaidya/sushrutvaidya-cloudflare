@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:pages": "tsc -b && vite build && cp -R ../img ../assets dist/ && rm -f dist/img/study.gif",
+    "build:pages": "tsc -b && vite build && cp -R ../img ../assets dist/ && rm -f dist/img/study.gif && node scripts/publish-devquest.mjs",
     "lint": "oxlint",
+    "test": "node --test",
     "preview": "vite preview"
   },
   "dependencies": {
